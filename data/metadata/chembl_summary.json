@@ -1,0 +1,130 @@
+{
+  "targets": {
+    "CHEMBL3885651": {
+      "label": "H. pylori 26695 Urease subunit alpha/beta (PROTEIN COMPLEX — PRIMARY)",
+      "counts": {
+        "ALL": 811,
+        "IC50": 617,
+        "Ki": 29,
+        "Kd": 1,
+        "Inhibition": 96
+      }
+    },
+    "CHEMBL5325": {
+      "label": "H. pylori Urease (SINGLE PROTEIN — secondary/legacy)",
+      "counts": {
+        "ALL": 48,
+        "IC50": 35,
+        "Inhibition": 13
+      }
+    },
+    "CHEMBL2364683": {
+      "label": "Bacterial urease (PROTEIN COMPLEX)",
+      "counts": {
+        "ALL": 33,
+        "IC50": 32
+      }
+    },
+    "CHEMBL4161": {
+      "label": "Jack bean Canavalia ensiformis Urease (cross-species ref ONLY)",
+      "counts": {
+        "ALL": 750,
+        "IC50": 424,
+        "Ki": 67,
+        "Inhibition": 228
+      }
+    },
+    "CHEMBL612600": {
+      "label": "H. pylori (ORGANISM whole-cell MIC/IC50)",
+      "counts": {
+        "ALL": 3856,
+        "IC50": 30,
+        "MIC": 1922,
+        "Inhibition": 57
+      }
+    }
+  },
+  "organism_targets": {
+    "total_count": 13,
+    "targets": [
+      {
+        "target_chembl_id": "CHEMBL612600",
+        "pref_name": "Helicobacter pylori",
+        "target_type": "ORGANISM",
+        "organism": "Helicobacter pylori"
+      },
+      {
+        "target_chembl_id": "CHEMBL4680",
+        "pref_name": "3-dehydroquinate dehydratase",
+        "target_type": "SINGLE PROTEIN",
+        "organism": "Helicobacter pylori (strain ATCC 700392 / 26695) (Campylobacterpylori)"
+      },
+      {
+        "target_chembl_id": "CHEMBL4211",
+        "pref_name": "Carbonic anhydrase",
+        "target_type": "SINGLE PROTEIN",
+        "organism": "Helicobacter pylori (strain ATCC 700392 / 26695) (Campylobacterpylori)"
+      },
+      {
+        "target_chembl_id": "CHEMBL5325",
+        "pref_name": "Urease",
+        "target_type": "SINGLE PROTEIN",
+        "organism": "Helicobacter pylori"
+      },
+      {
+        "target_chembl_id": "CHEMBL5185",
+        "pref_name": "Glutamate racemase",
+        "target_type": "SINGLE PROTEIN",
+        "organism": "Helicobacter pylori J99"
+      },
+      {
+        "target_chembl_id": "CHEMBL5687",
+        "pref_name": "Aspartate-semialdehyde dehydrogenase",
+        "target_type": "SINGLE PROTEIN",
+        "organism": "Helicobacter pylori (strain ATCC 700392 / 26695) (Campylobacterpylori)"
+      },
+      {
+        "target_chembl_id": "CHEMBL6078",
+        "pref_name": "Glutamate racemase",
+        "target_type": "SINGLE PROTEIN",
+        "organism": "Helicobacter pylori (strain ATCC 700392 / 26695) (Campylobacterpylori)"
+      },
+      {
+        "target_chembl_id": "CHEMBL1075089",
+        "pref_name": "Shikimate kinase",
+        "target_type": "SINGLE PROTEIN",
+        "organism": "Helicobacter pylori (strain ATCC 700392 / 26695) (Campylobacterpylori)"
+      },
+      {
+        "target_chembl_id": "CHEMBL1287618",
+        "pref_name": "Fructose-bisphosphate aldolase",
+        "target_type": "SINGLE PROTEIN",
+        "organism": "Helicobacter pylori (strain ATCC 700392 / 26695) (Campylobacterpylori)"
+      },
+      {
+        "target_chembl_id": "CHEMBL2366488",
+        "pref_name": "D-alanine--D-alanine ligase",
+        "target_type": "SINGLE PROTEIN",
+        "organism": "Helicobacter pylori (strain HPAG1)"
+      },
+      {
+        "target_chembl_id": "CHEMBL3885651",
+        "pref_name": "Urease subunit alpha/Urease subunit beta",
+        "target_type": "PROTEIN COMPLEX",
+        "organism": "Helicobacter pylori (strain ATCC 700392 / 26695) (Campylobacterpylori)"
+      },
+      {
+        "target_chembl_id": "CHEMBL4523947",
+        "pref_name": "Flavodoxin",
+        "target_type": "SINGLE PROTEIN",
+        "organism": "Helicobacter pylori (strain ATCC 700392 / 26695) (Campylobacter pylori)"
+      },
+      {
+        "target_chembl_id": "CHEMBL5291527",
+        "pref_name": "Aminodeoxyfutalosine nucleosidase",
+        "target_type": "SINGLE PROTEIN",
+        "organism": "Helicobacter pylori (strain J99 / ATCC 700824) (Campylobacter pylori J99)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+name: Stage-3 AI4S Cloud Pipeline (Urease + BabA)
+
+on:
+  workflow_dispatch:
+    inputs:
+      track:
+        description: "Which track to execute on GitHub Actions"
+        required: true
+        default: "both"
+        type: choice
+        options:
+          - both
+          - stage3a_urease
+          - stage3b_baba
+
+jobs:
+  stage3a-urease:
+    if: ${{ inputs.track == 'both' || inputs.track == 'stage3a_urease' || github.event_name != 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install Stage-3A dependencies (LightGBM, SHAP, RDKit, PyTorch CPU)
+        run: |
+          pip install --upgrade pip
+          pip install requests numpy pandas scipy scikit-learn pyyaml rdkit lightgbm shap tabulate
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+      - name: Download lightweight 9S33 structure on runner
+        run: |
+          mkdir -p data/structures
+          curl -fsSL https://files.rcsb.org/download/9S33.pdb -o data/structures/9S33.pdb
+      - name: Run Stage-3A Urease Ablation + SHAP + MIC Overlap
+        run: python3 scripts/run_stage3_urease_ablation.py
+      - name: Upload Stage-3A artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage3a-urease-results
+          path: |
+            results/stage3a_urease_report.json
+            results/stage3a_summary.md
+
+  stage3b-baba:
+    if: ${{ inputs.track == 'both' || inputs.track == 'stage3b_baba' || github.event_name != 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install Stage-3B dependencies (Transformers, ESM-2, PyTorch CPU)
+        run: |
+          pip install --upgrade pip
+          pip install requests numpy pandas scipy scikit-learn pyyaml transformers tabulate
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+      - name: Download lightweight BabA structures on runner
+        run: |
+          mkdir -p data/structures
+          for pid in 4ZH7 5F7K 7ZQT 8R4P; do
+            curl -fsSL "https://files.rcsb.org/download/${pid}.pdb" -o "data/structures/${pid}.pdb"
+          done
+      - name: Run Stage-3B BabA Anti-Escape (Expanded Strains + ESM-2 + Human Safety)
+        run: python3 scripts/run_stage3_baba_antiescape.py
+      - name: Upload Stage-3B artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage3b-baba-results
+          path: |
+            results/stage3b_baba_report.json
+            results/stage3b_summary.md
+            results/stage3b_baba_residue_esm2.csv
+            results/stage3b_baba_windows_esm2.csv

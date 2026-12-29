@@ -1,0 +1,12 @@
+{
+  "n_raw_rows": 80,
+  "n_unique_linear_candidates": 18,
+  "top5_sequences": [
+    "VEGMQFDRGYLSPYF",
+    "GYNKAMGFL",
+    "KFLKTTHSSHSGG",
+    "SVELIDIGGNRRIFGFNALVD",
+    "EQILQNQGYKVIS"
+  ],
+  "assembled_preview_len": 111
+}

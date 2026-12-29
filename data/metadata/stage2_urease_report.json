@@ -1,0 +1,406 @@
+{
+  "qsar_benchmark": {
+    "n_unique_molecules": 384,
+    "n_active_pIC50_ge5": 149,
+    "pactivity_summary": {
+      "min": 2.189,
+      "median": 4.63,
+      "max": 7.3
+    },
+    "n_cliff_molecules": 76,
+    "n_cliff_pairs": 81,
+    "mean_test_max_tanimoto": {
+      "random": 0.6998,
+      "scaffold_multi": 0.3935,
+      "scaffold_det": 0.3826
+    },
+    "summary_table": [
+      {
+        "mode": "random",
+        "model": "RF_ECFP4_Phys",
+        "n_seeds": 5,
+        "RMSE": "0.6169 ± 0.0445",
+        "MAE": "0.4223 ± 0.0381",
+        "R2": "0.5859 ± 0.0448",
+        "Spearman": "0.7667 ± 0.0354",
+        "RMSE_cliff": "0.7697 ± 0.2324",
+        "RMSE_non_cliff": "0.5663 ± 0.0633",
+        "ROC_AUC": "0.9232 ± 0.0466",
+        "PR_AUC": "0.8975 ± 0.0704",
+        "MCC_cal": "0.7197 ± 0.1031",
+        "F1_cal": "0.8277 ± 0.0664"
+      },
+      {
+        "mode": "random",
+        "model": "Ridge_ECFP4_Phys",
+        "n_seeds": 5,
+        "RMSE": "0.6280 ± 0.0636",
+        "MAE": "0.4539 ± 0.0430",
+        "R2": "0.5691 ± 0.0768",
+        "Spearman": "0.7633 ± 0.0655",
+        "RMSE_cliff": "0.7852 ± 0.1638",
+        "RMSE_non_cliff": "0.5844 ± 0.0891",
+        "ROC_AUC": "0.9106 ± 0.0444",
+        "PR_AUC": "0.8873 ± 0.0598",
+        "MCC_cal": "0.6764 ± 0.1104",
+        "F1_cal": "0.7761 ± 0.1100"
+      },
+      {
+        "mode": "random",
+        "model": "SVR_RBF_ECFP4_Phys",
+        "n_seeds": 5,
+        "RMSE": "0.6849 ± 0.0603",
+        "MAE": "0.4874 ± 0.0553",
+        "R2": "0.4881 ± 0.0791",
+        "Spearman": "0.7224 ± 0.0674",
+        "RMSE_cliff": "0.7586 ± 0.2573",
+        "RMSE_non_cliff": "0.6547 ± 0.0883",
+        "ROC_AUC": "0.9096 ± 0.0536",
+        "PR_AUC": "0.8931 ± 0.0625",
+        "MCC_cal": "0.6560 ± 0.0868",
+        "F1_cal": "0.7790 ± 0.0676"
+      },
+      {
+        "mode": "scaffold_det",
+        "model": "RF_ECFP4_Phys",
+        "n_seeds": 1,
+        "RMSE": "1.1410",
+        "MAE": "0.9272",
+        "R2": "-0.1716",
+        "Spearman": "0.4287",
+        "RMSE_cliff": "0.8910",
+        "RMSE_non_cliff": "1.1596",
+        "ROC_AUC": "0.7388",
+        "PR_AUC": "0.2577",
+        "MCC_cal": "-0.0049",
+        "F1_cal": "0.1111"
+      },
+      {
+        "mode": "scaffold_det",
+        "model": "Ridge_ECFP4_Phys",
+        "n_seeds": 1,
+        "RMSE": "1.2528",
+        "MAE": "1.0484",
+        "R2": "-0.4125",
+        "Spearman": "0.2157",
+        "RMSE_cliff": "1.1684",
+        "RMSE_non_cliff": "1.2596",
+        "ROC_AUC": "0.5433",
+        "PR_AUC": "0.1665",
+        "MCC_cal": "0.1904",
+        "F1_cal": "0.3111"
+      },
+      {
+        "mode": "scaffold_det",
+        "model": "SVR_RBF_ECFP4_Phys",
+        "n_seeds": 1,
+        "RMSE": "1.1777",
+        "MAE": "0.9604",
+        "R2": "-0.2482",
+        "Spearman": "0.1752",
+        "RMSE_cliff": "0.9613",
+        "RMSE_non_cliff": "1.1942",
+        "ROC_AUC": "0.5433",
+        "PR_AUC": "0.1632",
+        "MCC_cal": "0.0182",
+        "F1_cal": "0.1667"
+      },
+      {
+        "mode": "scaffold_multi",
+        "model": "RF_ECFP4_Phys",
+        "n_seeds": 5,
+        "RMSE": "0.8879 ± 0.1806",
+        "MAE": "0.8190 ± 0.2716",
+        "R2": "0.3188 ± 0.0689",
+        "Spearman": "0.5423 ± 0.0377",
+        "RMSE_cliff": "0.7529 ± 0.0036",
+        "RMSE_non_cliff": "0.8646 ± 0.2179",
+        "ROC_AUC": "0.7677 ± 0.0107",
+        "PR_AUC": "0.6970 ± 0.1761",
+        "MCC_cal": "0.4697 ± 0.0037",
+        "F1_cal": "0.6279 ± 0.0693"
+      },
+      {
+        "mode": "scaffold_multi",
+        "model": "Ridge_ECFP4_Phys",
+        "n_seeds": 5,
+        "RMSE": "1.1176 ± 0.2457",
+        "MAE": "1.0513 ± 0.3342",
+        "R2": "-0.0134 ± 0.0731",
+        "Spearman": "0.0599 ± 0.2788",
+        "RMSE_cliff": "0.8828 ± 0.0001",
+        "RMSE_non_cliff": "1.1020 ± 0.2755",
+        "ROC_AUC": "0.4895 ± 0.1570",
+        "PR_AUC": "0.4576 ± 0.2170",
+        "MCC_cal": "-0.0566 ± 0.0800",
+        "F1_cal": "0.0000 ± 0.0000"
+      },
+      {
+        "mode": "scaffold_multi",
+        "model": "SVR_RBF_ECFP4_Phys",
+        "n_seeds": 5,
+        "RMSE": "0.8325 ± 0.0746",
+        "MAE": "0.7515 ± 0.0893",
+        "R2": "-0.0479 ± 0.0494",
+        "Spearman": "0.0810 ± 0.2079",
+        "RMSE_cliff": "0.8808 ± 0.1013",
+        "RMSE_non_cliff": "0.8273 ± 0.0852",
+        "ROC_AUC": "0.5667 ± 0.1126",
+        "PR_AUC": "0.5185 ± 0.2792",
+        "MCC_cal": "0.2250 ± 0.1618",
+        "F1_cal": "0.4208 ± 0.0177"
+      }
+    ],
+    "y_randomization_rf_scaffold": {
+      "RMSE": 1.3379,
+      "MAE": 1.0837,
+      "R2": -0.6111,
+      "Spearman": -0.1391,
+      "Pearson": -0.1009,
+      "RMSE_cliff": 0.8043,
+      "RMSE_non_cliff": 1.3736,
+      "ROC_AUC": 0.5164,
+      "PR_AUC": 0.1753,
+      "MCC": -0.0611,
+      "F1": 0.1538
+    },
+    "warhead_sar": [
+      {
+        "warhead": "hydroxamic_acid",
+        "count": 116,
+        "median_pactivity": 5.182,
+        "mean_pactivity": 5.142,
+        "active_frac_pIC50_ge5": 0.603
+      },
+      {
+        "warhead": "catechol",
+        "count": 56,
+        "median_pactivity": 4.33,
+        "mean_pactivity": 4.313,
+        "active_frac_pIC50_ge5": 0.161
+      },
+      {
+        "warhead": "sulfonamide",
+        "count": 13,
+        "median_pactivity": 5.16,
+        "mean_pactivity": 5.278,
+        "active_frac_pIC50_ge5": 0.692
+      },
+      {
+        "warhead": "urea_like",
+        "count": 3,
+        "median_pactivity": 4.0,
+        "mean_pactivity": 4.116,
+        "active_frac_pIC50_ge5": 0.333
+      },
+      {
+        "warhead": "thiourea_like",
+        "count": 1,
+        "median_pactivity": 4.66,
+        "mean_pactivity": 4.66,
+        "active_frac_pIC50_ge5": 0.0
+      },
+      {
+        "warhead": "benzimidazole",
+        "count": 1,
+        "median_pactivity": 6.54,
+        "mean_pactivity": 6.54,
+        "active_frac_pIC50_ge5": 1.0
+      }
+    ],
+    "top_cliff_pairs": [
+      {
+        "mol_a": "CHEMBL4172924",
+        "mol_b": "CHEMBL4166733",
+        "pactivity_a": 7.3,
+        "pactivity_b": 4.18,
+        "delta_pactivity": 3.12,
+        "tanimoto": 0.714,
+        "same_scaffold": true,
+        "smiles_a": "O=C(CCNc1ccc(Cl)cc1Cl)NO",
+        "smiles_b": "O=C(CNc1ccc(Cl)cc1Cl)NO"
+      },
+      {
+        "mol_a": "CHEMBL4286810",
+        "mol_b": "CHEMBL4293995",
+        "pactivity_a": 3.812,
+        "pactivity_b": 6.15,
+        "delta_pactivity": 2.338,
+        "tanimoto": 0.724,
+        "same_scaffold": true,
+        "smiles_a": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(F)cc2)c2ccccc21",
+        "smiles_b": "COc1ccc(C(=O)N/N=C2/C(=O)N(CC=C(C)C)c3ccccc32)cc1OC"
+      },
+      {
+        "mol_a": "CHEMBL4291305",
+        "mol_b": "CHEMBL4293995",
+        "pactivity_a": 3.889,
+        "pactivity_b": 6.15,
+        "delta_pactivity": 2.261,
+        "tanimoto": 0.732,
+        "same_scaffold": true,
+        "smiles_a": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccccc2)c2ccccc21",
+        "smiles_b": "COc1ccc(C(=O)N/N=C2/C(=O)N(CC=C(C)C)c3ccccc32)cc1OC"
+      },
+      {
+        "mol_a": "CHEMBL4294712",
+        "mol_b": "CHEMBL4293995",
+        "pactivity_a": 3.845,
+        "pactivity_b": 6.15,
+        "delta_pactivity": 2.305,
+        "tanimoto": 0.712,
+        "same_scaffold": true,
+        "smiles_a": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(Cl)cc2)c2ccccc21",
+        "smiles_b": "COc1ccc(C(=O)N/N=C2/C(=O)N(CC=C(C)C)c3ccccc32)cc1OC"
+      },
+      {
+        "mol_a": "CHEMBL5209436",
+        "mol_b": "CHEMBL5206137",
+        "pactivity_a": 7.04,
+        "pactivity_b": 5.02,
+        "delta_pactivity": 2.02,
+        "tanimoto": 0.769,
+        "same_scaffold": true,
+        "smiles_a": "O=C(CN(c1cccc([N+](=O)[O-])c1)S(=O)(=O)c1ccc(Br)cc1)NO",
+        "smiles_b": "O=C(CN(c1cccc([N+](=O)[O-])c1)S(=O)(=O)c1ccc(C(F)(F)F)cc1)NO"
+      },
+      {
+        "mol_a": "CHEMBL4291305",
+        "mol_b": "CHEMBL4286094",
+        "pactivity_a": 3.889,
+        "pactivity_b": 5.87,
+        "delta_pactivity": 1.981,
+        "tanimoto": 0.759,
+        "same_scaffold": true,
+        "smiles_a": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccccc2)c2ccccc21",
+        "smiles_b": "COc1cc(OC)cc(C(=O)N/N=C2/C(=O)N(CC=C(C)C)c3ccccc32)c1"
+      },
+      {
+        "mol_a": "CHEMBL4286810",
+        "mol_b": "CHEMBL4286094",
+        "pactivity_a": 3.812,
+        "pactivity_b": 5.87,
+        "delta_pactivity": 2.058,
+        "tanimoto": 0.719,
+        "same_scaffold": true,
+        "smiles_a": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(F)cc2)c2ccccc21",
+        "smiles_b": "COc1cc(OC)cc(C(=O)N/N=C2/C(=O)N(CC=C(C)C)c3ccccc32)c1"
+      },
+      {
+        "mol_a": "CHEMBL5207373",
+        "mol_b": "CHEMBL5209436",
+        "pactivity_a": 5.23,
+        "pactivity_b": 7.04,
+        "delta_pactivity": 1.81,
+        "tanimoto": 0.816,
+        "same_scaffold": true,
+        "smiles_a": "Cc1ccc(S(=O)(=O)N(CC(=O)NO)c2cccc([N+](=O)[O-])c2)cc1",
+        "smiles_b": "O=C(CN(c1cccc([N+](=O)[O-])c1)S(=O)(=O)c1ccc(Br)cc1)NO"
+      },
+      {
+        "mol_a": "CHEMBL4281503",
+        "mol_b": "CHEMBL4293995",
+        "pactivity_a": 4.08,
+        "pactivity_b": 6.15,
+        "delta_pactivity": 2.07,
+        "tanimoto": 0.712,
+        "same_scaffold": true,
+        "smiles_a": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(Br)cc2)c2ccccc21",
+        "smiles_b": "COc1ccc(C(=O)N/N=C2/C(=O)N(CC=C(C)C)c3ccccc32)cc1OC"
+      },
+      {
+        "mol_a": "CHEMBL4169795",
+        "mol_b": "CHEMBL4172924",
+        "pactivity_a": 5.44,
+        "pactivity_b": 7.3,
+        "delta_pactivity": 1.86,
+        "tanimoto": 0.771,
+        "same_scaffold": true,
+        "smiles_a": "O=C(CCNc1cc(Cl)ccc1Cl)NO",
+        "smiles_b": "O=C(CCNc1ccc(Cl)cc1Cl)NO"
+      },
+      {
+        "mol_a": "CHEMBL4294712",
+        "mol_b": "CHEMBL4286094",
+        "pactivity_a": 3.845,
+        "pactivity_b": 5.87,
+        "delta_pactivity": 2.025,
+        "tanimoto": 0.707,
+        "same_scaffold": true,
+        "smiles_a": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(Cl)cc2)c2ccccc21",
+        "smiles_b": "COc1cc(OC)cc(C(=O)N/N=C2/C(=O)N(CC=C(C)C)c3ccccc32)c1"
+      },
+      {
+        "mol_a": "CHEMBL4163886",
+        "mol_b": "CHEMBL4173629",
+        "pactivity_a": 3.818,
+        "pactivity_b": 5.79,
+        "delta_pactivity": 1.972,
+        "tanimoto": 0.722,
+        "same_scaffold": true,
+        "smiles_a": "COc1ccccc1NCC(=O)NO",
+        "smiles_b": "COc1ccccc1NCCC(=O)NO"
+      },
+      {
+        "mol_a": "CHEMBL5594106",
+        "mol_b": "CHEMBL5593736",
+        "pactivity_a": 4.34,
+        "pactivity_b": 6.27,
+        "delta_pactivity": 1.93,
+        "tanimoto": 0.729,
+        "same_scaffold": false,
+        "smiles_a": "O=C1OC(Cc2n[nH]c(=O)o2)CN1c1ccc(OCc2ccccc2)cc1",
+        "smiles_b": "O=C1OC(Cc2n[nH]c(=O)o2)CN1c1ccccc1OCc1ccccc1"
+      },
+      {
+        "mol_a": "CHEMBL5209436",
+        "mol_b": "CHEMBL5183083",
+        "pactivity_a": 7.04,
+        "pactivity_b": 5.48,
+        "delta_pactivity": 1.56,
+        "tanimoto": 0.816,
+        "same_scaffold": true,
+        "smiles_a": "O=C(CN(c1cccc([N+](=O)[O-])c1)S(=O)(=O)c1ccc(Br)cc1)NO",
+        "smiles_b": "O=C(CN(c1cccc([N+](=O)[O-])c1)S(=O)(=O)c1ccc(F)cc1)NO"
+      },
+      {
+        "mol_a": "CHEMBL4281503",
+        "mol_b": "CHEMBL4286094",
+        "pactivity_a": 4.08,
+        "pactivity_b": 5.87,
+        "delta_pactivity": 1.79,
+        "tanimoto": 0.707,
+        "same_scaffold": true,
+        "smiles_a": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(Br)cc2)c2ccccc21",
+        "smiles_b": "COc1cc(OC)cc(C(=O)N/N=C2/C(=O)N(CC=C(C)C)c3ccccc32)c1"
+      }
+    ]
+  },
+  "cross_species_jackbean_vs_hp": {
+    "n_shared_molecules": 2,
+    "note": "Too few shared molecules for correlation"
+  },
+  "pocket_9s33": {
+    "pdb_id": "9S33",
+    "chain": "B",
+    "ligand": "FIA",
+    "n_ligand_heavy_atoms": 27,
+    "n_ni_ions": 2,
+    "ni_ni_distance_A": 3.49,
+    "ligand_ni_contacts_le_2.6A": [
+      "O01(O)->2.19A"
+    ],
+    "protein_ni_coordinating_atoms_le_2.6A": [
+      "B:ASP362.OD1(2.14A)",
+      "B:HIS136.NE2(1.99A)",
+      "B:HIS138.NE2(2.00A)",
+      "B:HIS248.ND1(2.08A)",
+      "B:HIS274.NE2(2.11A)",
+      "B:KCX219.OQ1(1.98A)",
+      "B:KCX219.OQ2(2.04A)"
+    ],
+    "n_pocket_residues_6A": 35,
+    "pocket_graph_nodes": 199,
+    "pocket_graph_edges_4.5A": 2784
+  }
+}

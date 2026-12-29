@@ -1,0 +1,70 @@
+{
+  "taxon_210_exact": {
+    "epitope_search": 433,
+    "bcell_search": 554,
+    "tcell_search": 177,
+    "mhc_search": 9
+  },
+  "major_strains_exact": {
+    "H. pylori 26695 (NCBITaxon:85962)": {
+      "bcell": 580,
+      "tcell": 114
+    },
+    "H. pylori J99 (NCBITaxon:85963)": {
+      "bcell": 0,
+      "tcell": 127
+    },
+    "H. pylori P12 (NCBITaxon:570508)": {
+      "bcell": 0,
+      "tcell": 0
+    }
+  },
+  "human_host_210": {
+    "bcell_search": 371,
+    "tcell_search": 103,
+    "mhc_search": 5
+  },
+  "assay_qualitative_210": {
+    "bcell_search": {
+      "positive": 248,
+      "negative": 306
+    },
+    "tcell_search": {
+      "positive": 154,
+      "negative": 23
+    }
+  },
+  "antigen_keywords_210": {
+    "urease": {
+      "bcell_all": 299,
+      "bcell_positive": 81,
+      "tcell_positive": 50
+    },
+    "BabA": {
+      "bcell_all": 0,
+      "bcell_positive": 0,
+      "tcell_positive": 0
+    },
+    "adhesin": {
+      "bcell_all": 0,
+      "bcell_positive": 0,
+      "tcell_positive": 0
+    },
+    "CagA": {
+      "bcell_all": 0,
+      "bcell_positive": 0,
+      "tcell_positive": 0
+    },
+    "VacA": {
+      "bcell_all": 0,
+      "bcell_positive": 0,
+      "tcell_positive": 0
+    },
+    "HpaA": {
+      "bcell_all": 0,
+      "bcell_positive": 0,
+      "tcell_positive": 0
+    }
+  },
+  "antigen_total_210": 18
+}

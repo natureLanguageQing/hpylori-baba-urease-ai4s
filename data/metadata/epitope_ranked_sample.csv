@@ -1,0 +1,19 @@
+sequence,length,antigen,n_positive_assays,gravy,charge_shift_pH2_to_pH7,liability_flags,score_evidence,score_conservation,score_acid_surface,score_developability,score_plm_anti_escape,composite_score
+VEGMQFDRGYLSPYF,15,Chaperonin GroEL (UniProt:P42383),6,-0.353,2.996,ox_M,1.0,0.5,0.5952,0.94,0.5,0.7303
+GYNKAMGFL,9,Conserved hypothetical membrane protein (UniProt:O24962),6,0.089,1.018,ox_M,1.0,0.5,0.5476,0.94,0.5,0.7231
+KFLKTTHSSHSGG,13,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),4,-0.938,2.836,none,0.8982,0.5,0.6852,1.0,0.5,0.7222
+SVELIDIGGNRRIFGFNALVD,21,Urease subunit alpha (UniProt:P14916),5,0.4,3.982,none,1.0,0.5,0.4757,1.0,0.5,0.7214
+EQILQNQGYKVIS,13,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),4,-0.531,2.009,none,0.8982,0.5,0.6367,1.0,0.5,0.715
+CHHLDKSIKEDVQFADSRI,19,Urease subunit beta (UniProt:P69996),6,-0.721,6.835,"motif_DS,unpaired_C",1.0,0.5,0.6102,0.73,0.5,0.701
+IFGFNALVDR,10,Urease subunit alpha (UniProt:P14916),4,0.8,2.004,none,0.8982,0.5,0.4076,1.0,0.5,0.6806
+ITRTWQTADKNKK,13,Urease subunit beta (UniProt:P69996),2,-1.8,2.005,none,0.6131,0.5,0.8431,1.0,0.5,0.6604
+SPAFFGVKPNMIIKG,15,Urease subunit beta (UniProt:P69996),3,0.427,1.018,ox_M,0.7737,0.5,0.5054,0.94,0.5,0.6489
+EEFIFHFIKNTRDGL,15,GTPase (UniProt:O25617),3,-0.367,4.895,motif_DG,0.7737,0.5,0.562,0.88,0.5,0.6484
+RLGDTDLIAEVEHDY,15,Urease subunit beta (UniProt:P69996),2,-0.633,6.869,none,0.6131,0.5,0.5684,1.0,0.5,0.6192
+SHSGGLVSTMVKG,13,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),2,0.208,1.927,ox_M,0.6131,0.5,0.5185,0.94,0.5,0.6027
+IYVKTSSFL,9,site-specific DNA-methyltransferase (adenine-specific) (UniProt:O25223),2,0.867,1.018,none,0.6131,0.5,0.4212,1.0,0.5,0.5971
+IFFKTSSFL,9,Competence locus E (ComE3) (UniProt:O25915),2,1.167,1.018,none,0.6131,0.5,0.3725,1.0,0.5,0.5898
+SSHARPAFKGL,11,Methionine aminopeptidase (UniProt:P56102),1,-0.455,1.927,none,0.3869,0.5,0.6186,1.0,0.5,0.5589
+SIKEDVQF,8,Urease subunit beta (UniProt:P69996),1,-0.463,2.995,none,0.3869,0.5,0.5641,1.0,0.5,0.5507
+KNDSDGRLVAAIN,13,Flagellin A (UniProt:P0A0S1),1,-0.577,2.991,"motif_DG,motif_DS",0.3869,0.5,0.6231,0.76,0.5,0.5235
+DLVLWSPAFFGVKPNMIIKGGFIALSQMGD,30,Urease subunit beta (UniProt:P69996),1,0.667,2.991,ox_M,0.3869,0.5,0.4575,0.88,0.5,0.5167

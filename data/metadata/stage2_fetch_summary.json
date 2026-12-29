@@ -1,0 +1,46 @@
+{
+  "chembl": {
+    "CHEMBL3885651_exact_rows": 493,
+    "CHEMBL5325_exact_rows": 34,
+    "combined_hp_raw_rows": 527,
+    "CHEMBL4161_jackbean_ref_rows": 471,
+    "cached": true
+  },
+  "iedb": {
+    "H_pylori_species_bcell_search": 554,
+    "H_pylori_species_tcell_search": 177,
+    "H_pylori_26695_bcell_search": 580,
+    "H_pylori_26695_tcell_search": 114,
+    "H_pylori_J99_bcell_search": 0,
+    "H_pylori_J99_tcell_search": 127,
+    "total_bcell_rows": 1134,
+    "total_tcell_rows": 418
+  },
+  "structures": {
+    "9S33": {
+      "file": "9S33.pdb",
+      "bytes": 9730125
+    },
+    "4ZH7": {
+      "file": "4ZH7.pdb",
+      "bytes": 359883
+    },
+    "5F7K": {
+      "file": "5F7K.pdb",
+      "bytes": 1411020
+    },
+    "7ZQT": {
+      "file": "7ZQT.pdb",
+      "bytes": 2416635
+    },
+    "8R4P": {
+      "file": "8R4P.pdb",
+      "bytes": 361503
+    }
+  },
+  "uniprot_baba": {
+    "fasta_file": "uniprot_hp_baba_strains.fasta",
+    "n_sequences": 16,
+    "bytes": 14027
+  }
+}

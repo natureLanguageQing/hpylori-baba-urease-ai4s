@@ -1,0 +1,152 @@
+sequence,length,antigen,n_positive_assays,gravy,charge_shift_pH2_to_pH7,liability_flags,score_evidence,score_conservation,score_acid_surface,score_developability,score_plm_anti_escape,composite_score
+KFLKTTHSSHSGG,13,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),4,-0.938,2.836,none,0.8982,0.5,0.6852,1.0,0.5,0.7222
+EQILQNQGYKVIS,13,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),4,-0.531,2.009,none,0.8982,0.5,0.6367,1.0,0.5,0.715
+ITRTWQTADKNKKEFGRL,18,Urease subunit beta (UniProt:P69996),3,-1.4,2.996,none,0.7737,0.5,0.7746,1.0,0.5,0.6983
+MVNKDVKQTTKKVLLQSTWFLKKFHPFDVTKI,32,Catalase (UniProt:P77872),3,-0.347,3.902,ox_M,0.7737,0.5,0.616,0.94,0.5,0.6655
+ITRTWQTADKNKK,13,Urease subunit beta (UniProt:P69996),2,-1.8,2.005,none,0.6131,0.5,0.8431,1.0,0.5,0.6604
+SPAFFGVKPNMIIKG,15,Urease subunit beta (UniProt:P69996),3,0.427,1.018,ox_M,0.7737,0.5,0.5054,0.94,0.5,0.6489
+NNTEPIYAQVNKKKAGQAT,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),2,-1.226,2.01,none,0.6131,0.5,0.7634,1.0,0.5,0.6484
+EEFIFHFIKNTRDGL,15,GTPase (UniProt:O25617),3,-0.367,4.895,motif_DG,0.7737,0.5,0.562,0.88,0.5,0.6484
+QKITDKVDNLNQAVSETKL,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),2,-0.847,3.983,none,0.6131,0.5,0.6728,1.0,0.5,0.6348
+SRKEYVSMY,9,Urease subunit beta (UniProt:P69996),2,-1.111,2.01,ox_M,0.6131,0.5,0.7118,0.94,0.5,0.6317
+AGQATSPEEPIYAQVAKKV,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),2,-0.426,3.0,none,0.6131,0.5,0.6188,1.0,0.5,0.6267
+SETKLTGDFSKVEQALAEL,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),2,-0.353,4.977,none,0.6131,0.5,0.5777,1.0,0.5,0.6206
+RLGDTDLIAEVEHDY,15,Urease subunit beta (UniProt:P69996),2,-0.633,6.869,none,0.6131,0.5,0.5684,1.0,0.5,0.6192
+RTWQTADKNKK,11,Urease subunit beta (UniProt:P69996),1,-2.473,2.005,none,0.3869,0.5,0.9445,1.0,0.5,0.6077
+SEYVGSVEV,9,Urease subunit beta (UniProt:P69996),2,0.256,3.0,none,0.6131,0.5,0.4589,1.0,0.5,0.6028
+SHSGGLVSTMVKG,13,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),2,0.208,1.927,ox_M,0.6131,0.5,0.5185,0.94,0.5,0.6027
+LESYQKDAKELKGKRNR,17,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-2.071,3.988,none,0.3869,0.5,0.8645,1.0,0.5,0.5957
+REEYANKAIKNPTKKNQYF,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-1.847,3.002,none,0.3869,0.5,0.8497,1.0,0.5,0.5935
+SNFKYTNASKNP,12,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-1.575,1.019,none,0.3869,0.5,0.8259,1.0,0.5,0.59
+KQSSDLKETLNQEPRPDFE,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-1.863,5.964,none,0.3869,0.5,0.8086,1.0,0.5,0.5874
+KLTQKNLESYQKDAKELK,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-1.672,3.988,none,0.3869,0.5,0.8034,1.0,0.5,0.5866
+GMSQSNNPSK,10,Urease subunit beta (UniProt:P69996),1,-1.69,1.018,ox_M,0.3869,0.5,0.8399,0.94,0.5,0.5831
+AFQYSDNIAKEYENKFKN,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-1.439,3.988,none,0.3869,0.5,0.7655,1.0,0.5,0.5809
+KANVEHGVKNTTKSGFQKS,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-1.242,2.918,none,0.3869,0.5,0.7526,1.0,0.5,0.579
+TTITPGRRNLK,11,Urease subunit beta (UniProt:P69996),1,-1.109,1.018,none,0.3869,0.5,0.7481,1.0,0.5,0.5783
+RDLEDKLWAKGLSPQEANK,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-1.363,4.973,none,0.3869,0.5,0.742,1.0,0.5,0.5774
+PEARDLLDERGN,12,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-1.592,4.972,none,0.3869,0.5,0.7364,1.0,0.5,0.5765
+IYAQVNKKKAGQATSPEEP,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-1.132,3.001,none,0.3869,0.5,0.7334,1.0,0.5,0.5761
+NKKKAGQATSPEEPIYAQV,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-1.132,3.001,none,0.3869,0.5,0.7334,1.0,0.5,0.5761
+AGQATSPEEPIYAQVNKKK,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-1.132,3.001,none,0.3869,0.5,0.7334,1.0,0.5,0.5761
+MQEIDKKLTQKNLESYQK,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-1.606,3.988,ox_M,0.3869,0.5,0.7926,0.94,0.5,0.576
+MTNETIDQTTTPDQTPNQT,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-1.563,3.982,ox_M,0.3869,0.5,0.7891,0.94,0.5,0.5754
+NIAKEYENKFKNQTALKV,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-1.094,3.001,none,0.3869,0.5,0.7249,1.0,0.5,0.5748
+ENKFKNQTALKVEQILQN,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-1.083,3.0,none,0.3869,0.5,0.7231,1.0,0.5,0.5745
+KVNAKIDRLNQ,11,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-1.091,2.005,none,0.3869,0.5,0.72,1.0,0.5,0.5741
+FRIKRYLSKY,10,Urease subunit beta (UniProt:P69996),1,-0.91,1.019,none,0.3869,0.5,0.7131,1.0,0.5,0.573
+GFPLKRHDKVDD,12,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-1.433,4.887,none,0.3869,0.5,0.7126,1.0,0.5,0.573
+KRYLSKYTI,9,Urease subunit beta (UniProt:P69996),1,-0.9,1.019,none,0.3869,0.5,0.7083,1.0,0.5,0.5723
+QTPNQTDFVPQRFINNLQV,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.779,2.004,none,0.3869,0.5,0.6908,1.0,0.5,0.5697
+KVTDKVDNLNQA,12,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-1.0,2.991,none,0.3869,0.5,0.6865,1.0,0.5,0.569
+LTKNFSDIRKELNEKLFGN,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.926,3.987,none,0.3869,0.5,0.6855,1.0,0.5,0.5689
+ESFRKFGDQRYQIFTSWVS,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.816,2.996,none,0.3869,0.5,0.6822,1.0,0.5,0.5684
+LKLNYHPASEKVQALDEK,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-0.939,4.896,none,0.3869,0.5,0.6702,1.0,0.5,0.5666
+SNNNNNGLKNNTEPIYAQV,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-1.363,2.009,motif_NG,0.3869,0.5,0.7857,0.88,0.5,0.5659
+NEDFNTGKNSEL,12,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-1.683,3.986,motif_NS,0.3869,0.5,0.7743,0.88,0.5,0.5642
+QAKLDNYATNSHTRINSN,18,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-1.389,2.914,motif_NS,0.3869,0.5,0.7741,0.88,0.5,0.5642
+NGLKNNTEPIYAQVNKKKA,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-1.289,2.01,motif_NG,0.3869,0.5,0.7737,0.88,0.5,0.5641
+MFVNYSNFKYTNASKSPD,18,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.867,2.006,ox_M,0.3869,0.5,0.7034,0.94,0.5,0.5626
+QEKFLKTTHSSHSGGLVS,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-0.667,3.827,none,0.3869,0.5,0.6426,1.0,0.5,0.5625
+ETNEVALKLNYHPASEKV,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-0.739,4.9,none,0.3869,0.5,0.6376,1.0,0.5,0.5617
+RPDPKRTIQKKSEPGLLF,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-1.278,2.996,motif_DP,0.3869,0.5,0.7548,0.88,0.5,0.5613
+NPEWLKLVNDKI,12,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.667,2.995,none,0.3869,0.5,0.6322,1.0,0.5,0.5609
+GRSASPEPIYAQVAKKV,17,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.441,2.009,none,0.3869,0.5,0.6323,1.0,0.5,0.5609
+LSKYTINP,8,Urease subunit beta (UniProt:P69996),1,-0.438,1.018,none,0.3869,0.5,0.6292,1.0,0.5,0.5605
+TIQKKSEPGLLFSTGLDK,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-0.494,2.996,none,0.3869,0.5,0.6275,1.0,0.5,0.5602
+DKAAEAIINELKKASKKVGG,20,Chaperonin GroEL (UniProt:P42383),1,-0.545,3.987,none,0.3869,0.5,0.6265,1.0,0.5,0.56
+LSELDIQEKFLKTTHSSH,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-0.739,5.804,none,0.3869,0.5,0.6235,1.0,0.5,0.5596
+DYAHHPTEISAT,12,UDP-N-acetylmuramate--L-alanine ligase (UniProt:O25340),1,-0.867,4.814,none,0.3869,0.5,0.6223,1.0,0.5,0.5594
+SEYDKIGFNQKNMKDYSDS,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-1.705,4.971,"motif_DS,ox_M",0.3869,0.5,0.7976,0.82,0.5,0.5587
+IPTPQPVYY,9,Urease subunit beta (UniProt:P69996),1,-0.322,1.019,none,0.3869,0.5,0.6144,1.0,0.5,0.5582
+GEELKFGGGKTL,12,Urease subunit beta (UniProt:P69996),1,-0.558,3.0,none,0.3869,0.5,0.6145,1.0,0.5,0.5582
+IQGLPPEARDLLDERGNFF,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.563,4.972,none,0.3869,0.5,0.612,1.0,0.5,0.5579
+SPEEPIYAQVAKKVSAKID,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.474,3.987,none,0.3869,0.5,0.612,1.0,0.5,0.5579
+KRYLSKYTINPAIAHGIS,18,Urease subunit beta (UniProt:P69996),1,-0.278,1.928,none,0.3869,0.5,0.6089,1.0,0.5,0.5574
+KIFANIMQEIDKKLTQKN,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-0.75,2.996,ox_M,0.3869,0.5,0.669,0.94,0.5,0.5574
+ATSAINRKIDRINKIASAG,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.253,2.005,none,0.3869,0.5,0.6053,1.0,0.5,0.5569
+SVDSSDKDDFSFAQKKEG,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-1.372,5.956,motif_DS,0.3869,0.5,0.7241,0.88,0.5,0.5567
+QTALKVEQILQNQGYKVI,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-0.244,2.009,none,0.3869,0.5,0.6022,1.0,0.5,0.5564
+AGQATSPEEPIYATIDFDE,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.574,5.964,none,0.3869,0.5,0.5991,1.0,0.5,0.5559
+KEELGLERQVL,11,Urease subunit beta (UniProt:P69996),1,-0.655,3.99,none,0.3869,0.5,0.5985,1.0,0.5,0.5558
+VSMYGPTTGDK,11,Urease subunit beta (UniProt:P69996),1,-0.655,2.005,ox_M,0.3869,0.5,0.6491,0.94,0.5,0.5544
+KEGLRNITAGANPIEVKRGM,20,Chaperonin GroEL (UniProt:P42383),1,-0.59,3.0,ox_M,0.3869,0.5,0.6476,0.94,0.5,0.5542
+SAAVNDLSKVGLSREQELT,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.316,3.986,none,0.3869,0.5,0.5863,1.0,0.5,0.554
+ADSARTQLDKIR,12,Flagellin B (UniProt:Q07911),1,-1.083,2.991,motif_DS,0.3869,0.5,0.7,0.88,0.5,0.5531
+NYAINSHTRINS,12,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.917,1.927,motif_NS,0.3869,0.5,0.6977,0.88,0.5,0.5527
+IYAQVAKKVSAKIDQLNEA,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.153,2.997,none,0.3869,0.5,0.5744,1.0,0.5,0.5522
+MFAHHGKAKYDA,12,Urease subunit beta (UniProt:P69996),1,-0.775,3.823,ox_M,0.3869,0.5,0.6305,0.94,0.5,0.5516
+SIKEDVQF,8,Urease subunit beta (UniProt:P69996),1,-0.463,2.995,none,0.3869,0.5,0.5641,1.0,0.5,0.5507
+QALDEKILLLRPAFQYSD,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-0.194,3.983,none,0.3869,0.5,0.5634,1.0,0.5,0.5506
+PASEKVQALDEKILLLRP,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-0.156,3.986,none,0.3869,0.5,0.557,1.0,0.5,0.5496
+ILLLRPAFQYSDNIAKEY,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-0.033,2.997,none,0.3869,0.5,0.5526,1.0,0.5,0.549
+SKSPNKGVGATNGASHLEA,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.737,2.918,motif_NG,0.3869,0.5,0.6705,0.88,0.5,0.5486
+GMLTQKNPEWLKLVNDKIV,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.347,2.996,ox_M,0.3869,0.5,0.606,0.94,0.5,0.548
+VAKKVSAKIDQLNEATSAI,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,0.021,2.996,none,0.3869,0.5,0.5462,1.0,0.5,0.548
+AIVPNTEPEHL,11,UDP-N-acetylmuramate--L-alanine ligase (UniProt:O25340),1,-0.3,3.908,none,0.3869,0.5,0.543,1.0,0.5,0.5475
+IASAGKGVGGFSGAGRSAS,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,0.247,1.018,none,0.3869,0.5,0.5386,1.0,0.5,0.5469
+KDDFSFAQKKEGYLAVAM,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-0.406,3.983,ox_M,0.3869,0.5,0.5977,0.94,0.5,0.5467
+AEVEHDYTI,9,Urease subunit beta (UniProt:P69996),1,-0.578,4.895,none,0.3869,0.5,0.5353,1.0,0.5,0.5464
+VEGMQFDRGYLSPYF,15,Chaperonin GroEL (UniProt:P42383),1,-0.353,2.996,ox_M,0.3869,0.5,0.5952,0.94,0.5,0.5463
+LLYGDNGGPEARHDWNATV,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.816,4.891,motif_NG,0.3869,0.5,0.6542,0.88,0.5,0.5462
+DYSDSFKFSTKLNNAVKDI,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.721,3.979,motif_DS,0.3869,0.5,0.6523,0.88,0.5,0.5459
+TTHSSHSGGLVSTMVKGT,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-0.189,2.835,ox_M,0.3869,0.5,0.5803,0.94,0.5,0.5441
+TSKPANKVSLAQLFSIF,17,Urease subunit beta (UniProt:P69996),1,0.353,1.018,none,0.3869,0.5,0.5196,1.0,0.5,0.544
+LRAAEEYSM,9,Urease subunit beta (UniProt:P69996),1,-0.478,3.0,ox_M,0.3869,0.5,0.5781,0.94,0.5,0.5438
+EQILQNQGYKVISVDSSD,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-0.628,3.983,motif_DS,0.3869,0.5,0.6338,0.88,0.5,0.5431
+NGEIVLRPDPKRTIQKKS,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-1.267,2.996,"motif_NG,motif_DP",0.3869,0.5,0.753,0.76,0.5,0.543
+DELDVVEGMQFDRGYLS,17,Chaperonin GroEL (UniProt:P42383),1,-0.453,5.96,ox_M,0.3869,0.5,0.5692,0.94,0.5,0.5424
+AKYDANITFV,10,Urease subunit beta (UniProt:P69996),1,0.22,2.005,none,0.3869,0.5,0.5019,1.0,0.5,0.5414
+QGYKVISVDSSDKDDFSF,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-0.65,4.966,motif_DS,0.3869,0.5,0.6221,0.88,0.5,0.5414
+IEAGAIGFKIHEDWG,15,Urease subunit beta (UniProt:P69996),1,0.013,4.895,none,0.3869,0.5,0.5002,1.0,0.5,0.5411
+LDVEGVADKDPNYKFNQLL,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.589,4.97,motif_DP,0.3869,0.5,0.6163,0.88,0.5,0.5405
+LKNSTEPIYAKV,12,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.408,2.009,motif_NS,0.3869,0.5,0.6132,0.88,0.5,0.5401
+AEEYSMNLGF,10,Urease subunit beta (UniProt:P69996),1,-0.27,3.0,ox_M,0.3869,0.5,0.5536,0.94,0.5,0.5401
+GGGTGPADGTNATTI,15,Urease subunit beta (UniProt:P69996),1,-0.353,2.004,motif_DG,0.3869,0.5,0.6138,0.88,0.5,0.5401
+YVGSVEVGK,9,Urease subunit beta (UniProt:P69996),1,0.256,2.009,none,0.3869,0.5,0.4897,1.0,0.5,0.5395
+IKSALNKIFANIMQEIDK,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,0.006,2.996,ox_M,0.3869,0.5,0.5462,0.94,0.5,0.539
+QVATISAN,8,Chaperonin GroEL (UniProt:P42383),1,0.475,1.017,none,0.3869,0.5,0.481,1.0,0.5,0.5382
+RGNFFKFTLGDVEMLDVEG,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.079,4.973,ox_M,0.3869,0.5,0.5333,0.94,0.5,0.5371
+DNSNDAIKSALNKIFANI,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-0.272,2.991,motif_NS,0.3869,0.5,0.5915,0.88,0.5,0.5368
+TLVGNGLSKTEATTLTKNF,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.168,2.009,motif_NG,0.3869,0.5,0.5915,0.88,0.5,0.5368
+GVKPNMIIK,9,Urease subunit beta (UniProt:P69996),1,0.2,1.018,ox_M,0.3869,0.5,0.5296,0.94,0.5,0.5365
+TMVKGTDNSNDAIKSALN,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-0.594,2.991,"motif_NS,ox_M",0.3869,0.5,0.6438,0.82,0.5,0.5356
+EEITQVATISANSDH,15,Chaperonin GroEL (UniProt:P42383),1,-0.46,4.895,motif_NS,0.3869,0.5,0.5771,0.88,0.5,0.5346
+EEITQVATISANSDHNIGKL,20,Chaperonin GroEL (UniProt:P42383),1,-0.32,4.895,motif_NS,0.3869,0.5,0.5772,0.88,0.5,0.5346
+INSNVQSGTINEKATGMLTQ,20,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.435,2.008,"motif_NS,ox_M",0.3869,0.5,0.6363,0.82,0.5,0.5345
+LCQLTHMDKCFY,12,Adenosylmethionine-8-amino-7-oxononanoate aminotransferase (UniProt:O25627),1,0.1,3.01,ox_M,0.3869,0.5,0.5073,0.94,0.5,0.5332
+GLLFSTGLDKMEG,13,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,0.192,2.995,ox_M,0.3869,0.5,0.498,0.94,0.5,0.5318
+YSMNLGFLAK,10,Urease subunit beta (UniProt:P69996),1,0.42,1.018,ox_M,0.3869,0.5,0.497,0.94,0.5,0.5316
+ATEALAGEGL,10,Urease subunit beta (UniProt:P69996),1,0.45,2.999,none,0.3869,0.5,0.4367,1.0,0.5,0.5316
+SGGLVSTMVKGTDNSNDA,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-0.389,2.991,"motif_NS,ox_M",0.3869,0.5,0.6104,0.82,0.5,0.5306
+ALIVDYTGIYK,11,Urease subunit beta (UniProt:P69996),1,0.7,2.006,none,0.3869,0.5,0.4289,1.0,0.5,0.5304
+AFFGVKPNM,9,Urease subunit beta (UniProt:P69996),1,0.456,1.018,ox_M,0.3869,0.5,0.4881,0.94,0.5,0.5303
+VKGKSIADVLNM,12,UvrABC system protein A (UniProt:P56474),1,0.367,2.005,ox_M,0.3869,0.5,0.4874,0.94,0.5,0.5302
+NSDLQKSVKNGVNGTLVGN,19,Cytotoxicity-associated immunodominant antigen (UniProt:P55980),1,-0.637,2.005,"motif_NG,motif_NS",0.3869,0.5,0.6677,0.76,0.5,0.5302
+WMLRAAEEYSMNLGF,15,Urease subunit beta (UniProt:P69996),1,-0.04,3.0,ox_M,0.3869,0.5,0.5443,0.88,0.5,0.5297
+STGLDKMEGVLIPAGFIK,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,0.456,2.995,ox_M,0.3869,0.5,0.4731,0.94,0.5,0.528
+PAGFIKVTILEPMSGESL,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,0.561,2.999,ox_M,0.3869,0.5,0.4559,0.94,0.5,0.5255
+DSFTMDLSELDIQEKFLK,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-0.428,5.96,"motif_DS,ox_M",0.3869,0.5,0.5706,0.82,0.5,0.5247
+EPGLLFSTGLDKMEGVLI,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,0.55,3.986,ox_M,0.3869,0.5,0.4424,0.94,0.5,0.5234
+PAFFGVKPNMIIKGGFIA,18,Urease subunit beta (UniProt:P69996),1,0.883,1.018,ox_M,0.3869,0.5,0.4344,0.94,0.5,0.5222
+IALSQMGDA,9,Urease subunit beta (UniProt:P69996),1,0.622,2.004,ox_M,0.3869,0.5,0.4303,0.94,0.5,0.5216
+DGVITVEEAKGIEDELDVVEGMQFDRGYLS,30,Chaperonin GroEL (UniProt:P42383),1,-0.263,9.92,"motif_DG,ox_M",0.3869,0.5,0.544,0.82,0.5,0.5207
+DLVLWSPAFFGVKPNMIIKGGFIALSQMGD,30,Urease subunit beta (UniProt:P69996),1,0.667,2.991,ox_M,0.3869,0.5,0.4575,0.88,0.5,0.5167
+AQKKEGYLAVAMNGEIVL,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,0.217,3.0,"motif_NG,ox_M",0.3869,0.5,0.5119,0.82,0.5,0.5159
+TEAEHMDMLM,10,Urease subunit beta (UniProt:P69996),1,-0.31,4.895,ox_M,0.3869,0.5,0.5071,0.82,0.5,0.5151
+AFASGVTTM,9,Urease subunit beta (UniProt:P69996),1,1.1,1.017,ox_M,0.3869,0.5,0.3834,0.94,0.5,0.5146
+TLHDMGIFSITSSDS,15,Urease subunit beta (UniProt:P69996),1,0.153,3.9,"motif_DS,ox_M",0.3869,0.5,0.496,0.82,0.5,0.5135
+MEGVLIPAGFIKVTILEP,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,1.133,2.999,ox_M,0.3869,0.5,0.3629,0.94,0.5,0.5115
+IADAMEKVGKDGVITV,16,Chaperonin GroEL (UniProt:P42383),1,0.456,3.982,"motif_DG,ox_M",0.3869,0.5,0.4499,0.82,0.5,0.5066
+YLAVAMNGEIVLRPDPKR,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,-0.128,2.996,"motif_NG,motif_DP,ox_M",0.3869,0.5,0.5679,0.7,0.5,0.5063
+MSGESLDSFTMDLSELDI,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,0.039,5.959,"motif_DS,ox_M",0.3869,0.5,0.4947,0.76,0.5,0.5043
+VTILEPMSGESLDSFTMD,18,Neuraminyllactose-binding hemagglutinin (UniProt:P55969),1,0.172,4.972,"motif_DS,ox_M",0.3869,0.5,0.4884,0.76,0.5,0.5033
+AEHMDMLMV,9,Urease subunit beta (UniProt:P69996),1,0.589,3.904,ox_M,0.3869,0.5,0.3766,0.82,0.5,0.4956
+VEVGKVADLVL,11,Urease subunit beta (UniProt:P69996),1,1.355,2.995,high_hydrophobicity,0.3869,0.5,0.2974,0.75,0.5,0.4732
+IILENILLF,9,Other Helicobacter pylori protein,1,2.3,2.008,high_hydrophobicity,0.3869,0.5,0.2875,0.75,0.5,0.4717
+LIVENAPIL,9,DNA polymerase I (UniProt:P56105),1,1.556,2.008,high_hydrophobicity,0.3869,0.5,0.2875,0.75,0.5,0.4717
+LLIERFLFL,9,Competence protein ComB (UniProt:O25204),1,1.922,2.008,high_hydrophobicity,0.3869,0.5,0.2875,0.75,0.5,0.4717
+LMLERALLF,9,Cytochrome c biogenesis protein (CcdA) (UniProt:O25044),1,1.522,2.008,"ox_M,high_hydrophobicity",0.3869,0.5,0.2875,0.69,0.5,0.4627
+LMLERALLV,9,Cytochrome c biogenesis protein (CcdA) (UniProt:O25044),1,1.678,2.008,"ox_M,high_hydrophobicity",0.3869,0.5,0.2875,0.69,0.5,0.4627
+MLLENGLLA,9,Signal recognition particle protein (UniProt:P56005),1,1.278,2.008,"motif_NG,ox_M,high_hydrophobicity",0.3869,0.5,0.3236,0.57,0.5,0.4501
+IIINSCTV,8,Putative methylthiotransferase HP_0285 (UniProt:P56130),1,1.9,1.065,"motif_NS,unpaired_C,high_hydrophobicity",0.3869,0.5,0.3127,0.48,0.5,0.435

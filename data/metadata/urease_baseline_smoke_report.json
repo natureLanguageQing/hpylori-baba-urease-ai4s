@@ -1,0 +1,120 @@
+{
+  "random": {
+    "n_molecules": 86,
+    "n_cliff_molecules": 2,
+    "n_cliff_pairs": 1,
+    "split_mode": "random",
+    "split_sizes": {
+      "train": 60,
+      "val": 9,
+      "test": 17
+    },
+    "mean_test_max_tanimoto": 0.5757,
+    "results": [
+      {
+        "model": "Ridge_ECFP4_Phys",
+        "split": "random",
+        "RMSE": 0.5357,
+        "MAE": 0.3851,
+        "R2": 0.5645,
+        "Spearman": 0.7255,
+        "Pearson": 0.8384,
+        "RMSE_cliff": null,
+        "RMSE_non_cliff": 0.5357,
+        "ROC_AUC": 0.6875,
+        "PR_AUC": 0.1667,
+        "MCC": 0.0,
+        "F1": 0.0
+      },
+      {
+        "model": "SVR_RBF_ECFP4_Phys",
+        "split": "random",
+        "RMSE": 0.6274,
+        "MAE": 0.4215,
+        "R2": 0.4027,
+        "Spearman": 0.75,
+        "Pearson": 0.7612,
+        "RMSE_cliff": null,
+        "RMSE_non_cliff": 0.6274,
+        "ROC_AUC": 0.8125,
+        "PR_AUC": 0.25,
+        "MCC": 0.0,
+        "F1": 0.0
+      },
+      {
+        "model": "RF_ECFP4_Phys",
+        "split": "random",
+        "RMSE": 0.4984,
+        "MAE": 0.3536,
+        "R2": 0.6231,
+        "Spearman": 0.8039,
+        "Pearson": 0.8032,
+        "RMSE_cliff": null,
+        "RMSE_non_cliff": 0.4984,
+        "ROC_AUC": 0.9375,
+        "PR_AUC": 0.5,
+        "MCC": 0.0,
+        "F1": 0.0
+      }
+    ]
+  },
+  "scaffold": {
+    "n_molecules": 86,
+    "n_cliff_molecules": 2,
+    "n_cliff_pairs": 1,
+    "split_mode": "scaffold",
+    "split_sizes": {
+      "train": 60,
+      "val": 9,
+      "test": 17
+    },
+    "mean_test_max_tanimoto": 0.2912,
+    "results": [
+      {
+        "model": "Ridge_ECFP4_Phys",
+        "split": "scaffold",
+        "RMSE": 0.7683,
+        "MAE": 0.6562,
+        "R2": 0.4584,
+        "Spearman": 0.7966,
+        "Pearson": 0.7821,
+        "RMSE_cliff": null,
+        "RMSE_non_cliff": 0.7683,
+        "ROC_AUC": 0.875,
+        "PR_AUC": 0.3333,
+        "MCC": 0.0,
+        "F1": 0.0
+      },
+      {
+        "model": "SVR_RBF_ECFP4_Phys",
+        "split": "scaffold",
+        "RMSE": 0.9124,
+        "MAE": 0.7382,
+        "R2": 0.2361,
+        "Spearman": 0.7917,
+        "Pearson": 0.7645,
+        "RMSE_cliff": null,
+        "RMSE_non_cliff": 0.9124,
+        "ROC_AUC": 0.9375,
+        "PR_AUC": 0.5,
+        "MCC": 0.0,
+        "F1": 0.0
+      },
+      {
+        "model": "RF_ECFP4_Phys",
+        "split": "scaffold",
+        "RMSE": 0.7545,
+        "MAE": 0.5772,
+        "R2": 0.4777,
+        "Spearman": 0.7255,
+        "Pearson": 0.7405,
+        "RMSE_cliff": null,
+        "RMSE_non_cliff": 0.7545,
+        "ROC_AUC": 0.8125,
+        "PR_AUC": 0.25,
+        "MCC": 0.0,
+        "F1": 0.0
+      }
+    ]
+  }
+}

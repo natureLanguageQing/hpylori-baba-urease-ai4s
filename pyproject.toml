@@ -1,0 +1,30 @@
+[project]
+name = "hpylori-baba-urease-ai4s"
+version = "0.1.0"
+description = "H. pylori Direction 4: Small-molecule Urease inhibitor screening and BabA anti-escape multi-epitope vaccine / blocking antibody AI4S baseline pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "requests>=2.31",
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scipy>=1.10",
+  "scikit-learn>=1.3",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+chem = ["rdkit>=2023.9"]
+boosting = ["lightgbm>=4.0", "shap>=0.44"]
+dl = ["torch>=2.2", "transformers>=4.40"]
+gnn = ["torch-geometric>=2.5", "chemprop>=2.0"]
+bio = ["biopython>=1.83", "fair-esm>=2.0"]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]

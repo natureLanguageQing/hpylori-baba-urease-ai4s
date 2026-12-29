@@ -1,0 +1,55 @@
+project:
+  name: hpylori-baba-urease-ai4s
+  direction: "Direction 4: Targeting H. pylori BabA Adhesin & Urease"
+  seed: 42
+
+chembl:
+  base_url: "https://www.ebi.ac.uk/chembl/api/data"
+  primary_targets:
+    - id: "CHEMBL3885651"
+      role: "H. pylori 26695 Urease subunit alpha/beta (PROTEIN COMPLEX, primary species-specific dataset)"
+    - id: "CHEMBL5325"
+      role: "H. pylori Urease (SINGLE PROTEIN, secondary/legacy subset — merge carefully after dedup)"
+  reference_targets:
+    - id: "CHEMBL4161"
+      role: "Jack bean (Canavalia ensiformis) Urease — cross-species reference ONLY (do NOT mix blindly!)"
+    - id: "CHEMBL2364683"
+      role: "Bacterial urease (protein complex)"
+    - id: "CHEMBL612600"
+      role: "H. pylori whole-organism MIC/IC50 phenotypes"
+  activity_types: ["IC50", "Ki", "Kd", "EC50", "MIC", "Inhibition"]
+  sample_limit: 120
+
+pdb:
+  search_url: "https://search.rcsb.org/rcsbsearch/v2/query"
+  data_url: "https://data.rcsb.org/rest/v1/core/entry"
+  nonpolymer_url: "https://data.rcsb.org/rest/v1/core/nonpolymer_entity"
+  representative_urease: ["6ZJA", "1E9Y", "1E9Z", "6QSU", "8HC1", "9S33"]
+  representative_baba: ["4ZH0", "4ZH7", "5F7K", "5F7M", "5F7N", "8R4P", "7ZQT"]
+
+iedb:
+  base_url: "https://query-api.iedb.org"
+  organism_iri: "NCBITaxon:210"
+  organism_name_ilike: "*Helicobacter pylori*"
+  sample_limit: 25
+  key_antigens: ["urease", "ureB", "ureA", "BabA", "adhesin", "CagA", "VacA", "HpaA"]
+
+urease_qsar:
+  split: "scaffold"          # scaffold | random
+  test_size: 0.2
+  val_size: 0.1
+  cliff_tanimoto_threshold: 0.70
+  cliff_delta_pactivity: 1.0
+  active_pactivity_threshold: 5.0   # IC50 <= 10 uM
+  fingerprint_radius: 2
+  fingerprint_nbits: 2048
+
+baba_epitope:
+  min_length: 8
+  max_length: 25
+  weights:
+    experimental_evidence: 0.30
+    conservation: 0.25
+    acid_resistance_surface: 0.15
+    developability_safety: 0.15
+    anti_escape_plm_hook: 0.15
