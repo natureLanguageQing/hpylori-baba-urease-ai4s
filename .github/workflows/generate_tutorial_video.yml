@@ -1,0 +1,45 @@
+name: Generate Hands-On Tutorial Video (1080p MP4)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render-tutorial-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install ffmpeg, Noto CJK fonts, Pillow & edge-tts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+          pip install --upgrade pip
+          pip install pillow edge-tts gTTS
+      - name: Build 12-Slide 1080p Hands-On Tutorial Video
+        run: python3 scripts/build_tutorial_video.py
+      - name: Upload Tutorial MP4 & Manifest Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: hpylori-direction4-tutorial-video
+          path: |
+            video/hpylori_direction4_tutorial_hands_on.mp4
+            video/tutorial_manifest.json
+      - name: Publish Tutorial MP4 to GitHub Release (v0.5.0-hands-on-tutorial)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v0.5.0-hands-on-tutorial"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" video/hpylori_direction4_tutorial_hands_on.mp4 video/tutorial_manifest.json --clobber
+          else
+            gh release create "$TAG" video/hpylori_direction4_tutorial_hands_on.mp4 video/tutorial_manifest.json \
+              --title "H. pylori 方向 4 手把手复现实战教程视频（贝能达医养康研究院）" \
+              --notes "12 页 1080p 全高清中文实战教程（含真实终端命令、核心代码拆解、ChEMBL/IEDB/PDB 避坑指南、9S33 双镍对接技巧、162 株 BabA + ESM-2 650M 与 3 步迁移新靶点指南）。"
+          fi
