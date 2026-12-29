@@ -1,0 +1,23 @@
+{
+  "pdb_id": "9S33",
+  "ligand": "FIA",
+  "n_native_heavy_atoms": 27,
+  "n_docked_heavy_atoms": 27,
+  "top1_vina_kcal": -7.616,
+  "top1_min_ni_dist_A": 2.47,
+  "top1_heavy_rmsd_A": 4.322,
+  "best_of_9_heavy_rmsd_A": 4.267,
+  "all_pose_rmsds_A": [
+    4.322,
+    4.397,
+    5.411,
+    4.267,
+    5.031,
+    5.528,
+    4.97,
+    5.152,
+    5.786
+  ],
+  "gate_top1_lt_2A": false,
+  "gate_best9_lt_2A": false
+}
