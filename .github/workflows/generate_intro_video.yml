@@ -1,0 +1,30 @@
+name: Generate Project Introduction Video (1080p MP4)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render-intro-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install ffmpeg, Noto CJK fonts, Pillow & edge-tts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+          pip install --upgrade pip
+          pip install pillow edge-tts gTTS
+      - name: Build 1080p Chinese Narrated Introduction Video
+        run: python3 scripts/build_intro_video.py
+      - name: Upload MP4 video & manifest artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: hpylori-direction4-intro-video
+          path: |
+            video/hpylori_direction4_intro.mp4
+            video/video_manifest.json

@@ -11,4 +11,5 @@ build/
 data/structures/*.pdb
 data/structures/*.cif
 results/
+video/*.mp4
 .cache/
