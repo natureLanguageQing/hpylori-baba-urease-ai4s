@@ -345,7 +345,7 @@ def main() -> None:
 
 ### 1.1 6 模型 5-Seed 消融与 SHAP 活性-类药性权衡
 - **Random 5-seed (`max_Tan = 0.700`)**：`LightGBM_ECFP4_Phys` 最佳（RMSE **`0.6116 ± 0.0381`**，$R^2 = 0.5935$，ROC-AUC **`0.9280`**）。
-- **Scaffold 5-seed (`max_Tan = 0.394`)**：`RF_ECFP4_Phys` 最佳（RMSE **`0.8876 ± 0.1804`**，$R^2 = 0.3188$，Spearman **`0.5423`**，$\text{RMSE}_{{\\text{{cliff}}}} = 0.7529$，ROC-AUC **`0.7677`**）；从头训练的 `PyTorch_MPNN_2D` 与 `ResMLP` 在 384 小样本陌生骨架上过拟合（$R^2 < 0$）。
+- **Scaffold 5-seed (`max_Tan = 0.394`)**：`RF_ECFP4_Phys` 最佳（RMSE **`0.8876 ± 0.1804`**，$R^2 = 0.3188$，Spearman **`0.5423`**，$\\text{{RMSE}}_{{\\text{{cliff}}}} = 0.7529$，ROC-AUC **`0.7677`**）；从头训练的 `PyTorch_MPNN_2D` 与 `ResMLP` 在 384 小样本陌生骨架上过拟合（$R^2 < 0$）。
 - **SHAP 关键洞察**：`QED` 为头号影响因子（`mean_abs_shap = 0.2441`，高值负贡献 `-0.1539`），量化揭示传统羟肟酸抑制剂的类药性短板。
 
 ![Figure 1: Urease Ablation and SHAP](./figures/fig1_urease_ablation.png)
