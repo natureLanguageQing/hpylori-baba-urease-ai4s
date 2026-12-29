@@ -24,8 +24,8 @@ jobs:
           pip install pillow
       - name: Render 16:9 Cover
         run: python3 scripts/build_cover_16x9.py
-      - name: Upload Cover to GitHub Release (v0.4.5-intro-video)
+      - name: Upload Covers (16:9 & 3:4) to GitHub Release (v0.4.5-intro-video)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release upload v0.4.5-intro-video video/hpylori_direction4_cover_16x9.png --clobber
+          gh release upload v0.4.5-intro-video video/hpylori_direction4_cover_16x9.png video/hpylori_direction4_cover_3x4.png --clobber

@@ -113,6 +113,71 @@ def main() -> None:
     img.save(out_png)
     print(f"Saved 16:9 (4:3 center-safe) cover -> {out_png} ({out_png.stat().st_size} bytes)")
 
+    # Also render dedicated 3:4 vertical cover (1080x1440) for Douyin/Kuaishou 竖封面3:4 slot
+    vw, vh = 1080, 1440
+    vcx = vw // 2
+    vimg = Image.new("RGB", (vw, vh), (9, 17, 38))
+    vd = ImageDraw.Draw(vimg)
+    vd.ellipse([-200, -140, 420, 480], fill=(17, 38, 72))
+    vd.ellipse([660, 920, 1340, 1600], fill=(16, 48, 78))
+    vd.rectangle([0, 0, vw, 16], fill=(46, 196, 182))
+    vd.rectangle([0, vh - 16, vw, vh], fill=(245, 166, 35))
+
+    # Top badge (wide padding inside [90, 990])
+    fb_v = ImageFont.truetype(f_bold, 34)
+    vb_txt = "贝能达医养康研究院 · AI4S"
+    vbw = vd.textlength(vb_txt, font=fb_v)
+    vd.rounded_rectangle([vcx - vbw / 2 - 34, 96, vcx + vbw / 2 + 34, 166], radius=35, fill=(18, 52, 74), outline=(46, 196, 182), width=3)
+    vd.text((vcx - vbw / 2, 108), vb_txt, font=fb_v, fill=(46, 196, 182))
+
+    # Big stacked headline (fits comfortably inside 1080 width)
+    ft1 = ImageFont.truetype(f_bold, 96)
+    ft2 = ImageFont.truetype(f_bold, 80)
+    ft3 = ImageFont.truetype(f_bold, 80)
+    for txt, fnt, y, col in [
+        ("AI 攻克", ft1, 224, (255, 255, 255)),
+        ("幽门螺杆菌", ft1, 344, (255, 255, 255)),
+        ("双靶点药物与", ft2, 486, (245, 190, 55)),
+        ("抗逃逸疫苗", ft3, 588, (245, 190, 55)),
+    ]:
+        tw = vd.textlength(txt, font=fnt)
+        vd.text((vcx - tw / 2 + 3, y + 3), txt, font=fnt, fill=(4, 8, 20))
+        vd.text((vcx - tw / 2, y), txt, font=fnt, fill=col)
+
+    # Subtitle
+    fsub_v = ImageFont.truetype(f_bold, 34)
+    for txt, y in [
+        ("Urease 1.95Å 双镍对接", 714),
+        ("BabA 162株 ESM-2 650M", 768),
+    ]:
+        tw = vd.textlength(txt, font=fsub_v)
+        vd.text((vcx - tw / 2, y), txt, font=fsub_v, fill=(195, 224, 240))
+
+    # 3 stacked KPI cards
+    vpills = [
+        ("384 分子", "6 模型消融 + 3.0Å 双镍门禁", (46, 196, 182)),
+        ("162 临床株", "精准避开 G242 免疫逃逸热点", (245, 166, 35)),
+        ("MIT 开源", "GitHub Actions 全云端复现", (231, 111, 81)),
+    ]
+    for i, (kb, ks, col) in enumerate(vpills):
+        py = 856 + i * 144
+        vd.rounded_rectangle([96, py, vw - 96, py + 118], radius=20, fill=(20, 34, 66), outline=col, width=4)
+        fkb = ImageFont.truetype(f_bold, 46)
+        fks = ImageFont.truetype(f_reg, 30)
+        vd.text((134, py + 30), kb, font=fkb, fill=col)
+        vd.text((400, py + 40), ks, font=fks, fill=(235, 242, 250))
+
+    # Bottom footer pill
+    ff_v = ImageFont.truetype(f_bold, 32)
+    vfoot = "研究背景 · 研究目标 · Stage 1–4.5 进展"
+    vfw = vd.textlength(vfoot, font=ff_v)
+    vd.rounded_rectangle([vcx - vfw / 2 - 34, 1308, vcx + vfw / 2 + 34, 1378], radius=16, fill=(16, 40, 68), outline=(72, 108, 160), width=2)
+    vd.text((vcx - vfw / 2, 1322), vfoot, font=ff_v, fill=(244, 247, 252))
+
+    out_3x4 = out_dir / "hpylori_direction4_cover_3x4.png"
+    vimg.save(out_3x4)
+    print(f"Saved 3:4 vertical cover -> {out_3x4} ({out_3x4.stat().st_size} bytes)")
+
 
 if __name__ == "__main__":
     main()
