@@ -1,5 +1,6 @@
 # 研究方案：幽门螺杆菌方向 4 — 靶向 BabA 黏附素 / Urease 脲酶的小分子抑制剂筛选与 AI 多表位疫苗设计
 
+> **研究机构**：**贝能达医养康研究院**
 > 版本：v0.1（Stage-1 前期筹备完成版，2026-12-29）
 > 工作目录：`/Users/yanguangqing/.gemini/antigravity/scratch/hpylori-baba-urease-ai4s`
 

@@ -1,6 +1,9 @@
 # H. pylori Direction 4: BabA Adhesin / Urease AI4S Baseline Pipeline
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+![Organization](https://img.shields.io/badge/Organization-%E8%B4%9D%E8%83%BD%E8%BE%BE%E5%8C%BB%E5%85%BB%E5%BA%B7%E7%A0%94%E7%A9%B6%E9%99%A2-2E8B57)
+
+> **研究机构**：**贝能达医养康研究院**
 
 针对**幽门螺杆菌（*Helicobacter pylori*）方向 4**的开源 AI4S 研究与可复现计算流水线：**靶向 Urease（脲酶）的小分子抑制剂筛选**与**靶向 BabA（血型抗原结合黏附素）/ UreB 的抗逃逸多表位疫苗及阻断抗体计算设计**。
 

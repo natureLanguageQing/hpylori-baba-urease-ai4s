@@ -1,5 +1,6 @@
 # Stage-3 & Stage-4 云端综合实验报告（2026-12-29）
 
+> **研究机构**：**贝能达医养康研究院**
 > 全部 Stage-3 / Stage-4 / Stage-4.5 计算任务均在 **GitHub Actions (`ubuntu-latest`)** 云端完成，可一键复现。
 
 ---

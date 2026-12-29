@@ -3,6 +3,7 @@ name = "hpylori-baba-urease-ai4s"
 version = "0.1.0"
 description = "H. pylori Direction 4: Small-molecule Urease inhibitor screening and BabA anti-escape multi-epitope vaccine / blocking antibody AI4S baseline pipeline"
 readme = "README.md"
+authors = [{ name = "贝能达医养康研究院" }]
 requires-python = ">=3.10"
 dependencies = [
   "requests>=2.31",
