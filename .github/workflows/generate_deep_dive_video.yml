@@ -1,0 +1,45 @@
+name: Generate Research Deep-Dive Video (Method->Problem->Discovery->Architecture)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render-deep-dive-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install ffmpeg, Noto CJK fonts, Pillow & edge-tts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+          pip install --upgrade pip
+          pip install pillow edge-tts gTTS
+      - name: Build 10-Slide 1080p Research Deep-Dive Video
+        run: python3 scripts/build_deep_dive_video.py
+      - name: Upload Deep-Dive MP4 & Manifest Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: hpylori-direction4-deep-dive-video
+          path: |
+            video/hpylori_direction4_research_deep_dive.mp4
+            video/deep_dive_manifest.json
+      - name: Publish Deep-Dive MP4 to GitHub Release (v0.6.0-research-deep-dive)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v0.6.0-research-deep-dive"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" video/hpylori_direction4_research_deep_dive.mp4 video/deep_dive_manifest.json --clobber
+          else
+            gh release create "$TAG" video/hpylori_direction4_research_deep_dive.mp4 video/deep_dive_manifest.json \
+              --title "H. pylori 方向 4 科研方法论与算法架构演进深度复盘视频（贝能达医养康研究院）" \
+              --notes "10 页 1080p 全高清中文深度复盘视频，严格按「用了什么方法 → 遇到什么问题 → 发现什么现象 → 推导出什么 → 优化了什么算法架构」五步闭环拆解五次关键科研转折。"
+          fi

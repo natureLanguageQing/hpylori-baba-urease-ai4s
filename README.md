@@ -7,6 +7,7 @@
 
 针对**幽门螺杆菌（*Helicobacter pylori*）方向 4**的开源 AI4S 研究与可复现计算流水线：**靶向 Urease（脲酶）的小分子抑制剂筛选**与**靶向 BabA（血型抗原结合黏附素）/ UreB 的抗逃逸多表位疫苗及阻断抗体计算设计**。
 
+- **科研方法论与算法架构演进深度复盘视频（方法→问题→现象→推导→架构优化）**：[GitHub Release 直接下载 `hpylori_direction4_research_deep_dive.mp4`](https://github.com/natureLanguageQing/hpylori-baba-urease-ai4s/releases/tag/v0.6.0-research-deep-dive)
 - **手把手复现实战教程视频（12 页 1080p，含完整命令与代码避坑）**：[GitHub Release 直接下载 `hpylori_direction4_tutorial_hands_on.mp4`](https://github.com/natureLanguageQing/hpylori-baba-urease-ai4s/releases/tag/v0.5.0-hands-on-tutorial)
 - **项目简介视频（8 页精简版，4 分 29 秒）**：[GitHub Release 直接下载 `hpylori_direction4_intro.mp4`](https://github.com/natureLanguageQing/hpylori-baba-urease-ai4s/releases/tag/v0.4.5-intro-video)
 - **研究方案**：[RESEARCH_PLAN.md](./RESEARCH_PLAN.md)
