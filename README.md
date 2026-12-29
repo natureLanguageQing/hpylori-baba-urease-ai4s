@@ -1,8 +1,13 @@
 # H. pylori Direction 4: BabA Adhesin / Urease AI4S Baseline Pipeline
 
-针对**幽门螺杆菌（*Helicobacter pylori*）方向 4**的前期筹备与 Baseline 代码骨架：**靶向 Urease（脲酶）的小分子抑制剂筛选**与**靶向 BabA（血型抗原结合黏附素）/ UreB 的抗逃逸多表位疫苗及阻断抗体计算设计**。
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-> 当前阶段（Stage-1）仅拉取轻量公开数据库 API 元数据与小样本验证接口，**不包含**大规模分子库或大型蛋白语言模型权重下载。
+针对**幽门螺杆菌（*Helicobacter pylori*）方向 4**的开源 AI4S 研究与可复现计算流水线：**靶向 Urease（脲酶）的小分子抑制剂筛选**与**靶向 BabA（血型抗原结合黏附素）/ UreB 的抗逃逸多表位疫苗及阻断抗体计算设计**。
+
+- **研究方案**：[RESEARCH_PLAN.md](./RESEARCH_PLAN.md)
+- **Stage-2 全量数据与结构映射报告**：[STAGE2_REPORT.md](./STAGE2_REPORT.md)
+- **Stage-3 & Stage-4 云端综合报告（含 4 张 300-DPI 图表）**：[STAGE3_4_REPORT.md](./STAGE3_4_REPORT.md)
+- **GitHub Actions 云端流水线**：[`.github/workflows/stage3_pipeline.yml`](./.github/workflows/stage3_pipeline.yml) · [`.github/workflows/stage4_pipeline.yml`](./.github/workflows/stage4_pipeline.yml) · [`.github/workflows/stage4_5_report_figures.yml`](./.github/workflows/stage4_5_report_figures.yml)
 
 ---
 
