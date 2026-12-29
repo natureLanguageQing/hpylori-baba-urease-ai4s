@@ -3,6 +3,9 @@ name: Generate Project Introduction Video (1080p MP4)
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   render-intro-video:
     runs-on: ubuntu-latest
@@ -28,3 +31,15 @@ jobs:
           path: |
             video/hpylori_direction4_intro.mp4
             video/video_manifest.json
+      - name: Publish MP4 to GitHub Release (v0.4.5-intro-video)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v0.4.5-intro-video"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" video/hpylori_direction4_intro.mp4 video/video_manifest.json --clobber
+          else
+            gh release create "$TAG" video/hpylori_direction4_intro.mp4 video/video_manifest.json \
+              --title "H. pylori 方向 4 项目介绍视频（贝能达医养康研究院）" \
+              --notes "1080p 全高清中文配音介绍视频（4分29秒），涵盖研究背景、研究目标与 Stage 1–4.5 云端研究进展（嵌入 4 张 300-DPI 实验图表）。"
+          fi
