@@ -1,0 +1,274 @@
+{
+  "cohort_stats": {
+    "ncbi_total_available": 3204,
+    "ncbi_ids_fetched": 250,
+    "merged_unique_sequences": 211
+  },
+  "patch_summary": {
+    "reference_frame": "4ZH7 chain A (485 aa)",
+    "uniprot_strains_aligned": 162,
+    "n_4zh7_leb_contact_residues": 16,
+    "n_7zqt_human_ab_contact_residues_raw": 14,
+    "n_7zqt_mapped_to_4zh7": 10,
+    "n_5f7k_nb_contact_residues_raw": 24,
+    "n_5f7k_mapped_to_4zh7": 19,
+    "overlap_leb_and_7zqt_ab": [
+      191,
+      231,
+      233,
+      234,
+      242,
+      243,
+      244,
+      245,
+      246
+    ],
+    "overlap_leb_and_5f7k_nb": [],
+    "overlap_7zqt_ab_and_5f7k_nb": [],
+    "mean_conservation_whole_baba": 0.9411,
+    "mean_conservation_leb_site": 0.9045,
+    "mean_conservation_7zqt_epitope": 0.8489,
+    "n_blocking_candidate_windows": 64
+  },
+  "esm2_model": "facebook/esm2_t33_650M_UR50D",
+  "esm2_650m_scored_residues": 17,
+  "mean_esm2_650m_leb_site": 1.2353,
+  "mean_esm2_650m_7zqt_ab": 1.0619,
+  "spearman_esm650m_vs_clinical_conservation": 0.2442,
+  "overlap_9res_polymorphism": [
+    {
+      "resseq_4zh7": 191,
+      "wt_4zh7": "G",
+      "n_strains_covered": 148,
+      "major_aa": "G",
+      "major_freq": 1.0,
+      "n_alleles": 1,
+      "top3_alleles": "G:148"
+    },
+    {
+      "resseq_4zh7": 231,
+      "wt_4zh7": "V",
+      "n_strains_covered": 148,
+      "major_aa": "V",
+      "major_freq": 0.98,
+      "n_alleles": 3,
+      "top3_alleles": "V:145, L:2, I:1"
+    },
+    {
+      "resseq_4zh7": 233,
+      "wt_4zh7": "D",
+      "n_strains_covered": 139,
+      "major_aa": "D",
+      "major_freq": 0.899,
+      "n_alleles": 5,
+      "top3_alleles": "D:125, N:10, G:2"
+    },
+    {
+      "resseq_4zh7": 234,
+      "wt_4zh7": "S",
+      "n_strains_covered": 136,
+      "major_aa": "S",
+      "major_freq": 0.824,
+      "n_alleles": 8,
+      "top3_alleles": "S:112, W:7, A:6"
+    },
+    {
+      "resseq_4zh7": 242,
+      "wt_4zh7": "G",
+      "n_strains_covered": 130,
+      "major_aa": "G",
+      "major_freq": 0.423,
+      "n_alleles": 5,
+      "top3_alleles": "G:55, H:45, R:19"
+    },
+    {
+      "resseq_4zh7": 243,
+      "wt_4zh7": "V",
+      "n_strains_covered": 139,
+      "major_aa": "V",
+      "major_freq": 1.0,
+      "n_alleles": 1,
+      "top3_alleles": "V:139"
+    },
+    {
+      "resseq_4zh7": 244,
+      "wt_4zh7": "S",
+      "n_strains_covered": 141,
+      "major_aa": "S",
+      "major_freq": 1.0,
+      "n_alleles": 1,
+      "top3_alleles": "S:141"
+    },
+    {
+      "resseq_4zh7": 245,
+      "wt_4zh7": "Y",
+      "n_strains_covered": 148,
+      "major_aa": "Y",
+      "major_freq": 1.0,
+      "n_alleles": 1,
+      "top3_alleles": "Y:148"
+    },
+    {
+      "resseq_4zh7": 246,
+      "wt_4zh7": "T",
+      "n_strains_covered": 148,
+      "major_aa": "T",
+      "major_freq": 1.0,
+      "n_alleles": 1,
+      "top3_alleles": "T:148"
+    }
+  ],
+  "top_baba_windows_stage4": [
+    {
+      "start_res": 243,
+      "end_res": 257,
+      "sequence": "VSYTEITNKLEGVPD",
+      "n_leb_contacts": 4,
+      "n_7zqt_ab_contacts": 4,
+      "n_5f7k_nb_contacts": 0,
+      "mean_conservation": 0.8824,
+      "gravy": -0.447,
+      "charge_shift_pH2_to_pH7": 3.987,
+      "liability_flags": "none",
+      "pareto_blocking_score": 0.9137,
+      "mean_esm2_650m_constraint": 1.3331,
+      "stage4_antiescape_score": 0.8528,
+      "human_7mer_safe": true
+    },
+    {
+      "start_res": 235,
+      "end_res": 249,
+      "sequence": "RADGNTTGVSYTEIT",
+      "n_leb_contacts": 5,
+      "n_7zqt_ab_contacts": 6,
+      "n_5f7k_nb_contacts": 0,
+      "mean_conservation": 0.816,
+      "gravy": -0.68,
+      "charge_shift_pH2_to_pH7": 2.996,
+      "liability_flags": "motif_DG",
+      "pareto_blocking_score": 0.8858,
+      "mean_esm2_650m_constraint": 0.7971,
+      "stage4_antiescape_score": 0.8218,
+      "human_7mer_safe": true
+    },
+    {
+      "start_res": 184,
+      "end_res": 198,
+      "sequence": "TYTYTCSGDGNNNCS",
+      "n_leb_contacts": 6,
+      "n_7zqt_ab_contacts": 1,
+      "n_5f7k_nb_contacts": 0,
+      "mean_conservation": 0.9424,
+      "gravy": -1.073,
+      "charge_shift_pH2_to_pH7": 2.101,
+      "liability_flags": "motif_DG",
+      "pareto_blocking_score": 0.8678,
+      "mean_esm2_650m_constraint": 1.5919,
+      "stage4_antiescape_score": 0.8202,
+      "human_7mer_safe": true
+    },
+    {
+      "start_res": 221,
+      "end_res": 235,
+      "sequence": "KSVTTTISSKVVDSR",
+      "n_leb_contacts": 3,
+      "n_7zqt_ab_contacts": 4,
+      "n_5f7k_nb_contacts": 0,
+      "mean_conservation": 0.8448,
+      "gravy": -0.267,
+      "charge_shift_pH2_to_pH7": 2.005,
+      "liability_flags": "motif_DS",
+      "pareto_blocking_score": 0.8404,
+      "mean_esm2_650m_constraint": 0.5345,
+      "stage4_antiescape_score": 0.7812,
+      "human_7mer_safe": true
+    },
+    {
+      "start_res": 193,
+      "end_res": 207,
+      "sequence": "GNNNCSSQVTGVNNQ",
+      "n_leb_contacts": 3,
+      "n_7zqt_ab_contacts": 0,
+      "n_5f7k_nb_contacts": 0,
+      "mean_conservation": 0.8885,
+      "gravy": -1.113,
+      "charge_shift_pH2_to_pH7": 1.065,
+      "liability_flags": "unpaired_C",
+      "pareto_blocking_score": 0.6292,
+      "mean_esm2_650m_constraint": 1.3558,
+      "stage4_antiescape_score": 0.6256,
+      "human_7mer_safe": true
+    },
+    {
+      "start_res": 205,
+      "end_res": 219,
+      "sequence": "NNQKDGTKTKIQTID",
+      "n_leb_contacts": 2,
+      "n_7zqt_ab_contacts": 0,
+      "n_5f7k_nb_contacts": 0,
+      "mean_conservation": 0.9263,
+      "gravy": -1.747,
+      "charge_shift_pH2_to_pH7": 2.992,
+      "liability_flags": "motif_DG",
+      "pareto_blocking_score": 0.5986,
+      "mean_esm2_650m_constraint": 0.337,
+      "stage4_antiescape_score": 0.5845,
+      "human_7mer_safe": true
+    },
+    {
+      "start_res": 176,
+      "end_res": 190,
+      "sequence": "ENNGKVNVTYTYTCS",
+      "n_leb_contacts": 2,
+      "n_7zqt_ab_contacts": 0,
+      "n_5f7k_nb_contacts": 0,
+      "mean_conservation": 0.9125,
+      "gravy": -0.86,
+      "charge_shift_pH2_to_pH7": 2.058,
+      "liability_flags": "motif_NG,unpaired_C",
+      "pareto_blocking_score": 0.5599,
+      "mean_esm2_650m_constraint": 0.9357,
+      "stage4_antiescape_score": 0.5634,
+      "human_7mer_safe": null
+    }
+  ],
+  "human_proteome_safety": [
+    {
+      "sequence": "VSYTEITNKLEGVPD",
+      "human_reviewed_hits": 0,
+      "matched_7mers": [],
+      "safety_pass": true
+    },
+    {
+      "sequence": "RADGNTTGVSYTEIT",
+      "human_reviewed_hits": 0,
+      "matched_7mers": [],
+      "safety_pass": true
+    },
+    {
+      "sequence": "TYTYTCSGDGNNNCS",
+      "human_reviewed_hits": 0,
+      "matched_7mers": [],
+      "safety_pass": true
+    },
+    {
+      "sequence": "KSVTTTISSKVVDSR",
+      "human_reviewed_hits": 0,
+      "matched_7mers": [],
+      "safety_pass": true
+    },
+    {
+      "sequence": "GNNNCSSQVTGVNNQ",
+      "human_reviewed_hits": 0,
+      "matched_7mers": [],
+      "safety_pass": true
+    },
+    {
+      "sequence": "NNQKDGTKTKIQTID",
+      "human_reviewed_hits": 0,
+      "matched_7mers": [],
+      "safety_pass": true
+    }
+  ],
+  "stage4_synergistic_construct": "CTB_OR_L7L12_ADJUVANTEAAAKVSYTEITNKLEGVPDGPGPGRADGNTTGVSYTEITGPGPGTYTYTCSGDGNNNCSGPGPGSIKEDVQFGPGPGSAINHALDVADKYDVQGPGPGVADKYDVQVAIHTDTGPGPGFVDGKEVTSKPANKVS"
+}

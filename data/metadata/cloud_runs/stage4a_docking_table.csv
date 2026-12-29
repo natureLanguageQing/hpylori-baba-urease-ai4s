@@ -1,0 +1,38 @@
+molecule_chembl_id,selection_group,warhead_tag,pactivity_enzyme,qed,whole_cell_assay,vina_kcal,min_ni_dist_A,dock_ok,clean_smiles
+CHEMBL4293217,whole_cell_MIC_overlap,other_non_HA,4.18,0.618,MIC =108000.0 nM,-8.765,5.094,True,CC(C)=CCN1C(=O)/C(=N/NC(=O)c2cccc(C(F)(F)F)c2)c2ccccc21
+CHEMBL4278846,whole_cell_MIC_overlap,other_non_HA,5.36,0.666,MIC =6750.0 nM,-8.507,5.095,True,CC(C)=CCN1C(=O)/C(=N/NC(=O)c2cc(C)cc(C)c2)c2ccccc21
+CHEMBL4294307,whole_cell_MIC_overlap,other_non_HA,4.64,0.45,MIC =41800.0 nM,-8.35,5.599,True,CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(Oc3ccccc3)cc2)c2ccccc21
+CHEMBL4289842,whole_cell_MIC_overlap,other_non_HA,4.56,0.612,MIC =50500.0 nM,-8.235,5.06,True,CC(C)=CCN1C(=O)/C(=N/NC(=O)c2cccc(Br)c2)c2ccccc21
+CHEMBL5593736,non_HA_high_QED,other_non_HA,6.27,0.719,N/A,-8.118,2.504,True,O=C1OC(Cc2n[nH]c(=O)o2)CN1c1ccccc1OCc1ccccc1
+CHEMBL4279161,whole_cell_MIC_overlap,other_non_HA,4.42,0.66,MIC =72500.0 nM,-8.086,5.104,True,CC(C)=CCN1C(=O)/C(=N/NC(=O)c2cccc(Cl)c2)c2ccccc21
+CHEMBL4289523,whole_cell_MIC_overlap,other_non_HA,4.93,0.655,MIC =19500.0 nM,-8.017,5.09,True,COc1ccccc1C(=O)N/N=C1/C(=O)N(CC=C(C)C)c2ccccc21
+CHEMBL4281503,whole_cell_MIC_overlap,other_non_HA,4.08,0.612,MIC =137000.0 nM,-7.997,5.111,True,CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(Br)cc2)c2ccccc21
+CHEMBL4294712,whole_cell_MIC_overlap,other_non_HA,3.845,0.66,MIC =185000.0 nM,-7.997,5.089,True,CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(Cl)cc2)c2ccccc21
+CHEMBL4286810,whole_cell_MIC_overlap,other_non_HA,3.812,0.679,MIC >200000.0 nM,-7.974,5.115,True,CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(F)cc2)c2ccccc21
+CHEMBL4283043,whole_cell_MIC_overlap,other_non_HA,4.36,0.618,MIC =83900.0 nM,-7.949,5.142,True,CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(C(F)(F)F)cc2)c2ccccc21
+CHEMBL4291305,whole_cell_MIC_overlap,other_non_HA,3.889,0.69,MIC =171000.0 nM,-7.941,5.094,True,CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccccc2)c2ccccc21
+CHEMBL4286094,whole_cell_MIC_overlap,other_non_HA,5.87,0.604,MIC =1960.0 nM,-7.869,2.661,True,COc1cc(OC)cc(C(=O)N/N=C2/C(=O)N(CC=C(C)C)c3ccccc32)c1
+CHEMBL5184815,non_HA_high_QED,other_non_HA,6.16,0.603,N/A,-7.866,2.862,True,O=C(COc1ccc(CC2C(=O)NC(=O)NC2=O)cc1)Nc1cccc(Cl)c1Cl
+CHEMBL4282631,whole_cell_MIC_overlap,other_non_HA,5.09,0.655,MIC =15200.0 nM,-7.822,5.133,True,COc1cccc(C(=O)N/N=C2/C(=O)N(CC=C(C)C)c3ccccc32)c1
+CHEMBL4277785,whole_cell_MIC_overlap,other_non_HA,5.42,0.638,MIC =3940.0 nM,-7.799,5.066,True,COc1ccc(C(=O)N/N=C2/C(=O)N(CC=C(C)C)c3ccccc32)cc1F
+CHEMBL4289384,whole_cell_MIC_overlap,other_non_HA,4.52,0.68,MIC =58100.0 nM,-7.783,4.749,True,CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(C)cc2)c2ccccc21
+CHEMBL4279579,whole_cell_MIC_overlap,other_non_HA,4.83,0.627,MIC =27500.0 nM,-7.728,5.236,True,CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(C(C)C)cc2)c2ccccc21
+CHEMBL5591821,non_HA_high_QED,other_non_HA,5.085,0.926,N/A,-7.671,2.422,True,Cc1cc(C)cc(N2CC(Cc3n[nH]c(=O)o3)OC2=O)c1
+CHEMBL4287490,whole_cell_MIC_overlap,other_non_HA,5.16,0.655,MIC =10300.0 nM,-7.63,4.803,True,COc1ccc(C(=O)N/N=C2/C(=O)N(CC=C(C)C)c3ccccc32)cc1
+CHEMBL4293995,whole_cell_MIC_overlap,other_non_HA,6.15,0.604,MIC =480.0 nM,-7.608,5.059,True,COc1ccc(C(=O)N/N=C2/C(=O)N(CC=C(C)C)c3ccccc32)cc1OC
+CHEMBL4290913,whole_cell_MIC_overlap,other_non_HA,4.71,0.621,MIC =30800.0 nM,-7.55,5.984,True,CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(C(C)(C)C)cc2)c2ccccc21
+CHEMBL28,whole_cell_MIC_overlap,other_non_HA,3.86,0.632,MIC =25.0 ug.mL-1,-7.171,4.632,True,O=c1cc(-c2ccc(O)cc2)oc2cc(O)cc(O)c12
+CHEMBL2377164,non_HA_high_QED,other_non_HA,6.13,0.686,N/A,-6.943,4.426,True,Oc1ccc(C2=COc3c(ccc(O)c3O)C2)cc1
+CHEMBL12658,whole_cell_MIC_overlap,other_non_HA,2.453,0.738,MIC >20.0 ug.mL-1,-6.515,5.503,True,COc1ccc(-c2coc3cc(OC)ccc3c2=O)cc1
+CHEMBL1276205,non_HA_high_QED,other_non_HA,5.6,0.71,N/A,-6.16,3.237,True,Oc1ccc(CCc2ccc(O)c(O)c2)cc1
+CHEMBL6144683,whole_cell_MIC_overlap,other_non_HA,6.85,0.538,MIC =8.0 ug.mL-1,,,False,O=C(Oc1n[se]c2ccccc12)c1cccc(F)c1
+CHEMBL51085,whole_cell_MIC_overlap,other_non_HA,5.425,0.622,MIC =0.429 ug.mL-1,,,False,O=c1c2ccccc2[se]n1-c1ccccc1
+CHEMBL6133098,non_HA_high_QED,other_non_HA,6.36,0.642,N/A,,,False,O=C(c1cccc(F)c1)n1[se]c2ccccc2c1=O
+CHEMBL6165860,non_HA_high_QED,other_non_HA,5.96,0.672,N/A,,,False,COc1ccccc1C(=O)n1[se]c2ccccc2c1=O
+CHEMBL6142228,non_HA_high_QED,other_non_HA,6.06,0.642,N/A,,,False,O=C(c1ccccc1F)n1[se]c2ccccc2c1=O
+CHEMBL6144565,non_HA_high_QED,other_non_HA,6.05,0.642,N/A,,,False,O=C(c1ccc(F)cc1)n1[se]c2ccccc2c1=O
+CHEMBL5396314,non_HA_high_QED,other_non_HA,5.76,0.672,N/A,,,False,COc1ccc(C(=O)n2[se]c3ccccc3c2=O)cc1
+CHEMBL4752975,non_HA_high_QED,other_non_HA,5.7,0.672,N/A,,,False,COc1cccc(C(=O)n2[se]c3ccccc3c2=O)c1
+CHEMBL5076691,non_HA_high_QED,other_non_HA,5.88,0.644,N/A,,,False,N#Cc1cccc(-n2[se]c3ccccc3c2=O)c1
+CHEMBL6143959,non_HA_high_QED,other_non_HA,5.88,0.64,N/A,,,False,O=C(c1cccc(Cl)c1)n1[se]c2ccccc2c1=O
+CHEMBL6164660,non_HA_high_QED,other_non_HA,5.84,0.64,N/A,,,False,O=C(c1ccccc1Cl)n1[se]c2ccccc2c1=O

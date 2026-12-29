@@ -152,6 +152,15 @@ def smiles_to_pdbqt(smiles: str, out_pdbqt: Path, seed: int = 42) -> bool:
 
 def parse_pdbqt_first_pose_heavy(pdbqt_text: str) -> tuple[list[str], np.ndarray]:
     """Parse heavy-atom elements and coordinates of MODEL 1 from Vina PDBQT string."""
+    ad_to_elem = {
+        "A": "C", "C": "C",
+        "N": "N", "NA": "N", "NS": "N",
+        "O": "O", "OA": "O", "OS": "O",
+        "S": "S", "SA": "S",
+        "F": "F", "P": "P", "I": "I",
+        "CL": "CL", "BR": "BR",
+        "H": "H", "HD": "H", "HS": "H",
+    }
     elems: list[str] = []
     coords: list[list[float]] = []
     in_model = False
@@ -162,11 +171,9 @@ def parse_pdbqt_first_pose_heavy(pdbqt_text: str) -> tuple[list[str], np.ndarray
         if in_model and line.startswith("ENDMDL"):
             break
         if line.startswith(("ATOM", "HETATM")):
-            atype = line[77:79].strip()
-            aname = line[12:16].strip()
-            elem = atype[0].upper() if atype else aname[0].upper()
-            if atype in ("Cl", "Br", "CL", "BR"):
-                elem = atype.upper()
+            atype = line[77:79].strip().upper()
+            aname = line[12:16].strip().upper()
+            elem = ad_to_elem.get(atype, atype[0] if atype else aname[0])
             if elem == "H":
                 continue
             elems.append(elem)

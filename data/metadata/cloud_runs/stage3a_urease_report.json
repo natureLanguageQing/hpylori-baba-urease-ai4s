@@ -1,0 +1,446 @@
+{
+  "n_molecules": 384,
+  "n_cliff_molecules": 76,
+  "n_cliff_pairs": 81,
+  "ablation_table": [
+    {
+      "mode": "random",
+      "model": "LightGBM_ECFP4_Phys",
+      "n_seeds": 5,
+      "RMSE": "0.6116 ± 0.0381",
+      "R2": "0.5935 ± 0.0309",
+      "Spearman": "0.7705 ± 0.0383",
+      "RMSE_cliff": "0.7389 ± 0.2042",
+      "ROC_AUC": "0.9280 ± 0.0351",
+      "MCC_cal": "0.7177 ± 0.0961"
+    },
+    {
+      "mode": "random",
+      "model": "PyTorch_MPNN_2D",
+      "n_seeds": 5,
+      "RMSE": "0.7588 ± 0.0506",
+      "R2": "0.3686 ± 0.1093",
+      "Spearman": "0.6452 ± 0.0814",
+      "RMSE_cliff": "0.8475 ± 0.2446",
+      "ROC_AUC": "0.8588 ± 0.0427",
+      "MCC_cal": "0.5862 ± 0.0848"
+    },
+    {
+      "mode": "random",
+      "model": "PyTorch_ResMLP",
+      "n_seeds": 5,
+      "RMSE": "0.6322 ± 0.0777",
+      "R2": "0.5620 ± 0.0982",
+      "Spearman": "0.7545 ± 0.0797",
+      "RMSE_cliff": "0.7456 ± 0.1669",
+      "ROC_AUC": "0.9071 ± 0.0551",
+      "MCC_cal": "0.6461 ± 0.1154"
+    },
+    {
+      "mode": "random",
+      "model": "RF_ECFP4_Phys",
+      "n_seeds": 5,
+      "RMSE": "0.6169 ± 0.0445",
+      "R2": "0.5859 ± 0.0448",
+      "Spearman": "0.7666 ± 0.0352",
+      "RMSE_cliff": "0.7698 ± 0.2324",
+      "ROC_AUC": "0.9232 ± 0.0466",
+      "MCC_cal": "0.7197 ± 0.1031"
+    },
+    {
+      "mode": "random",
+      "model": "Ridge_ECFP4_Phys",
+      "n_seeds": 5,
+      "RMSE": "0.6280 ± 0.0636",
+      "R2": "0.5691 ± 0.0768",
+      "Spearman": "0.7633 ± 0.0655",
+      "RMSE_cliff": "0.7852 ± 0.1638",
+      "ROC_AUC": "0.9106 ± 0.0444",
+      "MCC_cal": "0.6764 ± 0.1104"
+    },
+    {
+      "mode": "random",
+      "model": "SVR_RBF_ECFP4_Phys",
+      "n_seeds": 5,
+      "RMSE": "0.6849 ± 0.0603",
+      "R2": "0.4881 ± 0.0791",
+      "Spearman": "0.7224 ± 0.0674",
+      "RMSE_cliff": "0.7586 ± 0.2573",
+      "ROC_AUC": "0.9096 ± 0.0536",
+      "MCC_cal": "0.6560 ± 0.0868"
+    },
+    {
+      "mode": "scaffold_det",
+      "model": "LightGBM_ECFP4_Phys",
+      "n_seeds": 1,
+      "RMSE": "1.1122",
+      "R2": "-0.1132",
+      "Spearman": "0.3495",
+      "RMSE_cliff": "0.8608",
+      "ROC_AUC": "0.7299",
+      "MCC_cal": "0.1517"
+    },
+    {
+      "mode": "scaffold_det",
+      "model": "PyTorch_MPNN_2D",
+      "n_seeds": 1,
+      "RMSE": "1.1426",
+      "R2": "-0.1749",
+      "Spearman": "0.4743",
+      "RMSE_cliff": "0.9949",
+      "ROC_AUC": "0.6224",
+      "MCC_cal": "-0.1315"
+    },
+    {
+      "mode": "scaffold_det",
+      "model": "PyTorch_ResMLP",
+      "n_seeds": 1,
+      "RMSE": "1.1646",
+      "R2": "-0.2206",
+      "Spearman": "0.3202",
+      "RMSE_cliff": "1.0883",
+      "ROC_AUC": "0.5448",
+      "MCC_cal": "0.0182"
+    },
+    {
+      "mode": "scaffold_det",
+      "model": "RF_ECFP4_Phys",
+      "n_seeds": 1,
+      "RMSE": "1.1410",
+      "R2": "-0.1716",
+      "Spearman": "0.4287",
+      "RMSE_cliff": "0.8910",
+      "ROC_AUC": "0.7388",
+      "MCC_cal": "-0.0049"
+    },
+    {
+      "mode": "scaffold_det",
+      "model": "Ridge_ECFP4_Phys",
+      "n_seeds": 1,
+      "RMSE": "1.2528",
+      "R2": "-0.4125",
+      "Spearman": "0.2157",
+      "RMSE_cliff": "1.1684",
+      "ROC_AUC": "0.5433",
+      "MCC_cal": "0.1904"
+    },
+    {
+      "mode": "scaffold_det",
+      "model": "SVR_RBF_ECFP4_Phys",
+      "n_seeds": 1,
+      "RMSE": "1.1777",
+      "R2": "-0.2482",
+      "Spearman": "0.1752",
+      "RMSE_cliff": "0.9613",
+      "ROC_AUC": "0.5433",
+      "MCC_cal": "0.0182"
+    },
+    {
+      "mode": "scaffold_multi",
+      "model": "LightGBM_ECFP4_Phys",
+      "n_seeds": 5,
+      "RMSE": "1.0149 ± 0.2300",
+      "R2": "0.1809 ± 0.0436",
+      "Spearman": "0.4389 ± 0.2121",
+      "RMSE_cliff": "0.8533 ± 0.0639",
+      "ROC_AUC": "0.7298 ± 0.1196",
+      "MCC_cal": "0.3124 ± 0.1384"
+    },
+    {
+      "mode": "scaffold_multi",
+      "model": "PyTorch_MPNN_2D",
+      "n_seeds": 5,
+      "RMSE": "0.8592 ± 0.1172",
+      "R2": "-0.1860 ± 0.1081",
+      "Spearman": "0.3246 ± 0.1848",
+      "RMSE_cliff": "0.9320 ± 0.1368",
+      "ROC_AUC": "0.6585 ± 0.0773",
+      "MCC_cal": "0.2944 ± 0.1848"
+    },
+    {
+      "mode": "scaffold_multi",
+      "model": "PyTorch_ResMLP",
+      "n_seeds": 5,
+      "RMSE": "1.3228 ± 0.4078",
+      "R2": "-0.1719 ± 0.3540",
+      "Spearman": "0.1582 ± 0.2185",
+      "RMSE_cliff": "0.9722 ± 0.1987",
+      "ROC_AUC": "0.5617 ± 0.1522",
+      "MCC_cal": "0.1725 ± 0.2440"
+    },
+    {
+      "mode": "scaffold_multi",
+      "model": "RF_ECFP4_Phys",
+      "n_seeds": 5,
+      "RMSE": "0.8876 ± 0.1804",
+      "R2": "0.3188 ± 0.0689",
+      "Spearman": "0.5423 ± 0.0377",
+      "RMSE_cliff": "0.7529 ± 0.0036",
+      "ROC_AUC": "0.7677 ± 0.0107",
+      "MCC_cal": "0.4697 ± 0.0037"
+    },
+    {
+      "mode": "scaffold_multi",
+      "model": "Ridge_ECFP4_Phys",
+      "n_seeds": 5,
+      "RMSE": "1.1176 ± 0.2457",
+      "R2": "-0.0134 ± 0.0731",
+      "Spearman": "0.0599 ± 0.2788",
+      "RMSE_cliff": "0.8828 ± 0.0001",
+      "ROC_AUC": "0.4895 ± 0.1570",
+      "MCC_cal": "-0.0566 ± 0.0800"
+    },
+    {
+      "mode": "scaffold_multi",
+      "model": "SVR_RBF_ECFP4_Phys",
+      "n_seeds": 5,
+      "RMSE": "0.8325 ± 0.0746",
+      "R2": "-0.0479 ± 0.0494",
+      "Spearman": "0.0810 ± 0.2079",
+      "RMSE_cliff": "0.8808 ± 0.1013",
+      "ROC_AUC": "0.5667 ± 0.1126",
+      "MCC_cal": "0.2250 ± 0.1618"
+    }
+  ],
+  "shap_top15": [
+    {
+      "feature": "QED",
+      "mean_abs_shap": 0.2441,
+      "mean_signed_shap_high_val": -0.1539
+    },
+    {
+      "feature": "MolLogP",
+      "mean_abs_shap": 0.1803,
+      "mean_signed_shap_high_val": -0.0076
+    },
+    {
+      "feature": "ecfp4_41",
+      "mean_abs_shap": 0.142,
+      "mean_signed_shap_high_val": 0.1785
+    },
+    {
+      "feature": "ecfp4_1573",
+      "mean_abs_shap": 0.1249,
+      "mean_signed_shap_high_val": 0.3565
+    },
+    {
+      "feature": "ecfp4_1057",
+      "mean_abs_shap": 0.0937,
+      "mean_signed_shap_high_val": -0.1144
+    },
+    {
+      "feature": "FractionCSP3",
+      "mean_abs_shap": 0.0615,
+      "mean_signed_shap_high_val": -0.0051
+    },
+    {
+      "feature": "MolWt",
+      "mean_abs_shap": 0.0518,
+      "mean_signed_shap_high_val": 0.0444
+    },
+    {
+      "feature": "RingCount",
+      "mean_abs_shap": 0.0493,
+      "mean_signed_shap_high_val": 0.0627
+    },
+    {
+      "feature": "ecfp4_1564",
+      "mean_abs_shap": 0.0488,
+      "mean_signed_shap_high_val": 0.183
+    },
+    {
+      "feature": "ecfp4_875",
+      "mean_abs_shap": 0.0387,
+      "mean_signed_shap_high_val": 0.0374
+    },
+    {
+      "feature": "ecfp4_831",
+      "mean_abs_shap": 0.0372,
+      "mean_signed_shap_high_val": -0.3375
+    },
+    {
+      "feature": "TPSA",
+      "mean_abs_shap": 0.0369,
+      "mean_signed_shap_high_val": -0.0394
+    },
+    {
+      "feature": "ecfp4_841",
+      "mean_abs_shap": 0.0348,
+      "mean_signed_shap_high_val": -0.0875
+    },
+    {
+      "feature": "ecfp4_366",
+      "mean_abs_shap": 0.0325,
+      "mean_signed_shap_high_val": -0.1497
+    },
+    {
+      "feature": "ecfp4_650",
+      "mean_abs_shap": 0.0308,
+      "mean_signed_shap_high_val": 0.0
+    }
+  ],
+  "whole_cell_mic_overlap": {
+    "n_overlap_molecules": 24,
+    "n_records": 35,
+    "sample_overlaps": [
+      {
+        "molecule_chembl_id": "CHEMBL4278846",
+        "clean_smiles": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2cc(C)cc(C)c2)c2ccccc21",
+        "pactivity": 5.36,
+        "standard_type": "MIC",
+        "standard_relation": "=",
+        "standard_value": "6750.0",
+        "standard_units": "nM"
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4281503",
+        "clean_smiles": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(Br)cc2)c2ccccc21",
+        "pactivity": 4.08,
+        "standard_type": "MIC",
+        "standard_relation": "=",
+        "standard_value": "137000.0",
+        "standard_units": "nM"
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4290913",
+        "clean_smiles": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(C(C)(C)C)cc2)c2ccccc21",
+        "pactivity": 4.71,
+        "standard_type": "MIC",
+        "standard_relation": "=",
+        "standard_value": "30800.0",
+        "standard_units": "nM"
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4279579",
+        "clean_smiles": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(C(C)C)cc2)c2ccccc21",
+        "pactivity": 4.83,
+        "standard_type": "MIC",
+        "standard_relation": "=",
+        "standard_value": "27500.0",
+        "standard_units": "nM"
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4283043",
+        "clean_smiles": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(C(F)(F)F)cc2)c2ccccc21",
+        "pactivity": 4.36,
+        "standard_type": "MIC",
+        "standard_relation": "=",
+        "standard_value": "83900.0",
+        "standard_units": "nM"
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4289384",
+        "clean_smiles": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(C)cc2)c2ccccc21",
+        "pactivity": 4.52,
+        "standard_type": "MIC",
+        "standard_relation": "=",
+        "standard_value": "58100.0",
+        "standard_units": "nM"
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4294712",
+        "clean_smiles": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(Cl)cc2)c2ccccc21",
+        "pactivity": 3.844663962534938,
+        "standard_type": "MIC",
+        "standard_relation": "=",
+        "standard_value": "185000.0",
+        "standard_units": "nM"
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4286810",
+        "clean_smiles": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(F)cc2)c2ccccc21",
+        "pactivity": 3.812479279163537,
+        "standard_type": "MIC",
+        "standard_relation": ">",
+        "standard_value": "200000.0",
+        "standard_units": "nM"
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4294307",
+        "clean_smiles": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(Oc3ccccc3)cc2)c2ccccc21",
+        "pactivity": 4.64,
+        "standard_type": "MIC",
+        "standard_relation": "=",
+        "standard_value": "41800.0",
+        "standard_units": "nM"
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4289842",
+        "clean_smiles": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2cccc(Br)c2)c2ccccc21",
+        "pactivity": 4.56,
+        "standard_type": "MIC",
+        "standard_relation": "=",
+        "standard_value": "50500.0",
+        "standard_units": "nM"
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4293217",
+        "clean_smiles": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2cccc(C(F)(F)F)c2)c2ccccc21",
+        "pactivity": 4.18,
+        "standard_type": "MIC",
+        "standard_relation": "=",
+        "standard_value": "108000.0",
+        "standard_units": "nM"
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4279161",
+        "clean_smiles": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2cccc(Cl)c2)c2ccccc21",
+        "pactivity": 4.42,
+        "standard_type": "MIC",
+        "standard_relation": "=",
+        "standard_value": "72500.0",
+        "standard_units": "nM"
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4291305",
+        "clean_smiles": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccccc2)c2ccccc21",
+        "pactivity": 3.8894102897007508,
+        "standard_type": "MIC",
+        "standard_relation": "=",
+        "standard_value": "171000.0",
+        "standard_units": "nM"
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4286094",
+        "clean_smiles": "COc1cc(OC)cc(C(=O)N/N=C2/C(=O)N(CC=C(C)C)c3ccccc32)c1",
+        "pactivity": 5.87,
+        "standard_type": "MIC",
+        "standard_relation": "=",
+        "standard_value": "1960.0",
+        "standard_units": "nM"
+      },
+      {
+        "molecule_chembl_id": "CHEMBL12658",
+        "clean_smiles": "COc1ccc(-c2coc3cc(OC)ccc3c2=O)cc1",
+        "pactivity": 2.4525945403325102,
+        "standard_type": "MIC",
+        "standard_relation": ">",
+        "standard_value": "20.0",
+        "standard_units": "ug.mL-1"
+      }
+    ]
+  },
+  "pocket_9s33": {
+    "pdb_id": "9S33",
+    "chain": "B",
+    "ligand": "FIA",
+    "n_ligand_heavy_atoms": 27,
+    "n_ni_ions": 2,
+    "ni_ni_distance_A": 3.49,
+    "ligand_ni_contacts_le_2.6A": [
+      "O01(O)->2.19A"
+    ],
+    "protein_ni_coordinating_atoms_le_2.6A": [
+      "B:ASP362.OD1(2.14A)",
+      "B:HIS136.NE2(1.99A)",
+      "B:HIS138.NE2(2.00A)",
+      "B:HIS248.ND1(2.08A)",
+      "B:HIS274.NE2(2.11A)",
+      "B:KCX219.OQ1(1.98A)",
+      "B:KCX219.OQ2(2.04A)"
+    ],
+    "n_pocket_residues_6A": 35,
+    "pocket_graph_nodes": 199,
+    "pocket_graph_edges_4.5A": 2784
+  }
+}

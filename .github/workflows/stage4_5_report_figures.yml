@@ -1,0 +1,45 @@
+name: Stage-4.5 Cloud FIA RMSD Fix, Figures & Report
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  synthesize-and-plot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install OpenBabel, Vina, Meeko, RDKit & Matplotlib
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq openbabel
+          pip install --upgrade pip
+          pip install requests numpy pandas scipy rdkit vina meeko matplotlib tabulate
+      - name: Download 9S33 structure on runner
+        run: |
+          mkdir -p data/structures
+          curl -fsSL https://files.rcsb.org/download/9S33.pdb -o data/structures/9S33.pdb
+      - name: Run FIA Redock RMSD Fix + 4 Publication Figures + STAGE3_4_REPORT.md
+        run: python3 scripts/run_stage4_5_figures_and_report.py
+      - name: Upload figures and consolidated report artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage4_5-figures-and-report
+          path: |
+            figures/*.png
+            STAGE3_4_REPORT.md
+            data/metadata/cloud_runs/stage4a_fia_redock_fixed.json
+      - name: Commit figures and STAGE3_4_REPORT.md back to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add figures/*.png STAGE3_4_REPORT.md data/metadata/cloud_runs/stage4a_fia_redock_fixed.json
+          git diff --cached --quiet || git commit -m "docs: add Stage-4.5 cloud figures, fixed FIA RMSD, and STAGE3_4_REPORT.md [skip ci]"
+          git push origin main

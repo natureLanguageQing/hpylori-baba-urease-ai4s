@@ -1,0 +1,141 @@
+{
+  "redocking_9s33_FIA": {
+    "ligand": "FIA (9S33 co-crystal)",
+    "ok": true,
+    "top1_vina_kcal": -7.616,
+    "top1_min_ni_dist_A": 2.47,
+    "top1_heavy_rmsd_A": null,
+    "best_of_9_heavy_rmsd_A": null,
+    "gate_rmsd_lt_2A_pass": false,
+    "metal_surrogate_note": "Active-site 2x Ni2+ retained at crystal coordinates with AutoDock Vina Zn (+2.0) surrogate type"
+  },
+  "batch_docking_stats": {
+    "n_docked_ok": 26,
+    "spearman_vina_vs_pIC50": -0.1518,
+    "pearson_vina_vs_pIC50": 0.0238,
+    "mean_vina_kcal": -7.771,
+    "mean_min_ni_dist_A": 4.649
+  },
+  "top10_docked_candidates": [
+    {
+      "molecule_chembl_id": "CHEMBL4293217",
+      "selection_group": "whole_cell_MIC_overlap",
+      "warhead_tag": "other_non_HA",
+      "pactivity_enzyme": 4.18,
+      "qed": 0.618,
+      "whole_cell_assay": "MIC =108000.0 nM",
+      "vina_kcal": -8.765,
+      "min_ni_dist_A": 5.094,
+      "dock_ok": true,
+      "clean_smiles": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2cccc(C(F)(F)F)c2)c2ccccc21"
+    },
+    {
+      "molecule_chembl_id": "CHEMBL4278846",
+      "selection_group": "whole_cell_MIC_overlap",
+      "warhead_tag": "other_non_HA",
+      "pactivity_enzyme": 5.36,
+      "qed": 0.666,
+      "whole_cell_assay": "MIC =6750.0 nM",
+      "vina_kcal": -8.507,
+      "min_ni_dist_A": 5.095,
+      "dock_ok": true,
+      "clean_smiles": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2cc(C)cc(C)c2)c2ccccc21"
+    },
+    {
+      "molecule_chembl_id": "CHEMBL4294307",
+      "selection_group": "whole_cell_MIC_overlap",
+      "warhead_tag": "other_non_HA",
+      "pactivity_enzyme": 4.64,
+      "qed": 0.45,
+      "whole_cell_assay": "MIC =41800.0 nM",
+      "vina_kcal": -8.35,
+      "min_ni_dist_A": 5.599,
+      "dock_ok": true,
+      "clean_smiles": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(Oc3ccccc3)cc2)c2ccccc21"
+    },
+    {
+      "molecule_chembl_id": "CHEMBL4289842",
+      "selection_group": "whole_cell_MIC_overlap",
+      "warhead_tag": "other_non_HA",
+      "pactivity_enzyme": 4.56,
+      "qed": 0.612,
+      "whole_cell_assay": "MIC =50500.0 nM",
+      "vina_kcal": -8.235,
+      "min_ni_dist_A": 5.06,
+      "dock_ok": true,
+      "clean_smiles": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2cccc(Br)c2)c2ccccc21"
+    },
+    {
+      "molecule_chembl_id": "CHEMBL5593736",
+      "selection_group": "non_HA_high_QED",
+      "warhead_tag": "other_non_HA",
+      "pactivity_enzyme": 6.27,
+      "qed": 0.719,
+      "whole_cell_assay": "N/A",
+      "vina_kcal": -8.118,
+      "min_ni_dist_A": 2.504,
+      "dock_ok": true,
+      "clean_smiles": "O=C1OC(Cc2n[nH]c(=O)o2)CN1c1ccccc1OCc1ccccc1"
+    },
+    {
+      "molecule_chembl_id": "CHEMBL4279161",
+      "selection_group": "whole_cell_MIC_overlap",
+      "warhead_tag": "other_non_HA",
+      "pactivity_enzyme": 4.42,
+      "qed": 0.66,
+      "whole_cell_assay": "MIC =72500.0 nM",
+      "vina_kcal": -8.086,
+      "min_ni_dist_A": 5.104,
+      "dock_ok": true,
+      "clean_smiles": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2cccc(Cl)c2)c2ccccc21"
+    },
+    {
+      "molecule_chembl_id": "CHEMBL4289523",
+      "selection_group": "whole_cell_MIC_overlap",
+      "warhead_tag": "other_non_HA",
+      "pactivity_enzyme": 4.93,
+      "qed": 0.655,
+      "whole_cell_assay": "MIC =19500.0 nM",
+      "vina_kcal": -8.017,
+      "min_ni_dist_A": 5.09,
+      "dock_ok": true,
+      "clean_smiles": "COc1ccccc1C(=O)N/N=C1/C(=O)N(CC=C(C)C)c2ccccc21"
+    },
+    {
+      "molecule_chembl_id": "CHEMBL4281503",
+      "selection_group": "whole_cell_MIC_overlap",
+      "warhead_tag": "other_non_HA",
+      "pactivity_enzyme": 4.08,
+      "qed": 0.612,
+      "whole_cell_assay": "MIC =137000.0 nM",
+      "vina_kcal": -7.997,
+      "min_ni_dist_A": 5.111,
+      "dock_ok": true,
+      "clean_smiles": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(Br)cc2)c2ccccc21"
+    },
+    {
+      "molecule_chembl_id": "CHEMBL4294712",
+      "selection_group": "whole_cell_MIC_overlap",
+      "warhead_tag": "other_non_HA",
+      "pactivity_enzyme": 3.845,
+      "qed": 0.66,
+      "whole_cell_assay": "MIC =185000.0 nM",
+      "vina_kcal": -7.997,
+      "min_ni_dist_A": 5.089,
+      "dock_ok": true,
+      "clean_smiles": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(Cl)cc2)c2ccccc21"
+    },
+    {
+      "molecule_chembl_id": "CHEMBL4286810",
+      "selection_group": "whole_cell_MIC_overlap",
+      "warhead_tag": "other_non_HA",
+      "pactivity_enzyme": 3.812,
+      "qed": 0.679,
+      "whole_cell_assay": "MIC >200000.0 nM",
+      "vina_kcal": -7.974,
+      "min_ni_dist_A": 5.115,
+      "dock_ok": true,
+      "clean_smiles": "CC(C)=CCN1C(=O)/C(=N/NC(=O)c2ccc(F)cc2)c2ccccc21"
+    }
+  ]
+}
