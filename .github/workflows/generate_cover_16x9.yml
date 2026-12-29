@@ -1,0 +1,31 @@
+name: Render 16:9 Custom Cover (4:3 Center-Safe)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render-cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install Noto CJK fonts & Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          pip install --upgrade pip
+          pip install pillow
+      - name: Render 16:9 Cover
+        run: python3 scripts/build_cover_16x9.py
+      - name: Upload Cover to GitHub Release (v0.4.5-intro-video)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v0.4.5-intro-video video/hpylori_direction4_cover_16x9.png --clobber
