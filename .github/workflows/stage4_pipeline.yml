@@ -1,0 +1,79 @@
+name: Stage-4 AI4S Cloud Pipeline (9S33 Docking + BabA 200+ Strains & ESM-2 650M)
+
+on:
+  workflow_dispatch:
+    inputs:
+      track:
+        description: "Which Stage-4 track to run on GitHub Actions"
+        required: true
+        default: "both"
+        type: choice
+        options:
+          - both
+          - stage4a_docking
+          - stage4b_baba_650m
+
+jobs:
+  stage4a-docking:
+    if: ${{ inputs.track == 'both' || inputs.track == 'stage4a_docking' || github.event_name != 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install OpenBabel & Stage-4A docking dependencies (Vina, Meeko, RDKit)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq openbabel
+          pip install --upgrade pip
+          pip install requests numpy pandas scipy rdkit vina meeko tabulate
+      - name: Download 9S33 structure on runner
+        run: |
+          mkdir -p data/structures
+          curl -fsSL https://files.rcsb.org/download/9S33.pdb -o data/structures/9S33.pdb
+      - name: Run Stage-4A 9S33 FIA Re-Docking & Priority Batch Docking
+        run: python3 scripts/run_stage4a_urease_docking.py
+      - name: Upload Stage-4A docking artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage4a-docking-results
+          path: |
+            results/stage4a_docking_report.json
+            results/stage4a_docking_table.csv
+            results/stage4a_summary.md
+
+  stage4b-baba-650m:
+    if: ${{ inputs.track == 'both' || inputs.track == 'stage4b_baba_650m' || github.event_name != 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install Stage-4B dependencies (Transformers, ESM-2 650M, PyTorch CPU)
+        run: |
+          pip install --upgrade pip
+          pip install requests numpy pandas scipy transformers tabulate
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+      - name: Download BabA structures on runner
+        run: |
+          mkdir -p data/structures
+          for pid in 4ZH7 5F7K 7ZQT 8R4P; do
+            curl -fsSL "https://files.rcsb.org/download/${pid}.pdb" -o "data/structures/${pid}.pdb"
+          done
+      - name: Run Stage-4B NCBI 200+ BabA Strains + ESM-2 650M Anti-Escape
+        run: python3 scripts/run_stage4b_baba_ncbi_esm650m.py
+      - name: Upload Stage-4B artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage4b-baba-650m-results
+          path: |
+            results/stage4b_baba_report.json
+            results/stage4b_summary.md
+            results/stage4b_baba_residue_esm650m.csv
+            results/stage4b_baba_windows_esm650m.csv
