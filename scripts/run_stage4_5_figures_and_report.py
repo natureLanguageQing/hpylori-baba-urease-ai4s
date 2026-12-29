@@ -157,19 +157,32 @@ def plot_fig2_vina_ni_and_warheads(dock_df: pd.DataFrame, s2u: dict[str, Any], f
             zorder=5,
             label=f"9S33 FIA redock ({fia_redock['top1_min_ni_dist_A']} A)",
         )
-    # Annotate top 3 Ni-coordinating hits
-    for mid in ("CHEMBL5593736", "CHEMBL4286094", "CHEMBL5184815"):
+    # Annotate top 3 Ni-coordinating hits with clean non-overlapping offsets
+    ann_offsets = {
+        "CHEMBL5593736": (10, -22),
+        "CHEMBL4286094": (-68, 22),
+        "CHEMBL5184815": (12, 16),
+    }
+    for mid, offset in ann_offsets.items():
         sub = valid[valid["molecule_chembl_id"] == mid]
         if not sub.empty:
             r = sub.iloc[0]
             lbl = f"{mid}\n(pIC50={r['pactivity_enzyme']:.2f})"
-            ax.annotate(lbl, (r["min_ni_dist_A"], r["vina_kcal"]), xytext=(8, -14), textcoords="offset points", fontsize=7.5)
+            ax.annotate(
+                lbl,
+                (r["min_ni_dist_A"], r["vina_kcal"]),
+                xytext=offset,
+                textcoords="offset points",
+                fontsize=7.5,
+                bbox={"boxstyle": "round,pad=0.2", "fc": "white", "ec": "#888888", "alpha": 0.88},
+                arrowprops={"arrowstyle": "->", "color": "#444444", "lw": 0.8},
+            )
 
     cb = fig.colorbar(sc, ax=ax)
     cb.set_label("Experimental Enzyme pIC50")
     ax.set_xlabel("Minimum Docked Ligand-to-Ni2+ Distance (A)")
-    ax.set_ylabel("AutoDock Vina Score (kcal/mol, more negative = stronger)")
-    ax.set_title("A. 9S33 Bi-Nickel Docking: Distance Gate Separates False Positives")
+    ax.set_ylabel("AutoDock Vina Score (kcal/mol)")
+    ax.set_title("A. 9S33 Bi-Nickel Docking: Distance Gate Separates False Positives", fontsize=9.8)
     ax.legend(frameon=False, fontsize=8, loc="lower right")
     ax.grid(True, linestyle="--", alpha=0.3)
 
@@ -269,11 +282,11 @@ def plot_fig4_baba_pareto(win_df: pd.DataFrame, out_path: Path) -> None:
         label="Clean developability (zero liability flags)",
     )
 
-    # Highlight Top-3 Stage-4 non-overlapping epitopes
+    # Highlight Top-3 Stage-4 non-overlapping epitopes with clean white callout boxes
     highlights = [
-        ("VSYTEITNKLEGVPD", "243-257 VSYTEITNKLEGVPD\n(#1 Pareto, dodges G242, clean)", (-155, -24)),
-        ("TYTYTCSGDGNNNCS", "184-198 TYTYTCSGDGNNNCS\n(Max ESM-2 650M +1.59, 6 Le^b)", (-180, -18)),
-        ("RADGNTTGVSYTEIT", "235-249 RADGNTTGVSYTEIT\n(5 Le^b + 6 AbBA, contains G242)", (-150, -28)),
+        ("VSYTEITNKLEGVPD", "243-257 VSYTEITNKLEGVPD\n(#1 Pareto, dodges G242, clean)", (-155, -52)),
+        ("TYTYTCSGDGNNNCS", "184-198 TYTYTCSGDGNNNCS\n(Max ESM-2 650M +1.59, 6 Le^b)", (-175, 28)),
+        ("RADGNTTGVSYTEIT", "235-249 RADGNTTGVSYTEIT\n(5 Le^b + 6 AbBA, contains G242)", (-25, -58)),
     ]
     for seq, text, offset in highlights:
         sub = win_df[win_df["sequence"] == seq]
@@ -285,7 +298,8 @@ def plot_fig4_baba_pareto(win_df: pd.DataFrame, out_path: Path) -> None:
                 (r["mean_conservation"], r["mean_esm2_650m_constraint"]),
                 xytext=offset,
                 textcoords="offset points",
-                fontsize=8.2,
+                fontsize=8.0,
+                bbox={"boxstyle": "round,pad=0.25", "fc": "white", "ec": "#888888", "alpha": 0.9},
                 arrowprops={"arrowstyle": "->", "color": "#333333", "lw": 0.9},
             )
 
