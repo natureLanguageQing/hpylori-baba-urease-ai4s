@@ -227,8 +227,8 @@ def render_covers(video_dir: Path) -> None:
     d3.rounded_rectangle([72, 74, 650, 142], radius=10, fill=ACCENT)
     d3.text((100, 90), "贝能达医养康研究院 · AI4S", font=font(32, True), fill=WHITE)
 
-    draw_wrapped(d3, 72, 186, "幽门螺杆菌\n双轨 AI 药物\n与疫苗设计", font=font(82, True), fill=CHARCOAL, max_w=940, line_gap=14)
-    draw_wrapped(d3, 72, 505, "期刊复现 → 数据集构建 → 架构升级 → 闭环验证", font=font(38, True), fill=ACCENT, max_w=940, line_gap=10)
+    draw_wrapped(d3, 72, 186, "幽门螺杆菌\n双轨 AI 药物\n与疫苗设计", fnt=font(82, True), fill=CHARCOAL, max_w=940, line_gap=14)
+    draw_wrapped(d3, 72, 505, "期刊复现 → 数据集构建 → 架构升级 → 闭环验证", fnt=font(38, True), fill=ACCENT, max_w=940, line_gap=10)
 
     draw_kpi_pill(d3, (72, 615, 520, 748), "0.9565", "物理双镍重打分 ROC-AUC")
     draw_kpi_pill(d3, (560, 615, 1008, 748), "96.3%", "东亚 HLA I+II 联合覆盖")
