@@ -18,17 +18,17 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 W, H = 1920, 1080
 
-BG = (10, 17, 36)
-CARD = (20, 32, 62)
-CARD_DARK = (14, 23, 46)
-BORDER = (48, 76, 128)
-ACCENT = (46, 196, 182)   # Method / Architecture
-CORAL = (231, 111, 81)    # Problem
-AMBER = (245, 166, 35)    # Phenomenon / Discovery
-BLUE = (96, 165, 250)     # Deduction
-GREEN = (74, 200, 125)    # Optimization
-TEXT = (244, 247, 252)
-MUTED = (176, 194, 220)
+BG = (252, 252, 253)          # Crisp warm white #FCFCFD
+CARD = (255, 255, 255)        # Pure white card
+CARD_DARK = (255, 244, 245)   # Soft rose-tinted highlight card #FFF4F5
+BORDER = (235, 196, 202)      # Subtle rose-gray border
+ACCENT = (200, 16, 46)        # Primary Crimson Red #C8102E
+CORAL = (185, 28, 28)         # Problem: Deep Crimson #B91C1C
+AMBER = (153, 27, 27)         # Phenomenon: Burgundy Red #991B1B
+BLUE = (127, 29, 29)          # Deduction: Wine Red #7F1D1D
+GREEN = (200, 16, 46)         # Optimization: Primary Crimson Red #C8102E
+TEXT = (24, 24, 27)           # High-contrast dark charcoal #18181B
+MUTED = (82, 82, 91)          # Neutral slate #52525B
 WHITE = (255, 255, 255)
 
 
@@ -119,27 +119,27 @@ def paste_figure(img: Image.Image, draw: ImageDraw.ImageDraw, fig_path: Path, bo
 def new_slide(idx: int, total: int, tag: str, subtitle: str) -> tuple[Image.Image, ImageDraw.ImageDraw]:
     img = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(img)
-    draw.rectangle([0, 0, W, 6], fill=(24, 38, 72))
+    draw.rectangle([0, 0, W, 6], fill=(245, 224, 228))
     draw.rectangle([0, 0, int(W * idx / total), 6], fill=ACCENT)
 
     if idx > 1:
         tw = int(draw.textlength(tag, font=font(22, True))) + 40
-        draw.rounded_rectangle([64, 26, 64 + tw, 68], radius=8, fill=(22, 56, 78))
-        draw.text((84, 34), tag, font=font(22, True), fill=ACCENT)
+        draw.rounded_rectangle([64, 26, 64 + tw, 68], radius=8, fill=ACCENT)
+        draw.text((84, 34), tag, font=font(22, True), fill=WHITE)
         org = "贝能达医养康研究院 · AI4S 科研方法论与架构演进复盘"
         ow = draw.textlength(org, font=font(20))
         draw.text((W - 64 - ow, 36), org, font=font(20), fill=MUTED)
 
-    draw.rectangle([0, H - 96, W, H], fill=(6, 11, 26))
-    draw.line([(0, H - 96), (W, H - 96)], fill=BORDER, width=2)
-    sf = font(23)
+    draw.rectangle([0, H - 96, W, H], fill=ACCENT)
+    draw.line([(0, H - 96), (W, H - 96)], fill=(153, 27, 27), width=2)
+    sf = font(23, True)
     slines = wrap_text(draw, subtitle, sf, W - 220)[:2]
     sy = H - 82 if len(slines) == 2 else H - 64
     for ln in slines:
         lw = draw.textlength(ln, font=sf)
-        draw.text(((W - lw) / 2, sy), ln, font=sf, fill=TEXT)
+        draw.text(((W - lw) / 2, sy), ln, font=sf, fill=WHITE)
         sy += 34
-    draw.text((W - 115, H - 60), f"{idx:02d} / {total:02d}", font=font(20), fill=MUTED)
+    draw.text((W - 115, H - 60), f"{idx:02d} / {total:02d}", font=font(20, True), fill=(255, 228, 232))
     return img, draw
 
 
@@ -160,8 +160,8 @@ def draw_5stage_stack(
         y1 = y_start + i * (card_h + gap)
         y2 = y1 + card_h
         draw.rounded_rectangle([x1, y1, x2, y2], radius=12, fill=CARD, outline=col, width=2)
-        draw.rounded_rectangle([x1, y1, x1 + label_w, y2], radius=12, fill=(24, 38, 72))
-        draw.rectangle([x1 + label_w - 12, y1, x1 + label_w, y2], fill=(24, 38, 72))
+        draw.rounded_rectangle([x1, y1, x1 + label_w, y2], radius=12, fill=CARD_DARK)
+        draw.rectangle([x1 + label_w - 12, y1, x1 + label_w, y2], fill=CARD_DARK)
         draw.rectangle([x1, y1, x1 + 8, y2], fill=col)
         fl = font(22, True)
         lw = draw.textlength(lbl, font=fl)
@@ -308,8 +308,8 @@ def build_slides(work: Path) -> list[dict[str, str]]:
     # --- Slide 1: Cover ---
     s = slides[0]
     img, draw = new_slide(1, total, s["tag"], s["subtitle"])
-    draw.rounded_rectangle([110, 110, 660, 170], radius=10, fill=(22, 56, 78), outline=ACCENT, width=2)
-    draw.text((138, 125), "贝能达医养康研究院 · AI4S 科研方法论复盘", font=font(24, True), fill=ACCENT)
+    draw.rounded_rectangle([110, 110, 660, 170], radius=10, fill=ACCENT)
+    draw.text((138, 125), "贝能达医养康研究院 · AI4S 科研方法论复盘", font=font(24, True), fill=WHITE)
     draw_wrapped(draw, 110, 206, "从问题发现到架构演进：\n幽门螺杆菌双靶点药物与抗逃逸疫苗 AI4S 深度复盘", font(52, True), TEXT, 1700, line_gap=18)
     draw.line([(110, 386), (780, 386)], fill=ACCENT, width=5)
 
@@ -348,7 +348,7 @@ def build_slides(work: Path) -> list[dict[str, str]]:
     for i, (t_lbl, col, prob, opt) in enumerate(turns):
         y = 175 + i * 150
         draw.rounded_rectangle([64, y, 1856, y + 128], radius=14, fill=CARD, outline=col, width=2)
-        draw.rounded_rectangle([64, y, 420, y + 128], radius=14, fill=(24, 38, 72))
+        draw.rounded_rectangle([64, y, 420, y + 128], radius=14, fill=CARD_DARK)
         draw.rectangle([64, y, 76, y + 128], fill=col)
         draw.text((94, y + 46), t_lbl, font=font(26, True), fill=col)
         draw.text((452, y + 22), "暴露问题 / 关键现象：", font=font(21, True), fill=CORAL)
@@ -516,7 +516,7 @@ def build_slides(work: Path) -> list[dict[str, str]]:
         line_gap=10,
     )
 
-    draw.rounded_rectangle([1275, 800, 1826, 916], radius=12, fill=(22, 52, 74), outline=ACCENT, width=2)
+    draw.rounded_rectangle([1275, 800, 1826, 916], radius=12, fill=CARD_DARK, outline=ACCENT, width=2)
     draw_wrapped(draw, 1300, 818, "科研教训：解析 PDB 复合物必须先读 COMPND 核实链生物身份，切忌盲目按“非抗原链”一刀切！", font(20), ACCENT, 500, line_gap=8)
     img.save(work / f"{s['id']}.png")
 
@@ -550,9 +550,9 @@ def build_slides(work: Path) -> list[dict[str, str]]:
     headers = ["演进层级", "初始方案 (Baseline)", "实验暴露的核心问题", "优化后的新架构", "可量化收益 / 结论"]
     col_x = [64, 290, 620, 1020, 1450, 1856]
     # Header bar
-    draw.rounded_rectangle([64, 172, 1856, 228], radius=10, fill=(24, 52, 82), outline=ACCENT, width=2)
+    draw.rounded_rectangle([64, 172, 1856, 228], radius=10, fill=ACCENT)
     for i, htxt in enumerate(headers):
-        draw.text((col_x[i] + 14, 186), htxt, font=font(22, True), fill=ACCENT)
+        draw.text((col_x[i] + 14, 186), htxt, font=font(22, True), fill=WHITE)
 
     rows = [
         ("1. 数据层", "单蛋白 5325 / 种级 IEDB / 全链 7ZQT", "漏 94% 数据、刀豆混杂、NB19 伪表位", "复合物 3885651 + 游标分株 + 链过滤", "384 唯一分子 / 1,552 表位 / 90% 重合"),
@@ -635,10 +635,10 @@ def build_slides(work: Path) -> list[dict[str, str]]:
         line_gap=16,
     )
 
-    draw.rounded_rectangle([120, 675, 1800, 910], radius=20, fill=(18, 45, 72), outline=AMBER, width=3)
-    draw.text((170, 712), "贝能达医养康研究院  ·  AI4S 药物发现与计算免疫学", font=font(34, True), fill=AMBER)
-    draw.text((170, 774), "开源仓库（MIT License）：https://github.com/natureLanguageQing/hpylori-baba-urease-ai4s", font=font(26, True), fill=TEXT)
-    draw.text((170, 830), "含全部源码 · Stage 1–4.5 报告 · 4 张 300-DPI 图表 · 云端 GitHub Actions 工作流 · 欢迎 Star / Fork / 交流", font=font(22), fill=MUTED)
+    draw.rounded_rectangle([120, 675, 1800, 910], radius=20, fill=ACCENT)
+    draw.text((170, 712), "贝能达医养康研究院  ·  AI4S 药物发现与计算免疫学", font=font(34, True), fill=WHITE)
+    draw.text((170, 774), "开源仓库（MIT License）：https://github.com/natureLanguageQing/hpylori-baba-urease-ai4s", font=font(26, True), fill=WHITE)
+    draw.text((170, 830), "含全部源码 · Stage 1–4.5 报告 · 4 张 300-DPI 图表 · 云端 GitHub Actions 工作流 · 欢迎 Star / Fork / 交流", font=font(22), fill=(255, 228, 232))
     img.save(work / f"{s['id']}.png")
 
     return slides
