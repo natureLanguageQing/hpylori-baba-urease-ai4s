@@ -1,0 +1,177 @@
+{
+  "n_tier1_total": 71,
+  "n_tier1_docked": 71,
+  "n_unique_murcko_scaffolds": 23,
+  "n_direct_bi_nickel_chelators_le_2_6A": 20,
+  "n_chelator_unique_scaffolds": 7,
+  "se3_invariance_check": {
+    "score_original": -0.088145,
+    "score_rotated_translated": -0.088145,
+    "abs_diff": 1.49e-08,
+    "se3_invariant_pass": true
+  },
+  "five_fold_cv_benchmark": {
+    "raw_vina": {
+      "spearman": 0.3144,
+      "roc_auc": 0.9275,
+      "rmse": null
+    },
+    "physics_ni_rescore": {
+      "spearman": 0.5167,
+      "roc_auc": 0.9565,
+      "rmse": null
+    },
+    "trained_3d_egnn": {
+      "spearman": -0.0446,
+      "roc_auc": 0.8406,
+      "rmse": 0.7511
+    },
+    "rf_2d_ecfp4_phys": {
+      "spearman": 0.7628,
+      "roc_auc": 0.9058,
+      "rmse": 0.4012
+    },
+    "hybrid_2d_3d_ensemble": {
+      "spearman": 0.6062,
+      "roc_auc": 0.9348,
+      "rmse": 0.5203
+    }
+  },
+  "warhead_distribution": {
+    "carboxylate": 33,
+    "other_scaffold": 28,
+    "catechol": 10
+  },
+  "top10_tier1_leads": [
+    {
+      "molecule_chembl_id": "CHEMBL5593736",
+      "pactivity": 6.27,
+      "QED": 0.719,
+      "MW": 367.4,
+      "LogP": 2.51,
+      "vina_kcal": -8.25,
+      "min_ni_dist_A": 2.415,
+      "hybrid_ni_score": 8.25,
+      "oof_egnn_pred": 4.036,
+      "warhead_class": "carboxylate",
+      "lead_priority_score": 1.6
+    },
+    {
+      "molecule_chembl_id": "CHEMBL5591821",
+      "pactivity": 5.085,
+      "QED": 0.926,
+      "MW": 289.3,
+      "LogP": 1.55,
+      "vina_kcal": -7.753,
+      "min_ni_dist_A": 2.426,
+      "hybrid_ni_score": 7.753,
+      "oof_egnn_pred": 4.037,
+      "warhead_class": "carboxylate",
+      "lead_priority_score": 1.373
+    },
+    {
+      "molecule_chembl_id": "CHEMBL5575028",
+      "pactivity": 4.66,
+      "QED": 0.921,
+      "MW": 289.3,
+      "LogP": 1.49,
+      "vina_kcal": -7.713,
+      "min_ni_dist_A": 2.213,
+      "hybrid_ni_score": 7.713,
+      "oof_egnn_pred": 3.921,
+      "warhead_class": "carboxylate",
+      "lead_priority_score": 1.141
+    },
+    {
+      "molecule_chembl_id": "CHEMBL5570261",
+      "pactivity": 4.61,
+      "QED": 0.934,
+      "MW": 303.3,
+      "LogP": 2.05,
+      "vina_kcal": -7.921,
+      "min_ni_dist_A": 2.233,
+      "hybrid_ni_score": 7.921,
+      "oof_egnn_pred": 4.035,
+      "warhead_class": "carboxylate",
+      "lead_priority_score": 1.139
+    },
+    {
+      "molecule_chembl_id": "CHEMBL5575404",
+      "pactivity": 4.51,
+      "QED": 0.91,
+      "MW": 275.3,
+      "LogP": 1.24,
+      "vina_kcal": -7.781,
+      "min_ni_dist_A": 2.269,
+      "hybrid_ni_score": 7.781,
+      "oof_egnn_pred": 3.993,
+      "warhead_class": "carboxylate",
+      "lead_priority_score": 1.013
+    },
+    {
+      "molecule_chembl_id": "CHEMBL5575958",
+      "pactivity": 4.34,
+      "QED": 0.921,
+      "MW": 289.3,
+      "LogP": 1.49,
+      "vina_kcal": -7.163,
+      "min_ni_dist_A": 2.313,
+      "hybrid_ni_score": 7.163,
+      "oof_egnn_pred": 3.911,
+      "warhead_class": "carboxylate",
+      "lead_priority_score": 0.928
+    },
+    {
+      "molecule_chembl_id": "CHEMBL3601616",
+      "pactivity": 4.98,
+      "QED": 0.875,
+      "MW": 282.3,
+      "LogP": 3.09,
+      "vina_kcal": -6.72,
+      "min_ni_dist_A": 4.142,
+      "hybrid_ni_score": 2.094,
+      "oof_egnn_pred": 3.879,
+      "warhead_class": "carboxylate",
+      "lead_priority_score": 0.868
+    },
+    {
+      "molecule_chembl_id": "CHEMBL5572576",
+      "pactivity": 4.21,
+      "QED": 0.895,
+      "MW": 305.3,
+      "LogP": 1.33,
+      "vina_kcal": -7.35,
+      "min_ni_dist_A": 2.188,
+      "hybrid_ni_score": 7.35,
+      "oof_egnn_pred": 4.1,
+      "warhead_class": "carboxylate",
+      "lead_priority_score": 0.81
+    },
+    {
+      "molecule_chembl_id": "CHEMBL5568856",
+      "pactivity": 4.19,
+      "QED": 0.887,
+      "MW": 261.2,
+      "LogP": 0.93,
+      "vina_kcal": -7.444,
+      "min_ni_dist_A": 2.306,
+      "hybrid_ni_score": 7.444,
+      "oof_egnn_pred": 3.993,
+      "warhead_class": "carboxylate",
+      "lead_priority_score": 0.757
+    },
+    {
+      "molecule_chembl_id": "CHEMBL2377270",
+      "pactivity": 4.48,
+      "QED": 0.804,
+      "MW": 240.3,
+      "LogP": 3.24,
+      "vina_kcal": -6.73,
+      "min_ni_dist_A": 2.535,
+      "hybrid_ni_score": 6.73,
+      "oof_egnn_pred": 3.937,
+      "warhead_class": "other_scaffold",
+      "lead_priority_score": 0.692
+    }
+  ]
+}
