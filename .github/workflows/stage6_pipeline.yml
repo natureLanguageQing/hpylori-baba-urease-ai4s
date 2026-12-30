@@ -1,0 +1,42 @@
+name: Stage-6 Directed HLA-II Optimization & Live ESMFold 3D Verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stage6-htl-esmfold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install Stage-6 dependencies
+        run: |
+          pip install --upgrade pip
+          pip install requests numpy pandas scipy matplotlib tabulate
+      - name: Run Stage-6 Directed DRB1 Optimization + Live ESMFold 3D Folding
+        run: python3 scripts/run_stage6_htl_opt_and_fold.py
+      - name: Upload Stage-6 artifacts (including ESMFold PDBs)
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage6-htl-esmfold-results
+          path: |
+            STAGE6_REPORT.md
+            figures/fig7_stage6_htl_opt_esmfold.png
+            results/stage6_report.json
+            results/*.pdb
+      - name: Commit STAGE6_REPORT.md, fig7, and stage6_report.json back to main
+        run: |
+          mkdir -p data/metadata/cloud_runs
+          cp results/stage6_report.json data/metadata/cloud_runs/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add STAGE6_REPORT.md figures/fig7_stage6_htl_opt_esmfold.png data/metadata/cloud_runs/stage6_report.json
+          git diff --cached --quiet || git commit -m "docs: add Stage-6 directed HLA-II optimization, ESMFold 3D verification & fig7 [skip ci]"
+          git push origin main
