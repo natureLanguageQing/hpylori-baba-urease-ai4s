@@ -35,7 +35,8 @@ LIGHT_GRAY = (241, 245, 249)  # #F1F5F9
 WHITE = (255, 255, 255)
 
 
-def find_font(bold: bool = False) -> str:
+def find_font(bold: bool = False) -> tuple[str, int]:
+    """Return (font_path, ttc_index) preferring Simplified Chinese (SC) face inside NotoSansCJK .ttc."""
     cands = (
         [
             "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
@@ -54,17 +55,29 @@ def find_font(bold: bool = False) -> str:
         ]
     )
     for p in cands:
-        if Path(p).exists():
-            return p
-    return "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+        if not Path(p).exists():
+            continue
+        if p.endswith(".ttc"):
+            # Probe TTC sub-faces to pick Simplified Chinese (SC) instead of index 0 (JP)
+            for idx in range(6):
+                try:
+                    f = ImageFont.truetype(p, size=24, index=idx)
+                    name = " ".join(f.getname()).upper()
+                    if " SC" in name or "SC " in name or name.endswith("SC") or "HANS" in name:
+                        return p, idx
+                except Exception:
+                    break
+            return p, 2 if "NotoSansCJK" in p else 0
+        return p, 0
+    return "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 0
 
 
-F_BOLD = find_font(True)
-F_REG = find_font(False)
+F_BOLD, F_BOLD_IDX = find_font(True)
+F_REG, F_REG_IDX = find_font(False)
 
 
 def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(F_BOLD if bold else F_REG, size=size)
+    return ImageFont.truetype(F_BOLD if bold else F_REG, size=size, index=F_BOLD_IDX if bold else F_REG_IDX)
 
 
 def wrap_text(draw: ImageDraw.ImageDraw, text: str, fnt: ImageFont.FreeTypeFont, max_w: int) -> list[str]:
