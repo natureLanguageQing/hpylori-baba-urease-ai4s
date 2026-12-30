@@ -1,0 +1,107 @@
+name: Stage-8 AI4S Cloud Pipeline (9S33 Atomic PLIF + BND-U Lead Optimization + Vaccine Stability & Wet-Lab SOP)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stage8a-plif-rgroup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install OpenBabel & Stage-8A dependencies (Vina, Meeko, RDKit, scikit-learn)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq openbabel
+          pip install --upgrade pip
+          pip install requests numpy pandas scipy scikit-learn rdkit vina meeko matplotlib tabulate
+      - name: Download 9S33 structure on runner
+        run: |
+          mkdir -p data/structures
+          curl -fsSL https://files.rcsb.org/download/9S33.pdb -o data/structures/9S33.pdb
+      - name: Run Stage-8A 9S33 Atomic PLIF & 24 Novel BND-U Analog Optimization
+        run: python3 scripts/run_stage8a_lead_plif_and_rgroup.py
+      - name: Upload Stage-8A artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage8a-results
+          path: |
+            results/stage8a_report.json
+            results/stage8a_summary.md
+            results/stage8a_9s33_atomic_plif.csv
+            results/stage8a_bnd_u_analogs_24.csv
+            figures/fig10_stage8a_plif_analog_opt.png
+
+  stage8b-vaccine-stability-sop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install Stage-8B dependencies
+        run: |
+          pip install --upgrade pip
+          pip install numpy matplotlib
+      - name: Run Stage-8B Vaccine Stability Audit & Wet-Lab SOP Generation
+        run: python3 scripts/run_stage8b_vaccine_stability_sop.py
+      - name: Upload Stage-8B artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage8b-results
+          path: |
+            results/stage8b_report.json
+            results/stage8b_summary.md
+            results/WETLAB_VALIDATION_SOP.md
+            figures/fig11_stage8b_vaccine_stability_matrix.png
+
+  stage8-consolidate:
+    needs: [stage8a-plif-rgroup, stage8b-vaccine-stability-sop]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage8a-results
+          path: _s8a
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage8b-results
+          path: _s8b
+      - name: Consolidate STAGE8_REPORT.md, WETLAB_VALIDATION_SOP.md, figures & push to main
+        run: |
+          mkdir -p figures data/metadata/cloud_runs
+          cp _s8a/figures/fig10_stage8a_plif_analog_opt.png figures/
+          cp _s8b/figures/fig11_stage8b_vaccine_stability_matrix.png figures/
+          cp _s8a/results/stage8a_report.json data/metadata/cloud_runs/
+          cp _s8a/results/stage8a_9s33_atomic_plif.csv data/metadata/cloud_runs/
+          cp _s8a/results/stage8a_bnd_u_analogs_24.csv data/metadata/cloud_runs/
+          cp _s8b/results/stage8b_report.json data/metadata/cloud_runs/
+          cp _s8b/results/WETLAB_VALIDATION_SOP.md WETLAB_VALIDATION_SOP.md
+          cat <<'EOF' > STAGE8_REPORT.md
+          # Stage-8 云端进阶实验报告（2026-12-30）
+
+          > **研究机构**：**贝能达医养康研究院**
+          > 全部 Stage-8A（Top-5 清洁先导 `9S33` 原子级 PLIF + 24 个全新 `BND-U` 衍生物结构优化）与 Stage-8B（`CTB_v2`/`hBD3_v2` 理化稳定性审计 + 湿实验标准操作规程 `WETLAB_VALIDATION_SOP.md`）均在 **GitHub Actions (`ubuntu-latest`)** 云端并行完成。
+
+          ---
+
+          EOF
+          cat _s8a/results/stage8a_summary.md >> STAGE8_REPORT.md
+          printf "\n![Figure 10: Stage-8A 9S33 Atomic PLIF & BND-U Lead Optimization](./figures/fig10_stage8a_plif_analog_opt.png)\n\n---\n\n" >> STAGE8_REPORT.md
+          cat _s8b/results/stage8b_summary.md >> STAGE8_REPORT.md
+          printf "\n![Figure 11: Stage-8B Vaccine Biophysics, pH Stability & Wet-Lab Developability](./figures/fig11_stage8b_vaccine_stability_matrix.png)\n" >> STAGE8_REPORT.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add STAGE8_REPORT.md WETLAB_VALIDATION_SOP.md figures/fig10_stage8a_plif_analog_opt.png figures/fig11_stage8b_vaccine_stability_matrix.png data/metadata/cloud_runs/stage8*
+          git diff --cached --quiet || git commit -m "docs: add Stage-8 cloud report, WETLAB_VALIDATION_SOP, fig10/fig11, 9S33 PLIF & 24 BND-U analogs [skip ci]"
+          git push origin main

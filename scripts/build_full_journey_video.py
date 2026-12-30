@@ -47,6 +47,8 @@ def find_font(bold: bool = False) -> str:
             "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
             "/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc",
             "/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc",
+            "/System/Library/Fonts/STHeiti Medium.ttc",
+            "/System/Library/Fonts/Hiragino Sans GB.ttc",
             "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
         ]
         if bold
@@ -54,6 +56,8 @@ def find_font(bold: bool = False) -> str:
             "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
             "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
             "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+            "/System/Library/Fonts/STHeiti Light.ttc",
+            "/System/Library/Fonts/Hiragino Sans GB.ttc",
             "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         ]
     )
@@ -191,32 +195,37 @@ def draw_kpi_pill(
 
 
 def render_covers(video_dir: Path) -> None:
-    """Render both 16:9 (Bilibili/YouTube) and 3:4 (Douyin/Kuaishou) custom White+Red covers."""
-    # 16:9 Cover (1920x1080)
+    """Render both 16:9 (4:3-center-safe for Bilibili/YouTube) and 3:4 (Douyin/Kuaishou) custom White+Red covers."""
+    # 16:9 Cover (1920x1080) with all text & content inside center 4:3 safe zone [x=265..1655] (width=1390 <= 1440)
     c16 = Image.new("RGB", (1920, 1080), BG)
     d = ImageDraw.Draw(c16)
     d.rectangle([0, 0, 1920, 22], fill=ACCENT)
     d.rectangle([0, 1058, 1920, 1080], fill=ACCENT)
-    d.rounded_rectangle([96, 86, 620, 152], radius=10, fill=ACCENT)
-    d.text((126, 100), "贝能达医养康研究院 · AI4S 科研实录", font=font(28, True), fill=WHITE)
+    # Subtle side accent bars outside 4:3 zone so 16:9 looks balanced and 4:3 crop is 100% clean
+    d.rectangle([0, 22, 18, 1058], fill=(245, 224, 228))
+    d.rectangle([1902, 22, 1920, 1058], fill=(245, 224, 228))
 
-    d.text((96, 200), "幽门螺杆菌双轨 AI 药物与疫苗设计", font=font(76, True), fill=CHARCOAL)
-    d.text((96, 304), "从期刊复现、数据集构建到算法架构突破与验证", font=font(46, True), fill=ACCENT)
+    sx = 270
+    d.rounded_rectangle([sx, 78, sx + 540, 140], radius=10, fill=ACCENT)
+    d.text((sx + 28, 92), "贝能达医养康研究院 · AI4S 科研实录", font=font(27, True), fill=WHITE)
 
-    # 4 KPI cards
+    d.text((sx, 178), "幽门螺杆菌双轨 AI 药物与疫苗设计", font=font(64, True), fill=CHARCOAL)
+    d.text((sx, 266), "从期刊复现、数据集构建到算法架构突破与验证", font=font(40, True), fill=ACCENT)
+
+    # 4 KPI cards inside [270..1650] (width 1380 -> 4 cards of 324 + 3 gaps of 28)
     kpis = [
         ("0.9565", "物理双镍重打分 AUC"),
-        ("96.3%", "东亚人群 HLA 联合覆盖"),
-        ("71 / 20", "清洁非羟肟酸先导筛选"),
-        ("Stage 1–7", "全流程 MIT 开源可复现"),
+        ("96.3%", "东亚 HLA 联合覆盖"),
+        ("71 / 20", "清洁非羟肟酸先导"),
+        ("Stage 1–7", "全流程 MIT 开源"),
     ]
     for i, (val, lbl) in enumerate(kpis):
-        x1 = 96 + i * 442
-        draw_kpi_pill(d, (x1, 415, x1 + 412, 545), val, lbl)
+        x1 = sx + i * 352
+        draw_kpi_pill(d, (x1, 360, x1 + 324, 488), val, lbl)
 
-    # Embed 2 thumbnail figures at bottom
-    paste_figure(c16, d, ROOT / "figures" / "fig8_stage7a_tier1_egnn_screening.png", (96, 595, 935, 995))
-    paste_figure(c16, d, ROOT / "figures" / "fig9_stage7b_cloning_mrna_profile.png", (985, 595, 1824, 995))
+    # Embed 2 thumbnail figures inside [270..1650]
+    paste_figure(c16, d, ROOT / "figures" / "fig8_stage7a_tier1_egnn_screening.png", (sx, 535, sx + 676, 990))
+    paste_figure(c16, d, ROOT / "figures" / "fig9_stage7b_cloning_mrna_profile.png", (sx + 704, 535, sx + 1380, 990))
     c16.save(video_dir / "full_journey_cover_16x9.png")
 
     # 3:4 Vertical Cover (1080x1440) for Douyin/Kuaishou
@@ -227,13 +236,13 @@ def render_covers(video_dir: Path) -> None:
     d3.rounded_rectangle([72, 74, 650, 142], radius=10, fill=ACCENT)
     d3.text((100, 90), "贝能达医养康研究院 · AI4S", font=font(32, True), fill=WHITE)
 
-    draw_wrapped(d3, 72, 186, "幽门螺杆菌\n双轨 AI 药物\n与疫苗设计", fnt=font(82, True), fill=CHARCOAL, max_w=940, line_gap=14)
-    draw_wrapped(d3, 72, 505, "期刊复现 → 数据集构建 → 架构升级 → 闭环验证", fnt=font(38, True), fill=ACCENT, max_w=940, line_gap=10)
+    end_y = draw_wrapped(d3, 72, 178, "幽门螺杆菌\n双轨 AI 药物\n与疫苗设计", fnt=font(78, True), fill=CHARCOAL, max_w=940, line_gap=16)
+    draw_wrapped(d3, 72, end_y + 22, "期刊复现 → 数据集构建 → 架构升级 → 闭环验证", fnt=font(36, True), fill=ACCENT, max_w=940, line_gap=10)
 
-    draw_kpi_pill(d3, (72, 615, 520, 748), "0.9565", "物理双镍重打分 ROC-AUC")
-    draw_kpi_pill(d3, (560, 615, 1008, 748), "96.3%", "东亚 HLA I+II 联合覆盖")
-    draw_kpi_pill(d3, (72, 775, 520, 908), "71 清洁分子", "全量 9S33 对接 + 3D EGNN")
-    draw_kpi_pill(d3, (560, 775, 1008, 908), "4 条 DNA", "pET-28a(+) & 去尿苷 mRNA")
+    draw_kpi_pill(d3, (72, 625, 520, 755), "0.9565", "物理双镍重打分 ROC-AUC")
+    draw_kpi_pill(d3, (560, 625, 1008, 755), "96.3%", "东亚 HLA I+II 联合覆盖")
+    draw_kpi_pill(d3, (72, 782, 520, 912), "71 清洁分子", "全量 9S33 对接 + 3D EGNN")
+    draw_kpi_pill(d3, (560, 782, 1008, 912), "4 条 DNA", "pET-28a(+) & 去尿苷 mRNA")
 
     paste_figure(c34, d3, ROOT / "figures" / "fig8_stage7a_tier1_egnn_screening.png", (72, 955, 1008, 1345))
     c34.save(video_dir / "full_journey_cover_3x4.png")
