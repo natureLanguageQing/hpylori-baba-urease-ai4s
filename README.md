@@ -14,8 +14,10 @@
 - **Stage-2 全量数据与结构映射报告**：[STAGE2_REPORT.md](./STAGE2_REPORT.md)
 - **Stage-3 & Stage-4 云端综合报告（含 `fig1`–`fig4`）**：[STAGE3_4_REPORT.md](./STAGE3_4_REPORT.md)
 - **Stage-5 进阶实验报告（SE(3) EGNN + Ni²⁺ 重打分 + ADMET/MIC + 双株 RSA + 实时 HLA 覆盖，含 `fig5`–`fig6`）**：[STAGE5_REPORT.md](./STAGE5_REPORT.md)
+- **Stage-6 定向优化报告（东亚 `HLA-DRB1` 贪心补强 `46.3% → 75.1%` / 8/8 全覆盖 + `fig7`）**：[STAGE6_REPORT.md](./STAGE6_REPORT.md)
+- **投稿级英文论文初稿（JCIM / BiB 格式，汇总 `fig1`–`fig7`）**：[PAPER_DRAFT.md](./PAPER_DRAFT.md)
 - **Stage-5 单卡 GPU 交接 Notebook（OpenMM 100 ns MD + ESMFold/Chai-1）**：[stage5_gpu_openmm_md_chai1.ipynb](./notebooks/stage5_gpu_openmm_md_chai1.ipynb)
-- **GitHub Actions 云端流水线**：[stage3](./.github/workflows/stage3_pipeline.yml) · [stage4](./.github/workflows/stage4_pipeline.yml) · [stage4.5](./.github/workflows/stage4_5_report_figures.yml) · [stage5](./.github/workflows/stage5_pipeline.yml)
+- **GitHub Actions 云端流水线**：[stage3](./.github/workflows/stage3_pipeline.yml) · [stage4](./.github/workflows/stage4_pipeline.yml) · [stage4.5](./.github/workflows/stage4_5_report_figures.yml) · [stage5](./.github/workflows/stage5_pipeline.yml) · [stage6](./.github/workflows/stage6_pipeline.yml)
 
 ---
 
