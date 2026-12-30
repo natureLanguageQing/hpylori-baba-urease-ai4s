@@ -1,23 +1,55 @@
-# H. pylori Direction 4: BabA Adhesin / Urease AI4S Baseline Pipeline
+# H. pylori Direction 4: BabA Adhesin / Urease AI4S End-to-End Pipeline
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-![Organization](https://img.shields.io/badge/Organization-%E8%B4%9D%E8%83%BD%E8%BE%BE%E5%8C%BB%E5%85%BB%E5%BA%B7%E7%A0%94%E7%A9%B6%E9%99%A2-2E8B57)
+![Organization](https://img.shields.io/badge/Organization-%E8%B4%9D%E8%83%BD%E8%BE%BE%E5%8C%BB%E5%85%BB%E5%BA%B7%E7%A0%94%E7%A9%B6%E9%99%A2-C8102E)
+![Stages](https://img.shields.io/badge/Pipeline-Stage%201--7%20Complete-C8102E)
 
-> **研究机构**：**贝能达医养康研究院**
+> **研究机构**：**贝能达医养康研究院** (Beinengda Institute of Medicine, Health & Wellness Research)
 
-针对**幽门螺杆菌（*Helicobacter pylori*）方向 4**的开源 AI4S 研究与可复现计算流水线：**靶向 Urease（脲酶）的小分子抑制剂筛选**与**靶向 BabA（血型抗原结合黏附素）/ UreB 的抗逃逸多表位疫苗及阻断抗体计算设计**。
+针对**幽门螺杆菌（*Helicobacter pylori*）方向 4**的全流程、云端可复现开源 AI4S 计算研究平台，覆盖两条正交赛道：
+1. **子赛道 A**：靶向双镍金属酶 **Urease（脲酶，2026-09 1.95 Å 新共晶 `9S33`）** 的清洁非羟肟酸小分子抑制剂发现（QSAR 骨架/活性悬崖证伪 + 双镍物理门控重打分 + ADMET/整菌 MIC 转化 + 全量 71 分子 3D `NiAwareEGNN` 实训与 2D+3D 混合集成）；
+2. **子赛道 B**：靶向血型抗原结合黏附素 **BabA / UreB** 的临床抗逃逸多表位疫苗计算设计（`4ZH7`/`7ZQT`/`5F7K` 链级结构映射 + 162 株临床逃逸图谱 + `ESM-2 650M` 突变约束 + 双株 3D RSA + 实时东亚 HLA-I/II 贪心覆盖优化 + 原核密码子优化与去尿苷人源 mRNA 蓝图）。
 
-- **科研方法论与算法架构演进深度复盘视频（方法→问题→现象→推导→架构优化）**：[GitHub Release 直接下载 `hpylori_direction4_research_deep_dive.mp4`](https://github.com/natureLanguageQing/hpylori-baba-urease-ai4s/releases/tag/v0.6.0-research-deep-dive)
-- **手把手复现实战教程视频（12 页 1080p，含完整命令与代码避坑）**：[GitHub Release 直接下载 `hpylori_direction4_tutorial_hands_on.mp4`](https://github.com/natureLanguageQing/hpylori-baba-urease-ai4s/releases/tag/v0.5.0-hands-on-tutorial)
-- **项目简介视频（8 页精简版，4 分 29 秒）**：[GitHub Release 直接下载 `hpylori_direction4_intro.mp4`](https://github.com/natureLanguageQing/hpylori-baba-urease-ai4s/releases/tag/v0.4.5-intro-video)
-- **研究方案**：[RESEARCH_PLAN.md](./RESEARCH_PLAN.md)
-- **Stage-2 全量数据与结构映射报告**：[STAGE2_REPORT.md](./STAGE2_REPORT.md)
-- **Stage-3 & Stage-4 云端综合报告（含 `fig1`–`fig4`）**：[STAGE3_4_REPORT.md](./STAGE3_4_REPORT.md)
-- **Stage-5 进阶实验报告（SE(3) EGNN + Ni²⁺ 重打分 + ADMET/MIC + 双株 RSA + 实时 HLA 覆盖，含 `fig5`–`fig6`）**：[STAGE5_REPORT.md](./STAGE5_REPORT.md)
-- **Stage-6 定向优化报告（东亚 `HLA-DRB1` 贪心补强 `46.3% → 75.1%` / 8/8 全覆盖 + `fig7`）**：[STAGE6_REPORT.md](./STAGE6_REPORT.md)
-- **投稿级英文论文初稿（JCIM / BiB 格式，汇总 `fig1`–`fig7`）**：[PAPER_DRAFT.md](./PAPER_DRAFT.md)
-- **Stage-5 单卡 GPU 交接 Notebook（OpenMM 100 ns MD + ESMFold/Chai-1）**：[stage5_gpu_openmm_md_chai1.ipynb](./notebooks/stage5_gpu_openmm_md_chai1.ipynb)
-- **GitHub Actions 云端流水线**：[stage3](./.github/workflows/stage3_pipeline.yml) · [stage4](./.github/workflows/stage4_pipeline.yml) · [stage4.5](./.github/workflows/stage4_5_report_figures.yml) · [stage5](./.github/workflows/stage5_pipeline.yml) · [stage6](./.github/workflows/stage6_pipeline.yml)
+---
+
+## 核心论文终稿与科研报告
+
+| 文档类型 | 链接 | 核心内容 |
+| :--- | :--- | :--- |
+| **英文论文终稿（JCIM / BiB 格式）** | [PAPER_DRAFT.md](./PAPER_DRAFT.md) | 完整整合 Stage 1–7 全部计算成果与 9 张 300-DPI 图表索引 |
+| **中文科研报告与论文终稿** | [PAPER_DRAFT_ZH.md](./PAPER_DRAFT_ZH.md) | 学术规范中文终稿，内嵌全套 `fig1`–`fig9` 白红学术风图表 |
+| **研究方案与 SOTA 调研** | [RESEARCH_PLAN.md](./RESEARCH_PLAN.md) | 子赛道性价比对比、无湿实验计算验证闭环与算力评估 |
+| **Stage-2 全量数据与结构映射报告** | [STAGE2_REPORT.md](./STAGE2_REPORT.md) | 384 唯一 Urease 分子、1,552 条 IEDB 表位、`9S33` 口袋图与 `7ZQT` 纠错 |
+| **Stage-3 & 4 云端综合报告** | [STAGE3_4_REPORT.md](./STAGE3_4_REPORT.md) | 6 模型消融、SHAP、162 株临床逃逸图谱与 `ESM-2 650M`（`fig1`–`fig4`） |
+| **Stage-5 云端进阶报告** | [STAGE5_REPORT.md](./STAGE5_REPORT.md) | SE(3) EGNN、Ni²⁺ 重打分、ADMET/MIC、双株 RSA 与实时 HLA（`fig5`–`fig6`） |
+| **Stage-6 定向优化报告** | [STAGE6_REPORT.md](./STAGE6_REPORT.md) | 东亚 `HLA-DRB1` 贪心补强 `46.3% → 75.1%`（8/8 全覆盖，`fig7`） |
+| **Stage-7 终局计算报告** | [STAGE7_REPORT.md](./STAGE7_REPORT.md) | 全量 71 清洁分子 `9S33` 对接 + 3D EGNN 5-Fold CV + 密码子/去尿苷 mRNA（`fig8`–`fig9`） |
+| **单卡 GPU 延伸 Notebook** | [stage5_gpu_openmm_md_chai1.ipynb](./notebooks/stage5_gpu_openmm_md_chai1.ipynb) | OpenMM 100 ns MCPB.py 双镍 MD 与 ESMFold/Chai-1 三维折叠交接脚本 |
+
+---
+
+## 全系列科研视频（GitHub Releases 直接下载）
+
+| 版本 | 视频主题 | Release 链接与核心资产 |
+| :--- | :--- | :--- |
+| **`v0.7.0` (Latest)** | **完整科研实录视频（Stage 1–7 全景复盘，1080p 白红学术风）** | [v0.7.0-full-journey-video](https://github.com/natureLanguageQing/hpylori-baba-urease-ai4s/releases/tag/v0.7.0-full-journey-video) · `hpylori_direction4_full_journey_v070.mp4` + 16:9 / 3:4 封面 |
+| **`v0.6.0`** | **科研方法论与算法架构演进深度复盘（方法→问题→现象→推导→优化）** | [v0.6.0-research-deep-dive](https://github.com/natureLanguageQing/hpylori-baba-urease-ai4s/releases/tag/v0.6.0-research-deep-dive) · `hpylori_direction4_research_deep_dive.mp4` + 双封面 |
+| **`v0.5.0`** | **手把手复现实战教程（12 页 1080p，含完整命令与代码避坑）** | [v0.5.0-hands-on-tutorial](https://github.com/natureLanguageQing/hpylori-baba-urease-ai4s/releases/tag/v0.5.0-hands-on-tutorial) · `hpylori_direction4_tutorial_hands_on.mp4` |
+| **`v0.4.5`** | **项目简介视频（8 页精简版，4 分 29 秒）** | [v0.4.5-intro-video](https://github.com/natureLanguageQing/hpylori-baba-urease-ai4s/releases/tag/v0.4.5-intro-video) · `hpylori_direction4_intro.mp4` + 双封面 |
+
+---
+
+## Stage 1–7 全景计算里程碑
+
+| 阶段 | 核心计算任务 | 关键量化指标与科学发现 | 云端流水线 / 图表 |
+| :---: | :--- | :--- | :--- |
+| **Stage 1** | 三大公共库实时 API 审计与防踩坑基准 | 核实 `CHEMBL3885651` (811 条) vs `CHEMBL5325` (48 条) 与 `CHEMBL4161` 跨物种隔离；IEDB BabA 亲本抗原为 **0 条** | `scripts/run_data_audit.py` |
+| **Stage 2** | 全量数据固化、`9S33` 双镍图与 `7ZQT` 链级纠错 | 固化 **384 唯一 Urease 分子**（81 对活性悬崖）、**1,552 条 IEDB 表位**；`9S33` 双镍间距 `3.490 Å`（199 节点/2,784 边）；剔除 `7ZQT` 伴侣 `NB19` 后 `AbBA` 与 `4ZH7` Lewis b 重合 **90% (9/10)** | `scripts/fetch_stage2_datasets.py` |
+| **Stage 3** | 6 模型 5-Seed 消融 + SHAP + BabA 初期抗逃逸 | Scaffold 5-Seed 下 `RF_ECFP4_Phys`（Spearman `0.542`, AUC `0.768`）击败过拟合的 `MPNN_2D` ($R^2=-0.186$)；SHAP 揭示 `QED` 头号负向驱动 (`-0.154`) | [stage3](./.github/workflows/stage3_pipeline.yml) · `fig1` |
+| **Stage 4** | `9S33` 共晶对接门禁 + 162 株临床逃逸 + `ESM-2 650M` | 原始 Vina 失效（Spearman `-0.152`, AUC `0.339`）；162 株临床序列定位 `G191`/`V243–T246` **100% 保守**、`G242` **42.3% 逃逸热点**；`ESM-2 650M` 锁定 `243–257` & `184–198` | [stage4](./.github/workflows/stage4_pipeline.yml) · [stage4.5](./.github/workflows/stage4_5_report_figures.yml) · `fig2`–`fig4` |
+| **Stage 5** | SE(3) EGNN + Ni²⁺ 重打分 + ADMET/MIC + 双株 RSA + 实时 HLA | 物理 Ni²⁺ 重打分跃升至 Spearman **`+0.421`** / AUC **`0.770`**（纯 $-d_{\text{Ni}}$ AUC `0.855`）；酶活→MIC Spearman **`1.000`**；**0/116** 羟肟酸入 `Tier-1`（71 清洁分子）；东亚 HLA-I **`85.1%`**, HLA-II `46.3%` | [stage5](./.github/workflows/stage5_pipeline.yml) · `fig5`–`fig6` |
+| **Stage 6** | 东亚 `HLA-DRB1` 贪心集合覆盖定向补强 | 仅增补 1 条人蛋白组安全 UreB HTL 表位（`KRYLSKYTINPAIAHGIS`），东亚 HLA-II 从 **`46.3% (4/8)` → `75.1% (8/8 全覆盖, +28.8%)`**，I+II 联合覆盖 **`96.3%`**，全接头 7-mer 零脱靶 | [stage6](./.github/workflows/stage6_pipeline.yml) · `fig7` |
+| **Stage 7** | **71 个 `Tier-1` 清洁分子全量对接 + 3D `NiAwareEGNN` 实训 + 密码子/去尿苷 mRNA** | 发现 **20 个直连双镍清洁先导**（7 骨架，Top-2：`CHEMBL5593736` / `CHEMBL5591821`）；5-Fold CV：**物理双镍重打分 AUC `0.9565`**、**2D+3D 混合集成 AUC `0.9348`**、SE(3) 不变性 `1.49e-08`；`CTB_v2`/`hBD3_v2` *E. coli* CAI `0.993`/`0.998`、去尿苷 mRNA **`U=10.5%/10.4%`** | [stage7](./.github/workflows/stage7_pipeline.yml) · `fig8`–`fig9` |
 
 ---
 
@@ -25,107 +57,67 @@
 
 ```text
 hpylori-baba-urease-ai4s/
-├── README.md
-├── RESEARCH_PLAN.md                   # 子赛道性价比对比、无湿实验计算验证闭环与算力评估
-├── pyproject.toml
-├── requirements.txt
-├── configs/
-│   └── default.yaml                   # 靶点 ID、代表性 PDB、IEDB 过滤与超参配置
+├── README.md                          # 项目主页与 Stage 1–7 全景索引
+├── PAPER_DRAFT.md                     # 英文论文终稿（JCIM / BiB 格式，汇总 fig1–fig9）
+├── PAPER_DRAFT_ZH.md                  # 中文科研报告与论文终稿（含全套 9 张图表嵌入）
+├── RESEARCH_PLAN.md                   # 子赛道对比与无湿实验计算闭环方案
+├── STAGE2_REPORT.md                   # Stage-2 全量数据与结构映射报告
+├── STAGE3_4_REPORT.md                 # Stage-3 & 4 云端综合报告
+├── STAGE5_REPORT.md                   # Stage-5 SE(3) EGNN / ADMET / RSA / HLA 报告
+├── STAGE6_REPORT.md                   # Stage-6 东亚 HLA-DRB1 定向优化报告
+├── STAGE7_REPORT.md                   # Stage-7 71 清洁分子全量对接 / EGNN / 密码子与 mRNA 报告
+├── .github/workflows/                 # CI 单元测试 + Stage 3–7 云端计算与视频渲染流水线
+├── configs/default.yaml               # 靶点 ID、代表性 PDB、IEDB 过滤与超参配置
 ├── data/
-│   ├── metadata/                      # 实时拉取的 API 审计统计与冒烟报告 JSON/CSV
-│   │   ├── chembl_summary.json
-│   │   ├── pdb_summary.json
-│   │   ├── iedb_summary.json
-│   │   ├── urease_baseline_smoke_report.json
-│   │   ├── epitope_ranked_sample.csv
-│   │   └── epitope_pipeline_smoke.json
-│   └── samples/                       # 小样本 CSV（接口可用性验证）
-│       ├── chembl_hp_urease_3885651_sample.csv   # 120 rows (primary)
-│       ├── chembl_hp_urease_5325_sample.csv      # 34 rows (legacy)
-│       ├── pdb_representative_entries.csv        # 13 representative entries
-│       ├── iedb_hp_bcell_sample.csv              # 40 rows
-│       └── iedb_hp_tcell_sample.csv              # 40 rows
+│   ├── curated/                       # Stage-2 固化的 384 Urease 分子、1,552 IEDB 表位与菌株序列
+│   ├── metadata/cloud_runs/           # Stage 3–7 全部云端 JSON/CSV 结果与 4 条 DNA/mRNA FASTA
+│   └── samples/                       # Stage-1 轻量冒烟样本
+├── figures/                           # 全部 9 张 300-DPI 白红学术风科研图表 (fig1–fig9)
+├── notebooks/                         # Stage-5 单卡 GPU 延伸 Notebook (OpenMM MD + Chai-1)
+├── scripts/                           # Stage 1–7 全流程计算与视频渲染脚本
 ├── src/
-│   ├── data/
-│   │   ├── fetch_chembl.py            # ChEMBL REST API 审计与分批拉取
-│   │   ├── fetch_pdb.py               # RCSB PDB Search v2 & Entry 元数据拉取
-│   │   └── fetch_iedb.py              # IEDB Query API (PostgREST) 审计与拉取
-│   ├── urease_qsar/
-│   │   ├── splits.py                  # Bemis-Murcko scaffold split 与活性悬崖检测
-│   │   ├── features.py                # ECFP4 + 理化描述符 + Urease 金属螯合弹头 SMARTS + 图构建
-│   │   ├── baseline.py                # Random vs Scaffold split QSAR baseline 与全套指标
-│   │   └── interfaces.py              # D-MPNN (Chemprop v2) / 3D EGNN 口袋打分扩展接口
-│   └── baba_epitope/
-│       ├── scoring.py                 # 多目标表位筛选评分管线骨架与疫苗串连组装器
-│       └── interfaces.py              # ESM-2/3 抗逃逸、DiscoTope-3.0、WALLE/AsEP 扩展接口
-├── scripts/
-│   ├── run_data_audit.py              # 一键审计三大公开数据库并落地元数据与小样本
-│   ├── run_urease_baseline.py         # 运行 Urease 小分子 QSAR Baseline 冒烟对比
-│   └── run_epitope_pipeline.py        # 运行表位筛选评分管线冒烟测试
-└── tests/
-    └── test_smoke.py                  # 骨架划分、活性悬崖、图接口与表位评分单元测试
+│   ├── data/                          # ChEMBL / RCSB PDB / IEDB API 客户端
+│   ├── urease_qsar/                   # 骨架划分、活性悬崖、特征工程、Baseline 与 SE(3) NiAwareEGNN
+│   └── baba_epitope/                  # 抗逃逸表位多目标评分与疫苗组装器
+└── tests/test_smoke.py                # 离线单元测试（骨架划分、悬崖、图接口与表位评分）
 ```
 
 ---
 
-## 已验证公开数据库规模（Stage-1 实时 API 核实，2026-12-29）
+## 一键复现指南
 
-| 数据库 | 核心条目 / 筛选条件 | 核实规模 | 关键发现 |
-| :--- | :--- | :--- | :--- |
-| **ChEMBL** | `CHEMBL3885651` (*H. pylori* 26695 Urease α/β 复合物) | **811 条**（IC50: 617, Ki: 29, Kd: 1, Inhibition: 96） | **主数据源**；若仅查 `CHEMBL5325` 会漏掉 94% 数据 |
-| **ChEMBL** | `CHEMBL5325` (*H. pylori* Urease 单蛋白旧条目) | 48 条（IC50: 35, Inhibition: 13） | 仅作去重后补充 |
-| **ChEMBL** | `CHEMBL4161` (刀豆 *Canavalia ensiformis* Urease) | 750 条（IC50: 424, Ki: 67, Inhibition: 228） | **严禁**不加区分混入 *H. pylori* 训练集（跨物种偏差） |
-| **ChEMBL** | `CHEMBL612600` (*H. pylori* 整菌) | 3,856 条（MIC: 1,922, IC50: 30, Inhibition: 57） | 后续可做酶活→整菌渗透性联合过滤 |
-| **ChEMBL** | BabA 靶点检索 | **0 条** | 印证 BabA 缺乏公开小分子构效数据，更适合抗体/疫苗路线 |
-| **RCSB PDB** | *H. pylori* Urease | **44 个结构** | 含 **2026-09 新发 1.95 Å 共晶 `9S33`**（配体 `FIA`）、2.0 Å 电镜 `6ZJA`（`DJM`）、`1E9Y`（`HAE`）、`8HC1`（UreFD 成熟复合物） |
-| **RCSB PDB** | *H. pylori* BabA | **16–18 个结构** | 含 `4ZH0`（1.91 Å）、`8R4P`（2024, 2.0 Å）、`4ZH7`/`5F7N`/`5F7M`（Lewis b 糖复合物）、`5F7K`（Nb-ER19, 2.17 Å）、**`7ZQT`（人源中和抗体, 2.7 Å）** |
-| **IEDB** | `NCBITaxon:210` (*H. pylori* 种级精确匹配) | 433 表位 / **554 B-cell**（248 阳性）/ **177 T-cell**（154 阳性）/ 9 MHC | 人宿主：B-cell 371, T-cell 103；Urease 占主导（B: 299 / T+: 50） |
-| **IEDB** | 主要菌株 `26695` (`85962`) / `J99` (`85963`) | 26695: **580 B-cell, 114 T-cell**（urease 565/114）；J99: 0 B-cell, **127 T-cell**（OM 16） | 菌株级记录分散存储；全局 `antigen_search` 中 `*BabA*` 为 **0 条**，印证 BabA 需依赖结构+PLM 从头预测 |
-
----
-
-## 快速开始
+### 1. 本地轻量验证（CPU，无需 GPU）
 
 ```bash
-cd /Users/yanguangqing/.gemini/antigravity/scratch/hpylori-baba-urease-ai4s
+git clone https://github.com/natureLanguageQing/hpylori-baba-urease-ai4s.git
+cd hpylori-baba-urease-ai4s
+pip install -r requirements.txt
 
-# 1. 运行单元测试（离线，~0.03s）
+# 1) 离线单元测试（~0.04s，5/5 OK）
 python3 -m unittest discover -s tests -v
 
-# 2. 重新拉取轻量元数据与小样本（联网，~45-90s）
+# 2) Stage-1 实时 API 审计与小样本冒烟（~60s）
 python3 scripts/run_data_audit.py
-
-# 3. 运行 Urease 小分子 QSAR Baseline（random vs scaffold split）
 python3 scripts/run_urease_baseline.py
-
-# 4. 运行表位筛选评分管线冒烟测试
 python3 scripts/run_epitope_pipeline.py
 
-# 5. Stage-2 全量数据固化与双赛道完整分析（~60s，下载 5 个轻量 PDB 共 14.3 MB）
+# 3) Stage-2 全量数据固化与双赛道完整分析（~60s，下载 5 个轻量 PDB 共 14.3 MB）
 python3 scripts/fetch_stage2_datasets.py
 python3 scripts/run_stage2_urease.py
 python3 scripts/run_stage2_baba_epitope.py
 ```
 
-Stage-2 全量基准（384 唯一 Urease 分子 5-seed Scaffold/悬崖评估、`9S33` 双镍口袋图、`7ZQT` 人源中和抗体 AbBA vs `4ZH7` Lewis b 重合阻断热区与 1,552 条 IEDB 全量表位排序）详见 [STAGE2_REPORT.md](./STAGE2_REPORT.md)。
+### 2. 云端一键复现 Stage 3–7（GitHub Actions）
+
+Fork 本仓库后，可在 GitHub **Actions** 页面通过 `workflow_dispatch` 零本地算力按序一键复现全部云端阶段：
+- [Stage-3 Pipeline](./.github/workflows/stage3_pipeline.yml)（6 模型 5-Seed 消融 + SHAP + BabA 抗逃逸）
+- [Stage-4 Pipeline](./.github/workflows/stage4_pipeline.yml) & [Stage-4.5 Figures](./.github/workflows/stage4_5_report_figures.yml)（`9S33` 对接 + 162 株临床序列 + `ESM-2 650M` + `fig1`–`fig4`）
+- [Stage-5 Pipeline](./.github/workflows/stage5_pipeline.yml)（SE(3) EGNN + Ni²⁺ 重打分 + ADMET/MIC + 双株 RSA + 实时 HLA + `fig5`–`fig6`）
+- [Stage-6 Pipeline](./.github/workflows/stage6_pipeline.yml)（东亚 `HLA-DRB1` 贪心补强 + `fig7`）
+- [Stage-7 Pipeline](./.github/workflows/stage7_pipeline.yml)（71 个 `Tier-1` 清洁分子全量对接 + 3D `NiAwareEGNN` 5-Fold CV + 密码子/去尿苷 mRNA 蓝图 + `fig8`–`fig9`）
 
 ---
 
-## Stage-1 冒烟验证结果（86 个去重 `CHEMBL3885651` 样本）
+## 引用与许可
 
-| 划分方式 | `mean_test_max_Tanimoto` | 最佳回归模型 | RMSE (↓) | $R^2$ (↑) | Spearman (↑) | ROC-AUC (↑) |
-| :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| Random split (60/9/17) | 0.5757 | `RF_ECFP4_Phys` | 0.4984 | 0.6231 | 0.8039 | 0.9375 |
-| **Scaffold split (60/9/17)** | **0.2912** | `RF_ECFP4_Phys` | **0.7545** | **0.4777** | 0.7255 | 0.8125 |
-| **Scaffold split (60/9/17)** | **0.2912** | `Ridge_ECFP4_Phys` | 0.7683 | 0.4584 | **0.7966** | 0.8750 |
-
-> 注：仅 120 条小样本即已检出 1 对活性悬崖（2 分子，Tanimoto ≥ 0.70, $|\Delta \mathrm{pIC}_{50}| \ge 1.0$），且 Random→Scaffold 划分下最近邻相似度骤降（0.5757 → 0.2912），直观印证骨架外推评估的必要性。小样本中位数为 `4.33`，固定分类阈值 `5.0` 导致硬分类 MCC/F1 为 `0.0`，全量建模时需结合校准与概率阈值优化。
-
----
-
-## Stage-2 扩展接口
-
-- **小分子赛道**：`src/urease_qsar/interfaces.py` 已预留 `ChempropDMPNNProvider`（Chemprop v2 / GraphCliff 方向）与 `EGNNPocketScorer`（基于 `9S33`/`6ZJA` 双镍活性位点坐标的 SE(3) 等变打分器）。
-- **表位/抗体赛道**：`src/baba_epitope/interfaces.py` 已预留 `PLMEscapePredictor`（ESM-2/3 零样本突变约束）、`StructureEpitopePredictor`（DiscoTope-3.0 / EGNN 构象表位）与 `AntibodySpecificEpitopePredictor`（AsEP/WALLE 思路，对接 `7ZQT`/`5F7K` BabA 抗体/纳米抗体复合物）。
-
-完整研究方案、近两年 SOTA 指标对比与算力评估请见 [RESEARCH_PLAN.md](./RESEARCH_PLAN.md)。
+本项目采用 [MIT License](./LICENSE) 开源发布，由 **贝能达医养康研究院** 维护。如使用本仓库的数据清洗管线、物理双镍重打分方案、`NiAwareEGNN` 实现或 BabA/UreB 抗逃逸设计结果，请引用本仓库与对应中英文论文文档。
