@@ -1,0 +1,109 @@
+name: Stage-5 AI4S Cloud Pipeline (SE(3) EGNN + ADMET/MIC + Dual-Strain RSA & Live HLA)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stage5a-egnn-admet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install Stage-5A dependencies (RDKit, PyTorch CPU, Matplotlib)
+        run: |
+          pip install --upgrade pip
+          pip install requests numpy pandas scipy scikit-learn rdkit matplotlib tabulate
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+      - name: Download 9S33 structure on runner
+        run: |
+          mkdir -p data/structures
+          curl -fsSL https://files.rcsb.org/download/9S33.pdb -o data/structures/9S33.pdb
+      - name: Run Stage-5A SE(3) EGNN Verification, Ni2+ Hybrid Rescoring & ADMET/MIC
+        run: python3 scripts/run_stage5a_egnn_admet.py
+      - name: Upload Stage-5A artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage5a-results
+          path: |
+            results/stage5a_report.json
+            results/stage5a_summary.md
+            results/stage5a_admet_384.csv
+            results/stage5a_priority_ni_admet.csv
+            figures/fig5_stage5_egnn_admet_mic.png
+
+  stage5b-vaccine-rsa-hla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install Stage-5B dependencies
+        run: |
+          pip install --upgrade pip
+          pip install requests numpy pandas scipy matplotlib tabulate
+      - name: Download 4ZH7 and 8R4P BabA structures on runner
+        run: |
+          mkdir -p data/structures
+          curl -fsSL https://files.rcsb.org/download/4ZH7.pdb -o data/structures/4ZH7.pdb
+          curl -fsSL https://files.rcsb.org/download/8R4P.pdb -o data/structures/8R4P.pdb
+      - name: Run Stage-5B Dual-Strain RSA, Live NetMHCpan/IIpan HLA & Construct Benchmark
+        run: python3 scripts/run_stage5b_vaccine_rsa_hla.py
+      - name: Upload Stage-5B artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage5b-results
+          path: |
+            results/stage5b_report.json
+            results/stage5b_summary.md
+            results/stage5b_baba_dual_strain_rsa.csv
+            figures/fig6_stage5_baba_rsa_hla_construct.png
+
+  stage5-consolidate:
+    needs: [stage5a-egnn-admet, stage5b-vaccine-rsa-hla]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage5a-results
+          path: _s5a
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage5b-results
+          path: _s5b
+      - name: Consolidate STAGE5_REPORT.md, figures, and metadata and push back to main
+        run: |
+          mkdir -p figures data/metadata/cloud_runs
+          cp _s5a/figures/fig5_stage5_egnn_admet_mic.png figures/
+          cp _s5b/figures/fig6_stage5_baba_rsa_hla_construct.png figures/
+          cp _s5a/results/stage5a_report.json data/metadata/cloud_runs/
+          cp _s5a/results/stage5a_priority_ni_admet.csv data/metadata/cloud_runs/
+          cp _s5b/results/stage5b_report.json data/metadata/cloud_runs/
+          cat <<'EOF' > STAGE5_REPORT.md
+          # Stage-5 云端进阶实验报告（2026-12-30）
+
+          > **研究机构**：**贝能达医养康研究院**
+          > 全部 Stage-5A 与 Stage-5B 实验均在 **GitHub Actions (`ubuntu-latest`)** 云端完成。
+
+          ---
+
+          EOF
+          cat _s5a/results/stage5a_summary.md >> STAGE5_REPORT.md
+          printf "\n![Figure 5: Stage-5A Ni2+ Rescoring, Enzyme->MIC & ADMET](./figures/fig5_stage5_egnn_admet_mic.png)\n\n---\n\n" >> STAGE5_REPORT.md
+          cat _s5b/results/stage5b_summary.md >> STAGE5_REPORT.md
+          printf "\n![Figure 6: Stage-5B Dual-Strain RSA, Live HLA Coverage & Chimeric Constructs](./figures/fig6_stage5_baba_rsa_hla_construct.png)\n" >> STAGE5_REPORT.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add STAGE5_REPORT.md figures/fig5_stage5_egnn_admet_mic.png figures/fig6_stage5_baba_rsa_hla_construct.png data/metadata/cloud_runs/stage5*.json data/metadata/cloud_runs/stage5*.csv
+          git diff --cached --quiet || git commit -m "docs: add Stage-5 cloud report, fig5/fig6, SE(3) EGNN, ADMET/MIC, RSA & live HLA results [skip ci]"
+          git push origin main
