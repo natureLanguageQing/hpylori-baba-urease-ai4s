@@ -1,0 +1,33 @@
+name: Render Deep-Dive Custom Covers (16:9 & 3:4)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render-deep-dive-covers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install Noto CJK fonts & Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          pip install --upgrade pip
+          pip install pillow
+      - name: Render 16:9 & 3:4 Covers for v0.6.0 Deep-Dive Video
+        run: python3 scripts/build_deep_dive_covers.py
+      - name: Upload Covers to GitHub Release (v0.6.0-research-deep-dive)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v0.6.0-research-deep-dive \
+            video/hpylori_deep_dive_cover_16x9.png \
+            video/hpylori_deep_dive_cover_3x4.png --clobber
