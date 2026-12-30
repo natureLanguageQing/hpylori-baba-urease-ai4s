@@ -146,32 +146,44 @@ def query_iedb_mhc_api(epitopes: list[str], mhc_class: str = "I") -> dict[str, A
         url = "http://tools-cluster-interface.iedb.org/tools_api/mhci/"
         alleles = [a for a, _ in HLA_I_ALLELES]
         freq_map = dict(HLA_I_ALLELES)
-        method = "netmhcpan_el"
-        lengths = ["9"] * len(alleles)
+        methods_to_try = ["netmhcpan_el"]
+        lengths = ",".join(["9"] * len(alleles))
     else:
         url = "http://tools-cluster-interface.iedb.org/tools_api/mhcii/"
         alleles = [a for a, _ in HLA_II_ALLELES]
         freq_map = dict(HLA_II_ALLELES)
-        method = "netmhciipan_el"
-        lengths = ["15"] * len(alleles)
+        methods_to_try = ["netmhciipan_el", "recommended"]
+        lengths = "15"
 
-    fasta = "\n".join(f">ep{i+1}\n{s}" for i, s in enumerate(epitopes))
-    payload = {
-        "method": method,
-        "sequence_text": fasta,
-        "allele": ",".join(alleles),
-        "length": ",".join(lengths),
-    }
-    try:
-        r = requests.post(url, data=payload, timeout=60)
-        r.raise_for_status()
-        df = pd.read_csv(io.StringIO(r.text), sep="\t")
-    except Exception as exc:
-        return {"ok": False, "error": str(exc), "alleles_covered": [], "approx_cn_coverage": None}
+    # For HLA-II (15-mer), keep only epitopes >= 15 aa
+    valid_eps = [s for s in epitopes if len(s) >= (9 if mhc_class == "I" else 15)]
+    fasta = "\n".join(f">ep{i+1}\n{s}" for i, s in enumerate(valid_eps))
 
-    rank_col = "percentile_rank" if "percentile_rank" in df.columns else ("rank" if "rank" in df.columns else None)
+    df = pd.DataFrame()
+    used_method = methods_to_try[0]
+    last_err = ""
+    for method in methods_to_try:
+        payload = {
+            "method": method,
+            "sequence_text": fasta,
+            "allele": ",".join(alleles),
+            "length": lengths,
+        }
+        try:
+            r = requests.post(url, data=payload, timeout=90)
+            r.raise_for_status()
+            cand = pd.read_csv(io.StringIO(r.text), sep="\t")
+            if not cand.empty and any(c in cand.columns for c in ("percentile_rank", "rank", "adjusted_rank")):
+                df = cand
+                used_method = method
+                break
+            last_err = f"Empty or unexpected cols for {method}: {list(cand.columns)}"
+        except Exception as exc:
+            last_err = str(exc)
+
+    rank_col = next((c for c in ("percentile_rank", "rank", "adjusted_rank") if c in df.columns), None)
     if rank_col is None or df.empty:
-        return {"ok": False, "error": f"Unexpected columns: {list(df.columns)}", "alleles_covered": []}
+        return {"ok": False, "error": last_err, "alleles_covered": [], "approx_east_asian_coverage_pct": None, "total_alleles_tested": len(alleles)}
 
     # Strong/intermediate binder threshold: percentile_rank <= 2.0 (HLA-I) or <= 10.0 (HLA-II)
     thresh = 2.0 if mhc_class == "I" else 10.0
@@ -179,7 +191,6 @@ def query_iedb_mhc_api(epitopes: list[str], mhc_class: str = "I") -> dict[str, A
     covered = sorted(binders["allele"].unique().tolist()) if not binders.empty else []
 
     # Approximate cumulative Chinese/East Asian phenotypic coverage: 1 - prod(1 - f_i) capped conservatively
-    # Separate A and B loci for HLA-I, DRB1 locus for HLA-II
     if mhc_class == "I":
         p_a = 1.0 - np.prod([1.0 - freq_map.get(a, 0.0) for a in covered if "HLA-A" in a]) if any("HLA-A" in a for a in covered) else 0.0
         p_b = 1.0 - np.prod([1.0 - freq_map.get(a, 0.0) for a in covered if "HLA-B" in a]) if any("HLA-B" in a for a in covered) else 0.0
@@ -187,10 +198,11 @@ def query_iedb_mhc_api(epitopes: list[str], mhc_class: str = "I") -> dict[str, A
     else:
         cov = min(0.95, 1.0 - np.prod([1.0 - freq_map.get(a, 0.0) for a in covered])) if covered else 0.0
 
-    top_hits = binders.sort_values(rank_col).head(12)[["allele", "peptide", rank_col]].to_dict(orient="records")
+    pep_col = "peptide" if "peptide" in binders.columns else ("core" if "core" in binders.columns else binders.columns[0])
+    top_hits = binders.sort_values(rank_col).head(12)[["allele", pep_col, rank_col]].to_dict(orient="records")
     return {
         "ok": True,
-        "method": method,
+        "method": used_method,
         "threshold_percentile_rank": thresh,
         "n_total_binders": len(binders),
         "n_alleles_covered": len(covered),
