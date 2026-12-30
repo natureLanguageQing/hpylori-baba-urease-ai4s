@@ -1,0 +1,48 @@
+name: Generate Beinengda AI4S 3-Pillar Panorama Video (v1.0.0 White+Red)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render-panorama-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install ffmpeg, Noto CJK fonts, Pillow & edge-tts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+          pip install --upgrade pip
+          pip install pillow edge-tts gTTS
+      - name: Build 8-Slide 1080p Beinengda AI4S Panorama Video & Covers
+        run: python3 scripts/build_panorama_video.py
+      - name: Upload Panorama MP4, Covers & Manifest Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: beinengda-ai4s-panorama-v100
+          path: |
+            video/beinengda_ai4s_panorama_v100.mp4
+            video/panorama_cover_16x9.png
+            video/panorama_cover_3x4.png
+            video/panorama_manifest.json
+      - name: Publish Panorama MP4 & Covers to GitHub Release (v1.0.0-beinengda-ai4s-panorama)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0.0-beinengda-ai4s-panorama"
+          ASSETS="video/beinengda_ai4s_panorama_v100.mp4 video/panorama_cover_16x9.png video/panorama_cover_3x4.png video/panorama_manifest.json"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" $ASSETS --clobber
+          else
+            gh release create "$TAG" $ASSETS \
+              --title "贝能达医养康研究院 · 三大 AI4S 开源科研矩阵全景图视频 v1.0.0" \
+              --notes "8 页 1080p 白红学术风全高清中文全景图视频（含 4:3 安全区 16:9 与 3:4 定制封面），全景串联三大开源方向：方向 A（幽门螺杆菌双轨药物与疫苗收官）、方向 B（MetaCliff-AI4S 金属蛋白活性悬崖与 90% 保形不确定性量化）、方向 C（AMPK/SIRT1 慢病与健康老龄化双靶点天然产物平台）。"
+          fi
