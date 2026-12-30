@@ -108,9 +108,51 @@
     ]
   },
   "hla_class_II_netmhciipan41": {
-    "ok": false,
-    "error": "Unexpected columns: ['The length of input sequence is less than the input/default length 15.']",
-    "alleles_covered": []
+    "ok": true,
+    "method": "netmhciipan_el",
+    "threshold_percentile_rank": 10.0,
+    "n_total_binders": 6,
+    "n_alleles_covered": 4,
+    "total_alleles_tested": 8,
+    "alleles_covered": [
+      "HLA-DRB1*03:01",
+      "HLA-DRB1*04:05",
+      "HLA-DRB1*08:03",
+      "HLA-DRB1*15:01"
+    ],
+    "approx_east_asian_coverage_pct": 46.3,
+    "top_binders": [
+      {
+        "allele": "HLA-DRB1*04:05",
+        "peptide": "VSYTEITNKLEGVPD",
+        "rank": 0.98
+      },
+      {
+        "allele": "HLA-DRB1*04:05",
+        "peptide": "SAINHALDVADKYDV",
+        "rank": 4.0
+      },
+      {
+        "allele": "HLA-DRB1*08:03",
+        "peptide": "VSYTEITNKLEGVPD",
+        "rank": 4.3
+      },
+      {
+        "allele": "HLA-DRB1*03:01",
+        "peptide": "AINHALDVADKYDVQ",
+        "rank": 8.9
+      },
+      {
+        "allele": "HLA-DRB1*15:01",
+        "peptide": "SVELIDIGGNRRIFG",
+        "rank": 9.1
+      },
+      {
+        "allele": "HLA-DRB1*15:01",
+        "peptide": "VELIDIGGNRRIFGF",
+        "rank": 9.4
+      }
+    ]
   },
   "chimeric_constructs": [
     {

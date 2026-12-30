@@ -6,7 +6,7 @@
 ---
 
 # Stage-5A: SE(3) EGNN Verification, Ni2+ Hybrid Rescoring, ADMET Triage & Whole-Cell MIC Translation
-- **SE(3) Equivariant `NiAwareEGNN` Verification (`9S33` 199 nodes / 2,784 edges)**: `|score(x) - score(Rx+t)| = 1.49e-08` (`PASS = True`)
+- **SE(3) Equivariant `NiAwareEGNN` Verification (`9S33` 199 nodes / 2,784 edges)**: `|score(x) - score(Rx+t)| = 2.98e-08` (`PASS = True`)
 - **Ni2+ Physics-Guided Rescoring**: Raw Vina Spearman = `-0.1518` (AUC `0.3394`) → Best Hybrid (`λ=3.0`) Spearman = **`0.4209`** (AUC **`0.7697`**); Pure `-d_Ni` Spearman = **`0.5468`** (AUC **`0.8545`**)
 - **Enzyme pIC50 → Whole-Cell pMIC (`n=19`)**: Spearman = **`1.0`**, median gap = `0.213` log units
 - **384-Compound ADMET Triage**: Tier-1 Clean = **71**, PAINS = 70, Brenk = 297, Acid-labile hydrazone = 22
@@ -39,7 +39,7 @@
 
 ## 2. Live IEDB NetMHCpan 4.1 / NetMHCIIpan 4.1 East Asian HLA Population Coverage
 - **HLA-I (`NetMHCpan 4.1`, rank <= 2.0%)**: Covered **9/10** alleles (`13` binders) → Est. East Asian / Chinese Coverage = **`85.1%`**
-- **HLA-II (`NetMHCIIpan 4.1`, rank <= 10.0%)**: Covered **0/0** alleles (`0` binders) → Est. East Asian / Chinese Coverage = **`None%`**
+- **HLA-II (`NetMHCIIpan 4.1`, rank <= 10.0%)**: Covered **4/8** alleles (`6` binders) → Est. East Asian / Chinese Coverage = **`46.3%`**
 
 ## 3. 3-Adjuvant Chimeric Multi-Epitope Vaccine Constructs (BabA 2x + UreB/UreA 4x)
 | construct                           |   length_aa |   MW_kDa |   theoretical_pI |   aliphatic_index |   GRAVY |   charge_pH2 |   charge_pH5 |   charge_pH7_4 | junction_safety_pass   |

@@ -4,9 +4,9 @@
     "edges": 2784
   },
   "egnn_se3_invariance_verification": {
-    "score_original": 0.134126,
-    "score_rotated_translated": 0.134126,
-    "abs_diff": 1.49e-08,
+    "score_original": 0.027964,
+    "score_rotated_translated": 0.027964,
+    "abs_diff": 2.98e-08,
     "se3_invariant_pass": true
   },
   "ni_hybrid_rescoring": {
