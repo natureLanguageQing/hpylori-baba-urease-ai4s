@@ -1,0 +1,48 @@
+name: Generate Full Research Journey Video (v0.7.0 White+Red, Stage 1-7)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render-full-journey-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install ffmpeg, Noto CJK fonts, Pillow & edge-tts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+          pip install --upgrade pip
+          pip install pillow edge-tts gTTS
+      - name: Build 9-Slide 1080p Full Research Journey Video & Covers
+        run: python3 scripts/build_full_journey_video.py
+      - name: Upload Video, Covers & Manifest Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: hpylori-direction4-full-journey-v070
+          path: |
+            video/hpylori_direction4_full_journey_v070.mp4
+            video/full_journey_cover_16x9.png
+            video/full_journey_cover_3x4.png
+            video/full_journey_manifest.json
+      - name: Publish MP4 & Covers to GitHub Release (v0.7.0-full-journey-video)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v0.7.0-full-journey-video"
+          ASSETS="video/hpylori_direction4_full_journey_v070.mp4 video/full_journey_cover_16x9.png video/full_journey_cover_3x4.png video/full_journey_manifest.json"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" $ASSETS --clobber
+          else
+            gh release create "$TAG" $ASSETS \
+              --title "H. pylori 方向 4 完整科研实录视频 v0.7.0（贝能达医养康研究院）" \
+              --notes "9 页 1080p 白红学术风全高清中文视频（含 16:9 与 3:4 定制封面），完整串联：贝能达医养康研究院介绍 → 幽门螺杆菌双轨课题 → 前沿期刊调研与基线复现 → 数据集清洗重构 → 训练记录解剖 → 算法架构升级（物理双镍重打分/SE(3) EGNN/BabA抗逃逸+HLA贪心集覆盖） → Stage 1–7 闭环验证与核心结论。"
+          fi
