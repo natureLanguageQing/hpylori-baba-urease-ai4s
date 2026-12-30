@@ -1,0 +1,90 @@
+{
+  "stage5_baseline_coverage": {
+    "hla_I_pct": 85.1,
+    "hla_II_pct": 46.3
+  },
+  "stage6_v2_coverage": {
+    "hla_I_pct": 85.1,
+    "hla_II_pct": 75.1,
+    "hla_I_alleles": [
+      "HLA-A*01:01",
+      "HLA-A*02:01",
+      "HLA-A*02:07",
+      "HLA-A*11:01",
+      "HLA-A*24:02",
+      "HLA-A*33:03",
+      "HLA-B*15:02",
+      "HLA-B*46:01",
+      "HLA-B*58:01"
+    ],
+    "hla_II_alleles": [
+      "HLA-DRB1*03:01",
+      "HLA-DRB1*04:05",
+      "HLA-DRB1*07:01",
+      "HLA-DRB1*08:03",
+      "HLA-DRB1*09:01",
+      "HLA-DRB1*11:01",
+      "HLA-DRB1*12:02",
+      "HLA-DRB1*15:01"
+    ]
+  },
+  "added_htl_boosters": [
+    {
+      "sequence": "KRYLSKYTINPAIAHGIS",
+      "newly_covered_drb1": [
+        "HLA-DRB1*07:01",
+        "HLA-DRB1*09:01",
+        "HLA-DRB1*11:01",
+        "HLA-DRB1*12:02"
+      ],
+      "total_drb1_bound": [
+        "HLA-DRB1*04:05",
+        "HLA-DRB1*07:01",
+        "HLA-DRB1*08:03",
+        "HLA-DRB1*09:01",
+        "HLA-DRB1*11:01",
+        "HLA-DRB1*12:02",
+        "HLA-DRB1*15:01"
+      ],
+      "human_7mer_safe": true
+    }
+  ],
+  "final_v2_epitopes": [
+    "VSYTEITNKLEGVPD",
+    "TYTYTCSGDGNNNCS",
+    "SIKEDVQF",
+    "SAINHALDVADKYDVQ",
+    "IEAGAIGFKIHEDWG",
+    "SVELIDIGGNRRIFGFNALVD",
+    "KRYLSKYTINPAIAHGIS"
+  ],
+  "junction_safety": {
+    "junctions_checked": 6,
+    "human_7mer_hits": [],
+    "junction_safety_pass": true
+  },
+  "ctb_v2": {
+    "length_aa": 243,
+    "gravy": -0.409,
+    "charge_pH2": 31.65,
+    "charge_pH7_4": -3.4,
+    "esmfold": {
+      "ok": false,
+      "status": 410,
+      "note": "ESMFold API unavailable/throttled"
+    },
+    "sequence": "TPQNITDLCAEYHNTQIHTLNDKIFSYTESLAGKREMAIITFKNGATFQVEVPGSQHIDSQKKAIERMKDTLRIAYLTEAKVEKLCVWNNKTPHAIAAISMANEAAAKVSYTEITNKLEGVPDGPGPGTYTYTCSGDGNNNCSKKSIKEDVQFGPGPGSAINHALDVADKYDVQGPGPGIEAGAIGFKIHEDWGGPGPGSVELIDIGGNRRIFGFNALVDGPGPGKRYLSKYTINPAIAHGIS"
+  },
+  "hbd3_v2": {
+    "length_aa": 185,
+    "gravy": -0.491,
+    "charge_pH2": 28.74,
+    "charge_pH7_4": 6.0,
+    "esmfold": {
+      "ok": false,
+      "status": 410,
+      "note": "ESMFold API unavailable/throttled"
+    },
+    "sequence": "GIINTLQKYYCRVRGGRCAVLSCLPKEEQIGKCSTRGRKCCRRKKEAAAKVSYTEITNKLEGVPDGPGPGTYTYTCSGDGNNNCSKKSIKEDVQFGPGPGSAINHALDVADKYDVQGPGPGIEAGAIGFKIHEDWGGPGPGSVELIDIGGNRRIFGFNALVDGPGPGKRYLSKYTINPAIAHGIS"
+  }
+}
