@@ -1,0 +1,154 @@
+{
+  "dual_strain_rsa_windows": [
+    {
+      "label": "243-257\n(#1 Pareto)",
+      "sequence": "VSYTEITNKLEGVPD",
+      "rsa_4zh7_J99": 0.1551,
+      "rsa_8r4p_17875": 0.1732
+    },
+    {
+      "label": "184-198\n(Max ESM-2)",
+      "sequence": "TYTYTCSGDGNNNCS",
+      "rsa_4zh7_J99": 0.2102,
+      "rsa_8r4p_17875": 0.1838
+    },
+    {
+      "label": "221-235\n(Crown)",
+      "sequence": "KSVTTTISSKVVDSR",
+      "rsa_4zh7_J99": 0.2766,
+      "rsa_8r4p_17875": 0.2569
+    },
+    {
+      "label": "Whole BabA\n(Baseline)",
+      "sequence": "",
+      "rsa_4zh7_J99": 0.2476,
+      "rsa_8r4p_17875": 0.2318
+    }
+  ],
+  "hla_class_I_netmhcpan41": {
+    "ok": true,
+    "method": "netmhcpan_el",
+    "threshold_percentile_rank": 2.0,
+    "n_total_binders": 13,
+    "n_alleles_covered": 9,
+    "total_alleles_tested": 10,
+    "alleles_covered": [
+      "HLA-A*01:01",
+      "HLA-A*02:01",
+      "HLA-A*02:07",
+      "HLA-A*11:01",
+      "HLA-A*24:02",
+      "HLA-A*33:03",
+      "HLA-B*15:02",
+      "HLA-B*46:01",
+      "HLA-B*58:01"
+    ],
+    "approx_east_asian_coverage_pct": 85.1,
+    "top_binders": [
+      {
+        "allele": "HLA-A*24:02",
+        "peptide": "SYTEITNKL",
+        "percentile_rank": 0.01
+      },
+      {
+        "allele": "HLA-A*11:01",
+        "peptide": "VSYTEITNK",
+        "percentile_rank": 0.02
+      },
+      {
+        "allele": "HLA-B*15:02",
+        "peptide": "HALDVADKY",
+        "percentile_rank": 0.09
+      },
+      {
+        "allele": "HLA-B*58:01",
+        "peptide": "IGFKIHEDW",
+        "percentile_rank": 0.13
+      },
+      {
+        "allele": "HLA-B*46:01",
+        "peptide": "HALDVADKY",
+        "percentile_rank": 0.16
+      },
+      {
+        "allele": "HLA-A*33:03",
+        "peptide": "ELIDIGGNR",
+        "percentile_rank": 0.17
+      },
+      {
+        "allele": "HLA-A*02:01",
+        "peptide": "RIFGFNALV",
+        "percentile_rank": 0.18
+      },
+      {
+        "allele": "HLA-A*01:01",
+        "peptide": "HALDVADKY",
+        "percentile_rank": 0.19
+      },
+      {
+        "allele": "HLA-A*02:07",
+        "peptide": "RIFGFNALV",
+        "percentile_rank": 0.35
+      },
+      {
+        "allele": "HLA-B*58:01",
+        "peptide": "HALDVADKY",
+        "percentile_rank": 0.39
+      },
+      {
+        "allele": "HLA-B*15:02",
+        "peptide": "DIGGNRRIF",
+        "percentile_rank": 1.7
+      },
+      {
+        "allele": "HLA-B*46:01",
+        "peptide": "SAINHALDV",
+        "percentile_rank": 1.8
+      }
+    ]
+  },
+  "hla_class_II_netmhciipan41": {
+    "ok": false,
+    "error": "Unexpected columns: ['The length of input sequence is less than the input/default length 15.']",
+    "alleles_covered": []
+  },
+  "chimeric_constructs": [
+    {
+      "construct": "CTB_CholeraToxinB_BabA2_UreB3",
+      "length_aa": 220,
+      "MW_kDa": 23.62,
+      "theoretical_pI": 5.37,
+      "aliphatic_index": 75.0,
+      "GRAVY": -0.41,
+      "charge_pH2": 27.65,
+      "charge_pH5": 1.99,
+      "charge_pH7_4": -6.43,
+      "junction_safety_pass": true
+    },
+    {
+      "construct": "L7L12_50S_Ribosomal_BabA2_UreB3",
+      "length_aa": 247,
+      "MW_kDa": 25.46,
+      "theoretical_pI": 4.31,
+      "aliphatic_index": 87.0,
+      "GRAVY": -0.107,
+      "charge_pH2": 27.53,
+      "charge_pH5": -10.24,
+      "charge_pH7_4": -16.36,
+      "junction_safety_pass": true
+    },
+    {
+      "construct": "hBD3_HumanBetaDefensin3_BabA2_UreB3",
+      "length_aa": 162,
+      "MW_kDa": 17.18,
+      "theoretical_pI": 8.15,
+      "aliphatic_index": 68.0,
+      "GRAVY": -0.502,
+      "charge_pH2": 24.74,
+      "charge_pH5": 7.49,
+      "charge_pH7_4": 2.97,
+      "junction_safety_pass": true
+    }
+  ],
+  "recommended_construct_fasta": ">CTB_CholeraToxinB_BabA2_UreB3\nTPQNITDLCAEYHNTQIHTLNDKIFSYTESLAGKREMAIITFKNGATFQVEVPGSQHIDSQKKAIERMKDTLRIAYLTEAKVEKLCVWNNKTPHAIAAISMANEAAAKVSYTEITNKLEGVPDGPGPGTYTYTCSGDGNNNCSKKSIKEDVQFGPGPGSAINHALDVADKYDVQGPGPGIEAGAIGFKIHEDWGGPGPGSVELIDIGGNRRIFGFNALVD\n"
+}

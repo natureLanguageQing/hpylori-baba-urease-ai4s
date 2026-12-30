@@ -1,0 +1,5 @@
+molecule_chembl_id,selection_group,warhead_tag,pactivity_enzyme,qed,whole_cell_assay,vina_kcal,min_ni_dist_A,dock_ok,clean_smiles,MW,LogP,TPSA,HBD,HBA,RotBonds,QED,Ro5_violations,Veber_OK,PAINS_alert,Brenk_alert,is_hydroxamic,acid_labile_hydrazone,has_basic_amine,admet_tier
+CHEMBL5593736,non_HA_high_QED,other_non_HA,6.27,0.719,,-8.118,2.504,True,O=C1OC(Cc2n[nH]c(=O)o2)CN1c1ccccc1OCc1ccccc1,367.4,2.51,97.7,1,6,6,0.719,0,True,False,False,False,False,False,Tier-1 (Clean)
+CHEMBL5184815,non_HA_high_QED,other_non_HA,6.16,0.603,,-7.866,2.862,True,O=C(COc1ccc(CC2C(=O)NC(=O)NC2=O)cc1)Nc1cccc(Cl)c1Cl,436.3,2.54,113.6,3,5,6,0.603,0,True,False,True,False,False,False,Tier-2 (Acceptable)
+CHEMBL4286094,whole_cell_MIC_overlap,other_non_HA,5.87,0.604,MIC =1960.0 nM,-7.869,2.661,True,COc1cc(OC)cc(C(=O)N/N=C2/C(=O)N(CC=C(C)C)c3ccccc32)c1,393.4,3.15,80.2,1,5,6,0.604,0,True,True,True,False,True,False,Tier-3 (Alert)
+CHEMBL5591821,non_HA_high_QED,other_non_HA,5.085,0.926,,-7.671,2.422,True,Cc1cc(C)cc(N2CC(Cc3n[nH]c(=O)o3)OC2=O)c1,289.3,1.55,88.4,1,5,3,0.926,0,True,False,False,False,False,False,Tier-1 (Clean)

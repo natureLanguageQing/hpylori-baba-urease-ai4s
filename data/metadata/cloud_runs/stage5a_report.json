@@ -1,0 +1,177 @@
+{
+  "pocket_9s33_nodes_edges": {
+    "nodes": 199,
+    "edges": 2784
+  },
+  "egnn_se3_invariance_verification": {
+    "score_original": 0.134126,
+    "score_rotated_translated": 0.134126,
+    "abs_diff": 1.49e-08,
+    "se3_invariant_pass": true
+  },
+  "ni_hybrid_rescoring": {
+    "n_docked": 26,
+    "raw_vina_spearman": -0.1518,
+    "raw_vina_roc_auc": 0.3394,
+    "pure_ni_dist_spearman": 0.5468,
+    "pure_ni_dist_roc_auc": 0.8545,
+    "best_hybrid": {
+      "lambda": 3.0,
+      "spearman": 0.4209,
+      "roc_auc": 0.7697
+    },
+    "lambda_sweep": [
+      {
+        "lambda": 0.0,
+        "spearman": -0.1518,
+        "roc_auc": 0.3394
+      },
+      {
+        "lambda": 0.25,
+        "spearman": 0.1179,
+        "roc_auc": 0.5273
+      },
+      {
+        "lambda": 0.5,
+        "spearman": 0.1713,
+        "roc_auc": 0.5576
+      },
+      {
+        "lambda": 0.75,
+        "spearman": 0.185,
+        "roc_auc": 0.5758
+      },
+      {
+        "lambda": 1.0,
+        "spearman": 0.2513,
+        "roc_auc": 0.6364
+      },
+      {
+        "lambda": 1.5,
+        "spearman": 0.3696,
+        "roc_auc": 0.7273
+      },
+      {
+        "lambda": 2.0,
+        "spearman": 0.4174,
+        "roc_auc": 0.7636
+      },
+      {
+        "lambda": 3.0,
+        "spearman": 0.4209,
+        "roc_auc": 0.7697
+      }
+    ]
+  },
+  "admet_384_summary": {
+    "total": 384,
+    "tier1_clean": 71,
+    "tier2_acceptable": 197,
+    "tier3_alert": 116,
+    "pains_alerts": 70,
+    "brenk_alerts": 297,
+    "acid_labile_hydrazone": 22
+  },
+  "priority_ni_gate_with_admet": [
+    {
+      "molecule_chembl_id": "CHEMBL5593736",
+      "pactivity_enzyme": 6.27,
+      "whole_cell_assay": NaN,
+      "vina_kcal": -8.118,
+      "min_ni_dist_A": 2.504,
+      "QED": 0.719,
+      "PAINS_alert": false,
+      "Brenk_alert": false,
+      "acid_labile_hydrazone": false,
+      "admet_tier": "Tier-1 (Clean)"
+    },
+    {
+      "molecule_chembl_id": "CHEMBL5184815",
+      "pactivity_enzyme": 6.16,
+      "whole_cell_assay": NaN,
+      "vina_kcal": -7.866,
+      "min_ni_dist_A": 2.862,
+      "QED": 0.603,
+      "PAINS_alert": false,
+      "Brenk_alert": true,
+      "acid_labile_hydrazone": false,
+      "admet_tier": "Tier-2 (Acceptable)"
+    },
+    {
+      "molecule_chembl_id": "CHEMBL4286094",
+      "pactivity_enzyme": 5.87,
+      "whole_cell_assay": "MIC =1960.0 nM",
+      "vina_kcal": -7.869,
+      "min_ni_dist_A": 2.661,
+      "QED": 0.604,
+      "PAINS_alert": true,
+      "Brenk_alert": true,
+      "acid_labile_hydrazone": true,
+      "admet_tier": "Tier-3 (Alert)"
+    },
+    {
+      "molecule_chembl_id": "CHEMBL5591821",
+      "pactivity_enzyme": 5.085,
+      "whole_cell_assay": NaN,
+      "vina_kcal": -7.671,
+      "min_ni_dist_A": 2.422,
+      "QED": 0.926,
+      "PAINS_alert": false,
+      "Brenk_alert": false,
+      "acid_labile_hydrazone": false,
+      "admet_tier": "Tier-1 (Clean)"
+    }
+  ],
+  "enzyme_to_whole_cell_mic": {
+    "n_mic_parsed": 19,
+    "spearman_enzyme_pIC50_vs_whole_cell_pMIC": 1.0,
+    "median_gap_pIC50_minus_pMIC": 0.213,
+    "best_whole_cell_hits": [
+      {
+        "molecule_chembl_id": "CHEMBL4293995",
+        "pactivity_enzyme": 6.15,
+        "pMIC_whole_cell": 6.319,
+        "MIC_uM": 0.48,
+        "qed": 0.604,
+        "min_ni_dist_A": 5.059,
+        "censored": false
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4286094",
+        "pactivity_enzyme": 5.87,
+        "pMIC_whole_cell": 5.708,
+        "MIC_uM": 1.96,
+        "qed": 0.604,
+        "min_ni_dist_A": 2.661,
+        "censored": false
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4277785",
+        "pactivity_enzyme": 5.42,
+        "pMIC_whole_cell": 5.405,
+        "MIC_uM": 3.94,
+        "qed": 0.638,
+        "min_ni_dist_A": 5.066,
+        "censored": false
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4278846",
+        "pactivity_enzyme": 5.36,
+        "pMIC_whole_cell": 5.171,
+        "MIC_uM": 6.75,
+        "qed": 0.666,
+        "min_ni_dist_A": 5.095,
+        "censored": false
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4287490",
+        "pactivity_enzyme": 5.16,
+        "pMIC_whole_cell": 4.987,
+        "MIC_uM": 10.3,
+        "qed": 0.655,
+        "min_ni_dist_A": 4.803,
+        "censored": false
+      }
+    ]
+  }
+}
