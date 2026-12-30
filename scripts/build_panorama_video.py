@@ -145,7 +145,7 @@ def new_slide(idx: int, total: int, tag: str, subtitle: str) -> tuple[Image.Imag
         tw = int(draw.textlength(tag, font=font(22, True))) + 44
         draw.rounded_rectangle([64, 26, 64 + tw, 68], radius=8, fill=ACCENT)
         draw.text((86, 34), tag, font=font(22, True), fill=WHITE)
-        org = "贝能达医养康研究院  ·  AI4S 三大开源科研全景图（A · B · C）"
+        org = "贝能达医养康研究院  ·  AI for Science 三大开源科研全景图（A · B · C）"
         ow = draw.textlength(org, font=font(20, True))
         draw.text((W - 64 - ow, 35), org, font=font(20, True), fill=MUTED)
 
@@ -208,10 +208,10 @@ def render_covers(video_dir: Path) -> None:
     d.rectangle([1902, 22, 1920, 1058], fill=(245, 224, 228))
 
     sx = 270
-    d.rounded_rectangle([sx, 72, sx + 580, 134], radius=10, fill=ACCENT)
-    d.text((sx + 28, 86), "贝能达医养康研究院 · AI4S 科研全景图", font=font(27, True), fill=WHITE)
+    d.rounded_rectangle([sx, 72, sx + 720, 134], radius=10, fill=ACCENT)
+    d.text((sx + 28, 86), "贝能达医养康研究院 · AI for Science 科研全景图", font=font(27, True), fill=WHITE)
 
-    d.text((sx, 168), "三大 AI4S 开源科研矩阵全景图", font=font(66, True), fill=CHARCOAL)
+    d.text((sx, 168), "三大 AI for Science 开源科研矩阵全景", font=font(60, True), fill=CHARCOAL)
     d.text((sx, 258), "幽门螺杆菌双轨 × 金属蛋白活性悬崖 × AMPK/SIRT1 抗衰", font=font(36, True), fill=ACCENT)
 
     kpis = [
@@ -235,10 +235,10 @@ def render_covers(video_dir: Path) -> None:
     d3 = ImageDraw.Draw(c34)
     d3.rectangle([0, 0, 1080, 24], fill=ACCENT)
     d3.rectangle([0, 1416, 1080, 1440], fill=ACCENT)
-    d3.rounded_rectangle([72, 70, 690, 138], radius=10, fill=ACCENT)
-    d3.text((100, 86), "贝能达医养康研究院 · AI4S 全景", font=font(31, True), fill=WHITE)
+    d3.rounded_rectangle([72, 70, 810, 138], radius=10, fill=ACCENT)
+    d3.text((100, 86), "贝能达医养康研究院 · AI for Science", font=font(31, True), fill=WHITE)
 
-    end_y = draw_wrapped(d3, 72, 175, "三大 AI4S 开源\n科研矩阵全景图", fnt=font(80, True), fill=CHARCOAL, max_w=940, line_gap=18)
+    end_y = draw_wrapped(d3, 72, 175, "三大 AI for Science\n开源科研矩阵全景图", fnt=font(74, True), fill=CHARCOAL, max_w=940, line_gap=18)
     draw_wrapped(d3, 72, end_y + 20, "感染与免疫 × 金属蛋白算法 × 健康老龄化抗衰", fnt=font(36, True), fill=ACCENT, max_w=940, line_gap=10)
 
     draw_kpi_pill(d3, (72, 500, 520, 628), "方向 A · 收官", "H. pylori 药物+疫苗 (Stage 1–7)")
@@ -256,13 +256,13 @@ def build_slides(work: Path) -> list[dict[str, str]]:
         {
             "id": "01_panorama_cover",
             "tag": "01 · 科研全景总览",
-            "subtitle": "贝能达医养康研究院 · 三大 AI4S 开源科研矩阵全景图（感染免疫 × 底层算法 × 慢病抗衰）",
+            "subtitle": "贝能达医养康研究院 · 三大 AI for Science 开源科研矩阵全景图（感染免疫 × 底层算法 × 慢病抗衰）",
             "narration": (
-                "大家好，欢迎来到贝能达医养康研究院的AI4S科研全景图专题。"
+                "大家好，欢迎来到贝能达医养康研究院的AI for Science科研全景图专题。"
                 "过去一段时间，我们坚持全部实验在GitHub Actions云端可复现运行、全部源码按MIT协议开放的原则，"
-                "从单一靶点切入，逐步演化出今天这张覆盖三大独立方向的AI4S科研矩阵全景图："
+                "从单一靶点切入，逐步演化出今天这张覆盖三大独立方向的AI for Science科研矩阵全景图："
                 "方向A，聚焦幽门螺杆菌的小分子脲酶抑制剂与抗逃逸多表位疫苗双轨收官；"
-                "方向B，将金属酶实战中沉淀的经验抽象为通用算法框架MetaCliff-AI4S，攻克小样本金属蛋白活性悬崖与保形不确定性量化；"
+                "方向B，将金属酶实战中沉淀的经验抽象为通用算法框架MetaCliff，攻克小样本金属蛋白活性悬崖与保形不确定性量化；"
                 "方向C，紧扣研究院医养康定位，正式开启AMPK与SIRT1双靶点健康老龄化与天然产物筛选新赛道。"
                 "今天用几分钟，带大家鸟瞰这三线并进的全貌、核心数据与底层方法论。"
             ),
@@ -273,12 +273,12 @@ def build_slides(work: Path) -> list[dict[str, str]]:
             "subtitle": "同一套防泄漏 + 物理先验 + 云端闭环底盘，驱动 A / B / C 三条独立科研管线协同演进",
             "narration": (
                 "这张全景架构图，展示了我们三个方向之间严密的内在逻辑。"
-                "最底层是贝能达AI4S统一技术底盘：严苛的Bemis-Murcko零泄漏骨架划分、多数据库实时清洗、PAINS和Brenk成药性门禁，"
+                "最底层是贝能达AI for Science统一技术底盘：严苛的Bemis-Murcko零泄漏骨架划分、多数据库实时清洗、PAINS和Brenk成药性门禁，"
                 "以及零本地算力占用的GitHub Actions全自动化云端工作流。"
                 "在这个统一底盘之上，长出三根支柱："
                 "第一根支柱是方向A，解决幽门螺杆菌临床耐药与免疫逃逸痛点，已经走完从Stage 1到Stage 7的全部闭环，并沉淀出中英文论文终稿；"
                 "第二根支柱是方向B，把方向A中发现的金属中心配位与活性悬崖难题抽离出来，在人源碳酸酐酶CA-II和HDAC6上验证通用算法；"
-                "第三根支柱是方向C，把这套AI4S引擎直接赋能大健康与抗衰老领域，对两万两千多条AMPK和SIRT1活性数据展开双靶点协同挖掘。"
+                "第三根支柱是方向C，把这套AI for Science引擎直接赋能大健康与抗衰老领域，对两万两千多条AMPK和SIRT1活性数据展开双靶点协同挖掘。"
             ),
         },
         {
@@ -310,7 +310,7 @@ def build_slides(work: Path) -> list[dict[str, str]]:
             "tag": "05 · 方向 B：MetaCliff 通用算法",
             "subtitle": "MetaCliff-AI4S：2D+MBG+3D 三模态融合 + 90% 保形预测，CA-II 悬崖误差直降 12.0%",
             "narration": (
-                "方向A做完后，我们把视野放大到更底层的AI4S算法创新——这就是方向B，MetaCliff-AI4S开源框架。"
+                "方向A做完后，我们把视野放大到更底层的AI for Science算法创新——这就是方向B，MetaCliff开源框架。"
                 "金属蛋白是极其重要的一类药物靶点，但在小样本骨架外推时，结构微变常引发活性断崖式跳变，且常规模型给不出可信误差范围。"
                 "我们在人源碳酸酐酶CA-II的11050条Ki和HDAC6的8602条IC50基准上，构建了2D指纹、16类金属螯合基团特征与3D螯合咬距的三模态融合架构，"
                 "结合悬崖加权异构集成与Split Conformal保形预测。"
@@ -333,10 +333,10 @@ def build_slides(work: Path) -> list[dict[str, str]]:
         },
         {
             "id": "07_methodology",
-            "tag": "07 · 沉淀出的 4 条 AI4S 黄金法则",
+            "tag": "07 · 沉淀出的 4 条 AI for Science 黄金法则",
             "subtitle": "横跨 3 大方向、上万条实测数据与 3 套云端流水线，验证出的 4 条可迁移科研法则",
             "narration": (
-                "把A、B、C三个方向放在一起横向复盘，我们提炼出四条经得起实测检验的AI4S黄金法则："
+                "把A、B、C三个方向放在一起横向复盘，我们提炼出四条经得起实测检验的AI for Science黄金法则："
                 "第一，数据洁癖决定上限：严格骨架划分、跨物种隔离与成药性过滤，能从源头避免90%的虚假高分；"
                 "第二，物理先验优于盲目堆参数：在小样本金属蛋白与药物筛选中，2D树模型融合显式物理配位与3D几何，稳定超越纯黑盒深度学习；"
                 "第三，预测必须自带置信区间：通过Split Conformal保形预测，让AI清楚地告诉药物化学家哪些悬崖区域高风险、哪些区域高把握；"
@@ -348,11 +348,11 @@ def build_slides(work: Path) -> list[dict[str, str]]:
             "tag": "08 · 三大开源仓库与未来路线",
             "subtitle": "贝能达医养康研究院 · 三大 MIT 开源仓库已全部上线，欢迎 Star、复现与跨学科合作",
             "narration": (
-                "目前，贝能达医养康研究院的三大AI4S开源仓库已经全部上线GitHub并采用MIT协议开放："
+                "目前，贝能达医养康研究院的三大AI for Science开源仓库已经全部上线GitHub并采用MIT协议开放："
                 "方向A，hpylori-baba-urease-ai4s，已完结收官，含中英文论文终稿与九张学术图表；"
                 "方向B，metalloprotein-cliff-ai4s，已完成CA-II与HDAC6云端首轮消融，下一步将拓展多构象3D与三种保形模式对比；"
                 "方向C，beinengda-metabolic-aging-ai4s，已完成全量双靶点基线，下一步将接入药食同源天然产物库与5ISO、4ZZJ双靶点分子对接。"
-                "这里是贝能达医养康研究院，感谢观看本期AI4S全景图视频，欢迎大家前往GitHub Star、复现和交流合作，我们下期见！"
+                "这里是贝能达医养康研究院，感谢观看本期AI for Science全景图视频，欢迎大家前往GitHub Star、复现和交流合作，我们下期见！"
             ),
         },
     ]
@@ -362,9 +362,9 @@ def build_slides(work: Path) -> list[dict[str, str]]:
     # --- Slide 01: Panorama Cover ---
     s = slides[0]
     img, draw = new_slide(1, total, s["tag"], s["subtitle"])
-    draw.rounded_rectangle([84, 68, 630, 128], radius=10, fill=ACCENT)
-    draw.text((114, 81), "贝能达医养康研究院 · AI4S 科研全景图", font=font(26, True), fill=WHITE)
-    draw.text((84, 158), "三大 AI4S 开源科研矩阵全景图", font=font(64, True), fill=CHARCOAL)
+    draw.rounded_rectangle([84, 68, 760, 128], radius=10, fill=ACCENT)
+    draw.text((114, 81), "贝能达医养康研究院 · AI for Science 科研全景图", font=font(26, True), fill=WHITE)
+    draw.text((84, 158), "三大 AI for Science 开源科研矩阵全景图", font=font(60, True), fill=CHARCOAL)
     draw.text((84, 244), "从幽门螺杆菌双轨突破、金属蛋白通用算法到 AMPK/SIRT1 慢病抗衰", font=font(32, True), fill=ACCENT)
 
     pillars = [
@@ -406,18 +406,18 @@ def build_slides(work: Path) -> list[dict[str, str]]:
     # --- Slide 02: Vector Architecture Map ---
     s = slides[1]
     img, draw = new_slide(2, total, s["tag"], s["subtitle"])
-    draw.text((64, 90), "一张图看懂：贝能达医养康研究院 AI4S 三大战略架构全景", font=font(42, True), fill=CHARCOAL)
+    draw.text((64, 90), "一张图看懂：贝能达医养康研究院 AI for Science 三大战略架构全景", font=font(40, True), fill=CHARCOAL)
 
     # Top banner: Vision
     draw.rounded_rectangle([64, 158, 1856, 232], radius=12, fill=ACCENT)
-    vt = "顶层科研愿景：以可解释、可验证、全云端可复现的 AI4S 引擎，贯通「精准抗感染 → 通用药物算法 → 健康老龄化慢病干预」"
-    vw = draw.textlength(vt, font=font(25, True))
-    draw.text(((W - vw) / 2, 181), vt, font=font(25, True), fill=WHITE)
+    vt = "顶层科研愿景：以可解释、可验证、全云端可复现的 AI for Science 引擎，贯通「精准抗感染 → 通用药物算法 → 健康老龄化慢病干预」"
+    vw = draw.textlength(vt, font=font(23, True))
+    draw.text(((W - vw) / 2, 182), vt, font=font(23, True), fill=WHITE)
 
     # 3 Columns with vertical connectors
     cols = [
         ("支柱 A · 感染与计算免疫", "H. pylori Urease + BabA/UreB", ["ChEMBL 384 分子 + 9S33 双镍", "162 株临床 BabA + ESM-2 650M", "物理双镍惩罚 + 贪心 HLA 覆盖", "成果：中英文论文终稿 & 4 条 DNA"], ACCENT),
-        ("支柱 B · 通用 AI4S 算法", "MetaCliff-AI4S 跨靶点外推", ["CA-II (11,050) + HDAC6 (8,602)", "2D + 16 类 MBG + 3D 螯合咬距", "悬崖加权异构集成 + Split Conformal", "成果：悬崖误差 -12% & 93.4% 覆盖"], DARK_RED),
+        ("支柱 B · 通用 AI for Science", "MetaCliff 跨靶点悬崖外推", ["CA-II (11,050) + HDAC6 (8,602)", "2D + 16 类 MBG + 3D 螯合咬距", "悬崖加权异构集成 + Split Conformal", "成果：悬崖误差 -12% & 93.4% 覆盖"], DARK_RED),
         ("支柱 C · 医养康与抗衰老", "AMPK + SIRT1 双靶点协同", ["ChEMBL 22,583 条 + 8 套 PDB", "QED / SA / PAINS / Brenk 门禁", "双靶点协同打分 + 天然产物富集", "成果：840 清洁候选 & 5ISO/5BTR 蓝图"], CHARCOAL),
     ]
     for i, (ct, sub, bullets, col) in enumerate(cols):
@@ -446,7 +446,7 @@ def build_slides(work: Path) -> list[dict[str, str]]:
 
     # Bottom foundation bar
     draw.rounded_rectangle([64, 782, 1856, 940], radius=16, fill=CARD_TINT, outline=ACCENT, width=3)
-    draw.text((96, 800), "统一底层工程与算法基座（Beinengda AI4S Core Platform）", font=font(26, True), fill=ACCENT)
+    draw.text((96, 800), "统一底层工程与算法基座（Beinengda AI for Science Core Platform）", font=font(26, True), fill=ACCENT)
     mods = ["零泄漏 Murcko 骨架划分", "PAINS / Brenk / QED 洁净门禁", "物理几何先验 + 异构集成", "GitHub Actions 云端 CI/CD"]
     for i, m in enumerate(mods):
         mx1 = 96 + i * 438
@@ -559,7 +559,7 @@ def build_slides(work: Path) -> list[dict[str, str]]:
     # --- Slide 07: 4 Golden Rules ---
     s = slides[6]
     img, draw = new_slide(7, total, s["tag"], s["subtitle"])
-    draw.text((64, 90), "三线复盘：我们沉淀出的 4 条可迁移 AI4S 科研黄金法则", font=font(42, True), fill=CHARCOAL)
+    draw.text((64, 90), "三线复盘：我们沉淀出的 4 条可迁移 AI for Science 科研黄金法则", font=font(40, True), fill=CHARCOAL)
 
     rules = [
         (
@@ -634,7 +634,7 @@ def build_slides(work: Path) -> list[dict[str, str]]:
         draw.text((98, y1 + 102), desc, font=font(20), fill=MUTED)
 
     draw.rounded_rectangle([64, 735, 1856, 930], radius=18, fill=ACCENT)
-    draw.text((112, 768), "贝能达医养康研究院  ·  AI4S 药物发现与计算免疫学团队", font=font(36, True), fill=WHITE)
+    draw.text((112, 768), "贝能达医养康研究院  ·  AI for Science 药物发现与计算免疫学团队", font=font(34, True), fill=WHITE)
     draw.text((112, 832), "全部三大项目均以 MIT License 开源 · 欢迎学术界与产业界同行 Star / Fork / 复现 / 联合推进！", font=font(25, True), fill=(255, 228, 232))
     img.save(work / f"{s['id']}.png")
 
