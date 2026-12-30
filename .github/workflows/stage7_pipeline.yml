@@ -1,0 +1,106 @@
+name: Stage-7 AI4S Cloud Pipeline (Full 71 Tier-1 Docking + Trained 3D EGNN + Vaccine Cloning & mRNA)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stage7a-tier1-docking-egnn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install OpenBabel & Stage-7A dependencies (Vina, Meeko, RDKit, PyTorch CPU)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq openbabel
+          pip install --upgrade pip
+          pip install requests numpy pandas scipy scikit-learn rdkit vina meeko matplotlib tabulate
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+      - name: Download 9S33 structure on runner
+        run: |
+          mkdir -p data/structures
+          curl -fsSL https://files.rcsb.org/download/9S33.pdb -o data/structures/9S33.pdb
+      - name: Run Stage-7A Full 71 Tier-1 Docking & Trained 3D NiAwareEGNN 5-Fold CV
+        run: python3 scripts/run_stage7a_tier1_docking_egnn.py
+      - name: Upload Stage-7A artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage7a-results
+          path: |
+            results/stage7a_report.json
+            results/stage7a_summary.md
+            results/stage7a_tier1_71_docked_egnn.csv
+            figures/fig8_stage7a_tier1_egnn_screening.png
+
+  stage7b-vaccine-cloning-mrna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install Stage-7B dependencies
+        run: |
+          pip install --upgrade pip
+          pip install numpy matplotlib
+      - name: Run Stage-7B pET-28a(+) In Silico Cloning & Human mRNA Optimization
+        run: python3 scripts/run_stage7b_vaccine_cloning_mrna.py
+      - name: Upload Stage-7B artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage7b-results
+          path: |
+            results/stage7b_report.json
+            results/stage7b_summary.md
+            results/stage7b_dna_constructs.fasta
+            figures/fig9_stage7b_cloning_mrna_profile.png
+
+  stage7-consolidate:
+    needs: [stage7a-tier1-docking-egnn, stage7b-vaccine-cloning-mrna]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage7a-results
+          path: _s7a
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage7b-results
+          path: _s7b
+      - name: Consolidate STAGE7_REPORT.md, figures, DNA FASTA & push back to main
+        run: |
+          mkdir -p figures data/metadata/cloud_runs
+          cp _s7a/figures/fig8_stage7a_tier1_egnn_screening.png figures/
+          cp _s7b/figures/fig9_stage7b_cloning_mrna_profile.png figures/
+          cp _s7a/results/stage7a_report.json data/metadata/cloud_runs/
+          cp _s7a/results/stage7a_tier1_71_docked_egnn.csv data/metadata/cloud_runs/
+          cp _s7b/results/stage7b_report.json data/metadata/cloud_runs/
+          cp _s7b/results/stage7b_dna_constructs.fasta data/metadata/cloud_runs/
+          cat <<'EOF' > STAGE7_REPORT.md
+          # Stage-7 云端进阶实验报告（2026-12-30）
+
+          > **研究机构**：**贝能达医养康研究院**
+          > 全部 Stage-7A（71 个 Tier-1 清洁分子全量 `9S33` 对接 + 3D `NiAwareEGNN` 实训 5-Fold CV）与 Stage-7B（`CTB_v2`/`hBD3_v2` `pET-28a(+)` 克隆与去尿苷 mRNA 蓝图）均在 **GitHub Actions (`ubuntu-latest`)** 云端并行完成。
+
+          ---
+
+          EOF
+          cat _s7a/results/stage7a_summary.md >> STAGE7_REPORT.md
+          printf "\n![Figure 8: Stage-7A Full Tier-1 Docking & Trained 3D NiAwareEGNN](./figures/fig8_stage7a_tier1_egnn_screening.png)\n\n---\n\n" >> STAGE7_REPORT.md
+          cat _s7b/results/stage7b_summary.md >> STAGE7_REPORT.md
+          printf "\n![Figure 9: Stage-7B Vaccine Codon Optimization, pET-28a(+) Cloning & mRNA Blueprint](./figures/fig9_stage7b_cloning_mrna_profile.png)\n" >> STAGE7_REPORT.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add STAGE7_REPORT.md figures/fig8_stage7a_tier1_egnn_screening.png figures/fig9_stage7b_cloning_mrna_profile.png data/metadata/cloud_runs/stage7*
+          git diff --cached --quiet || git commit -m "docs: add Stage-7 cloud report, fig8/fig9, 71 Tier-1 docking + trained 3D EGNN & vaccine cloning/mRNA FASTA [skip ci]"
+          git push origin main
